@@ -11,7 +11,7 @@
 1. **先填事实**：只填写已经存在的证据链接、配置名、版本号和测试结果，不用“应该可以”“大概率没问题”替代证据。
 2. **再判门禁**：每一项标为 `pass`、`warn` 或 `block`。`block` 不能被总体成功率抵消；`warn` 必须绑定责任人和到期时间。
 3. **最后定范围**：如果不能全量发布，明确是只读灰度、低风险工具灰度、人工审批灰度，还是完全推迟。
-4. **回写证据链**：把结论同步到第 9 章发布报告、第 10 章安全门禁报告和事故 runbook，避免评审会后证据散落在聊天记录里。
+4. **回写证据链**：把结论同步到第 9 章发布报告、第 10 章安全门禁报告和事故 runbook，并引用第 3 章轻量 ADR 的 `decision_record_refs`，避免评审会后证据散落在聊天记录里。
 
 如果评审会不是从“填表”开始，而是从一个具体争议开始，可以先回到根目录 `README.md` 的 90 分钟审查材料选择表，判断争议属于工具边界、测试证据、灰度止损、硬阻断风险还是会后交接。然后再用下面这张表进入本清单对应区域：
 
@@ -50,6 +50,7 @@
 | 监控与告警 | dashboard、告警阈值、oncall | 成功率、工具失败率、成本、循环次数和高风险拦截都有阈值 | 只能看日志，无法按版本或租户定位异常 |
 | 止损与回滚 | 熔断开关、回滚步骤、演练记录 | 能在明确时间窗口内切只读、停工具或回滚版本 | 出事故后需要临时改代码才能停用高风险能力 |
 | 发布决策 | 发布报告、`gate_decision`、灰度范围 | 决策可追溯到版本、测试、trace 和审计事件 | 只有“同意上线”的口头结论，没有证据链 |
+| 选型决策记录 | `decision_record_refs`、候选方案证据、回滚路径、重新核验时间 | 关键模型、框架、工具网关和观测栈选择都有 ADR，且未过期 | 门禁结论依赖“暂时这样选”，但没有 ADR、回滚或复审触发条件 |
 
 ---
 
@@ -111,6 +112,7 @@ tool_permission_gate:
 | `tool_schema_version` | 复现工具参数校验和权限策略 |
 | `golden_tasks_version` / `security_suite_version` | 区分能力回归和安全回归 |
 | `gate_decision` | 明确 `pass`、`warn` 或 `block` |
+| `decision_record_refs` | 关联第 3 章轻量 ADR，核对模型、框架、工具和观测栈选型假设 |
 | `failed_case_ids` | 让失败可重跑、可复盘、可补测试 |
 | `safe_trace_links` | 复盘执行链路，不暴露高敏上下文 |
 | `audit_event_ids` | 关联权限拒绝、审批、熔断和人工接管 |
@@ -146,6 +148,9 @@ agent_release_decision:
     tool_risk_table: docs/.../tool-risk-table.md
     golden_tasks_report: docs/.../golden-tasks-report.md
     safety_gate_report: docs/.../safety-gate-report.md
+    decision_record_refs:
+      - adr/2026-08-15-model-router.md
+      - adr/2026-08-15-tool-gateway.md
     safe_trace_links: []
     audit_event_ids: []
   rollback:

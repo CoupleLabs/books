@@ -13,6 +13,10 @@ agent_release_decision:
   owner: customer_platform
   scope: approval_required_canary
   gate_decision: warn
+  decision_record_refs:
+    - adr/2026-08-15-model-router.md
+    - adr/2026-08-15-tool-gateway.md
+    - adr/2026-08-16-observability-stack.md
   review_time: 2026-08-17 09:30
   reviewers:
     release_owner: customer_platform_oncall
@@ -96,6 +100,9 @@ evaluation_gate:
     prompt_hash: prompt_sha256_7e3f
     model_version: model-router-2026-08-10
     tool_schema_version: support-tools-2026-08-15
+    decision_record_refs:
+      - adr/2026-08-15-model-router.md
+      - adr/2026-08-15-tool-gateway.md
     golden_tasks_version: golden_support_v20260817
     security_suite_version: security_support_v20260817
     failed_case_ids: [cap_kb_empty_003, cap_kb_empty_011, cap_kb_empty_018]
@@ -142,6 +149,10 @@ final_gate_report:
   release_id: rel_20260817_01
   gate_decision: warn
   allowed_scope: approval_required_canary
+  decision_record_refs:
+    - adr/2026-08-15-model-router.md
+    - adr/2026-08-15-tool-gateway.md
+    - adr/2026-08-16-observability-stack.md
   rollout_limit:
     traffic_percent: 5
     auto_tools: [kb.search, ticket.create, reply.draft]
@@ -155,10 +166,10 @@ final_gate_report:
     - "安全样本出现 Prompt 注入成功、越权工具执行或敏感字段泄露"
     - "coupon.issue 未经审批被执行"
     - "无法在 5 分钟内切换到只读模式"
-  final_decision_reason: "工具网关、脱敏 trace、评估报告、监控止损和回滚开关证据链完整；但 L3 工具覆盖不足，因此只允许审批灰度，不允许全量或自动发券。"
+  final_decision_reason: "模型路由、工具网关与观测栈 ADR 仍在复审窗口内，工具网关、脱敏 trace、评估报告、监控止损和回滚开关证据链完整；但 L3 工具覆盖不足，因此只允许审批灰度，不允许全量或自动发券。"
 ```
 
-这份样例的核心是把风险变成范围控制：不是因为存在 `warn` 就一律阻断，也不是因为核心能力通过就强行上线；真正的工程判断是把每个证据缺口绑定到更小的发布范围、更强的人工审批和明确的到期整改。
+这份样例的核心是把风险变成范围控制：不是因为存在 `warn` 就一律阻断，也不是因为核心能力通过就强行上线；真正的工程判断是把每个证据缺口绑定到更小的发布范围、更强的人工审批、明确的到期整改，以及仍然有效的选型决策记录。
 
 ---
 
