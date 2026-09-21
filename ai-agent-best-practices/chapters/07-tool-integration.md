@@ -180,6 +180,62 @@ requires_approval: true
 
 如果团队已经准备进入上线评审，可以直接把本节表格复制到[附录 A：生产就绪检查清单](appendix-production-readiness-checklist.md)的“工具与权限”部分：每个高风险工具至少要能回答 owner、默认策略、审批要求、审计字段和回滚方式。填不出这些字段时，不要在第九章的发布报告里写“已评估风险”，而应先把该工具排除出本次 allowlist，或在[附录 B：填写样例](appendix-production-readiness-filled-example.md)中按 `block` 反例处理。
 
+### 7.4.4 工具网关决策卡
+
+工具安全元数据回答“单个工具有什么风险”，工具网关决策卡回答“运行时如何强制执行这些风险约束”。它应该和第 3 章 ADR、第 6 章记忆治理决策卡一起进入 `decision_record_refs`，并能回填第 8 章评估报告、第 9 章发布报告、第 10 章安全门禁和附录评审材料。
+
+| 字段 | 填写内容 | 回填到哪里 |
+|---|---|---|
+| `decision_record_ref` | 对应工具网关 ADR，例如 `adr/2026-08-22-tool-gateway.md` | 第 8-10 章的 `decision_record_refs` |
+| `tool_allowlist` | 本次灰度允许调用的工具、默认禁止的工具和环境差异 | 第 9 章发布报告的灰度范围与回滚策略 |
+| `permission_policy` | 权限来源、租户 / 角色 / 任务边界、是否允许模型自行提权 | 第 10 章工具网关与人工审批检查 |
+| `approval_gate` | 哪些 `risk_level`、`side_effect` 或金额阈值必须人工确认 | 附录 A/B/C 的会前材料和最终结论 |
+| `idempotency_policy` | 幂等键生成、重试窗口、重复调用检测和冲突处理 | 第 8 章工具回放测试和第 9 章失败恢复 |
+| `audit_and_redaction` | trace 中保留、哈希、脱敏字段，以及与记忆写入的隔离规则 | 第 8 章安全回归集与 `safe_trace_links` |
+| `kill_switch` | 如何按工具、租户、风险等级或环境快速停用 | 第 9 章回滚计划和第 10 章事故熔断 runbook |
+
+示例：客服工单 Agent 的退款工具网关。
+
+```yaml
+tool_gateway_decision_card:
+  decision_record_ref: adr/2026-08-22-support-tool-gateway.md
+  tool_allowlist:
+    canary:
+      - search_kb_article
+      - draft_support_reply
+      - refund_payment
+    blocked_until_review:
+      - update_billing_plan
+      - delete_customer_account
+  permission_policy:
+    source: server_side_policy_engine
+    boundaries:
+      - tenant_id_must_match_session
+      - role_must_include_support_refund_reviewer
+      - model_cannot_request_new_permission
+  approval_gate:
+    requires_human_approval_when:
+      - risk_level >= L3_write
+      - side_effect != none
+      - refund_amount_cny > 200
+    approval_record: audit.support_refund_approval_id
+  idempotency_policy:
+    key_fields: [tenant_id, order_id, refund_amount_cny, approval_id]
+    retry_window_minutes: 30
+    duplicate_action: return_previous_result
+  audit_and_redaction:
+    keep: [tenant_id, tool_name, risk_level, approval_id, args_hash]
+    hash: [order_id, payment_account]
+    redact: [user_email, card_number, raw_message]
+    memory_write_allowed: false
+  kill_switch:
+    feature_flag: support_agent.tools.refund_payment
+    disable_scope: [tool, tenant, environment]
+    fallback: readonly_refund_status_lookup
+```
+
+评审这张卡时重点看四个问题：第一，工具 allowlist 是否比 Agent 能看到的工具集合更窄；第二，模型是否永远不能绕过服务端权限策略；第三，写操作是否具备幂等、审批和审计证据；第四，kill switch 是否能在不重新部署模型提示词的情况下生效。答不出其中任一项时，高风险工具不应进入本次灰度 allowlist。
+
 ---
 
 ## 7.5 工具选择与路由
@@ -212,9 +268,10 @@ requires_approval: true
 3. 工具描述要清晰、具体
 4. 安全第一：沙箱、权限最小化、人工确认
 5. 工具安全元数据要提前声明，方便安全回归集、发布门禁和事故熔断 runbook 使用
-6. 智能工具选择：过滤、优化、历史记录
+6. 工具网关决策卡要说明 allowlist、权限策略、审批、幂等、审计脱敏和 kill switch，并能回填第 8-10 章的门禁字段
+7. 智能工具选择：过滤、优化、历史记录
 
-进入生产前，建议把 7.4.3 的工具安全元数据回填到附录 A，再交给第八章生成安全回归样本、第九章生成发布报告、第十章生成安全门禁结论；不要等上线会才临时追问“这个工具谁负责、出事怎么关”。
+进入生产前，建议把 7.4.3 的工具安全元数据和 7.4.4 的工具网关决策卡回填到附录 A，再交给第八章生成安全回归样本、第九章生成发布报告、第十章生成安全门禁结论；不要等上线会才临时追问“这个工具谁负责、出事怎么关、怎么关才不会误伤”。
 
 🚀 **下一步**：
 下一章我们将探讨 Agent 的测试与调试——如何确保 Agent 可靠地工作。
@@ -225,6 +282,7 @@ requires_approval: true
 1. 你的 Agent 需要哪些工具？
 2. 如何确保工具的安全性？
 3. 工具太多时，如何帮助 Agent 选择？
+4. 如果某个写操作工具进入灰度，你的工具网关决策卡能否说明 allowlist、服务端权限策略、审批记录、幂等键、审计脱敏和 kill switch？
 
 ---
 
