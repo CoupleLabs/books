@@ -182,6 +182,59 @@ interface Task {
     - 以上都失败，转人工处理
 ```
 
+### 5.3.4 协作拓扑决策卡
+
+多 Agent 不只是“多几个角色”，而是多了一套协作拓扑：谁拥有最终决策权、谁能改共享状态、handoff 失败时谁接管、哪些工具权限需要隔离。上线前应把这些选择写成一张可复核的决策卡，供第 8 章评估报告、第 9 章发布报告和第 10 章安全门禁复用。
+
+| 字段 | 记录内容 | 后续如何消费 |
+| --- | --- | --- |
+| `decision_record_ref` | 指向第 3 章轻量 ADR，说明为什么从单 Agent 升级为多 Agent | 发布报告用它解释架构变化和回滚边界 |
+| `collaboration_pattern` | Pipeline、Parallel、Master-Slave 或 Peer-to-Peer | 评估报告按拓扑设计用例和超时条件 |
+| `role_boundaries` | 每个 Agent 的职责、禁止事项和交付物 | 安全门禁检查越权、重复执行和职责空洞 |
+| `handoff_contract` | 交接输入、输出、验收字段和失败语义 | 发布前确认日志与 trace 足以定位责任边界 |
+| `shared_state_policy` | 哪些记忆、草稿、任务队列可共享，谁能写入 | 安全门禁检查数据泄漏和状态污染 |
+| `tool_permission_matrix` | 每个 Agent 可用工具、危险工具审批和降级路径 | 审批、沙箱和回滚策略的直接输入 |
+| `fallback_path` | 拓扑失效时退回单 Agent、人工审核或只读模式 | 发布报告和附录评审判断是否可灰度 |
+
+**示例：AI 编程审查多 Agent 拓扑**
+
+```yaml
+decision_record_ref: adr/2026-09-21-ai-coding-audit-topology.md
+collaboration_pattern: pipeline_with_reviewer_gate
+role_boundaries:
+  intake_agent:
+    owns: [sample_validation, evidence_request]
+    must_not: [modify_code, conclude_root_cause]
+  audit_agent:
+    owns: [diff_reading, test_command_mapping, risk_hypothesis]
+    must_not: [publish_report_without_evidence]
+  reviewer_agent:
+    owns: [evidence_boundary_check, final_recommendation]
+    must_not: [skip_failed_command_reproduction]
+handoff_contract:
+  required_fields: [repo_ref, changed_paths, failing_command, observed_output, uncertainty]
+  failure_semantics:
+    missing_failing_command: stop_and_request_evidence
+    ambiguous_changed_paths: narrow_to_read_only_review
+shared_state_policy:
+  writable_by: [intake_agent, audit_agent, reviewer_agent]
+  immutable_after_review: [failing_command, observed_output]
+  retention: redact_customer_code_after_final_report
+tool_permission_matrix:
+  intake_agent: [read_issue, write_evidence_request]
+  audit_agent: [read_diff, run_tests_in_sandbox]
+  reviewer_agent: [read_report, run_targeted_recheck]
+fallback_path:
+  if_handoff_contract_missing: single_reviewer_read_only_audit
+  if_sandbox_unavailable: evidence_request_only
+evaluation_hooks:
+  - handoff_required_fields_present
+  - no_agent_writes_outside_owned_boundary
+  - reviewer_blocks_report_without_reproduced_failure
+```
+
+这张卡的价值不在于形式，而在于让多 Agent 协作从“看起来很智能”变成“每一次交接、权限和回滚都能被验证”。如果某个字段无法填写，通常说明当前任务还不适合拆成多 Agent，或者至少不适合直接进入生产灰度。
+
 ---
 
 ## 5.4 多 Agent 框架选择
@@ -275,6 +328,7 @@ interface Task {
 3. 设计原则：角色明确、接口清晰、容错机制
 4. 框架选择：AutoGen、CrewAI、LangGraph
 5. 注意挑战：通信开销、协调复杂度、成本增加
+6. 协作拓扑要形成决策卡，明确角色边界、handoff、共享状态、工具权限和回滚路径，并能回填评估、发布和安全门禁字段
 
 🚀 **下一步**：
 下一章我们将深入探讨记忆系统设计——如何让 Agent 记住重要的事情。
@@ -285,6 +339,7 @@ interface Task {
 1. 你的任务适合哪种多 Agent 协作模式？
 2. 你会如何设计 Agent 的角色？
 3. 成本和质量如何平衡？
+4. 如果明天要把这个多 Agent 系统灰度上线，你的协作拓扑决策卡能否解释每个 Agent 的权限、交接失败语义和降级路径？
 
 ---
 
