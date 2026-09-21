@@ -219,6 +219,8 @@ model_version: gpt-5.4-mini-2026-06-10
 tool_schema_version: tools@2026-07-20
 golden_tasks_version: golden@2026-07-22
 security_suite_version: security@2026-07-22
+decision_record_refs:
+  - adr/2026-07-20-model-router.md
 gate_decision: warn
 summary:
   total_cases: 42
@@ -403,11 +405,12 @@ LLM-as-judge 可以帮助扩展评估，但要用人工标注样本校准，避�
 | `agent_version` / `prompt_hash` / `model_version` | 代码、Prompt 仓库与模型路由 | 复现行为变化，判断退化来自代码、提示词还是模型切换 |
 | `tool_schema_version` | 工具网关 | 复现工具参数校验、权限策略和 schema 兼容性 |
 | `golden_tasks_version` / `security_suite_version` | Golden Tasks 仓库 | 区分普通能力回归和安全回归集版本 |
+| `decision_record_refs` | 第 3 章轻量 ADR | 关联本次评估覆盖的模型、框架、工具或基础设施选型记录；当候选方案失败时，能回到“为什么这样选”和“何时重新核验” |
 | `gate_decision` / `failed_case_ids` | 回归门禁 | 明确是 `pass`、`warn` 还是 `block`，并能重跑失败样本 |
 | `safe_trace_links` | 脱敏执行 trace（`safe_trace`） | 供开发、测试和安全 owner 复盘，不暴露高敏上下文 |
 | `audit_event_ids` | 审计日志 | 关联权限拒绝、审批、熔断和人工接管记录；普通离线评估可为空 |
 
-第八章的重点不是替发布系统做决定，而是让每次评估都产出同一组可追溯字段。这样第九章只需要把同一份记录接入灰度和回滚策略，第十章也能用同一份字段判断安全门禁是否应该阻断。
+第八章的重点不是替发布系统做决定，而是让每次评估都产出同一组可追溯字段。`decision_record_refs` 要指向第 3 章留下的轻量 ADR：如果新模型便宜但失败样本增加，发布会就能同时看到评估证据和原始取舍，而不是只讨论一次性的测试数字。这样第九章只需要把同一份记录接入灰度和回滚策略，第十章也能用同一份字段判断安全门禁是否应该阻断。
 
 落地时可以把字段拆成“评估产出 → 发布报告 → 安全门禁”的传递链，而不是等上线会再手工补材料：
 

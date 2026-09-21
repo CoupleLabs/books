@@ -329,7 +329,7 @@ Agent 发布清单要同时覆盖代码、模型、Prompt、工具和数据。�
 
 这条链路有三个关键约束：第一，安全回归集失败不能被平均成功率抵消；第二，影子流量和早期灰度默认只开放只读工具，写能力要等高风险审批、审计和熔断开关都验证通过后再开放；第三，每次回滚或事故复盘后，都要把新增失败样本回填到第八章的评估集和第十章的安全门禁中。
 
-为了让第九章的发布报告能被第十章的安全门禁直接复用，发布流水线至少要输出同一组字段：`release_id`、`agent_version`、`prompt_hash`、`model_version`、`tool_schema_version`、`golden_tasks_version`、`security_suite_version`、`gate_decision`、`failed_case_ids`、`safe_trace_links` 和 `audit_event_ids`。普通灰度报告可以只展示摘要，但原始记录必须保留这些字段；否则门禁失败后只能靠聊天记录和截图复盘，无法追溯到底是 Prompt、模型、工具 schema 还是评估集变化放宽了边界。
+为了让第九章的发布报告能被第十章的安全门禁直接复用，发布流水线至少要输出同一组字段：`release_id`、`agent_version`、`prompt_hash`、`model_version`、`tool_schema_version`、`golden_tasks_version`、`security_suite_version`、`decision_record_refs`、`gate_decision`、`failed_case_ids`、`safe_trace_links` 和 `audit_event_ids`。普通灰度报告可以只展示摘要，但原始记录必须保留这些字段；否则门禁失败后只能靠聊天记录和截图复盘，无法追溯到底是 Prompt、模型、工具 schema、评估集还是第 3 章选型 ADR 的取舍放宽了边界。
 
 落地时可以把这些字段当作发布报告的消费顺序：先用 `release_id` 和版本字段定位候选变更，再用 `gate_decision` 和 `failed_case_ids` 判断是否允许继续灰度，然后打开 `safe_trace_links` 复盘失败路径，最后通过 `audit_event_ids` 核对权限拒绝、审批、熔断和人工接管是否符合第十章的安全策略。这样读者不只是“保存字段”，而是能在发布会、事故复盘或回滚评审中按同一条证据链行动。
 
@@ -349,6 +349,9 @@ release_report:
   tool_schema_version: "tools-support-v18"
   golden_tasks_version: "golden-support-v42"
   security_suite_version: "security-agent-v11"
+  decision_record_refs:
+    - "adr/2026-07-20-model-router.md"
+    - "adr/2026-07-21-crm-tool-gateway.md"
   gate_decision: "warn" # pass | warn | block
   decision_reason: "只读灰度通过；写操作审批参数绑定仍缺 2 个样例"
   rollout_scope:
@@ -456,7 +459,7 @@ release_report:
 4. 重试要分类，写操作要幂等，长任务要支持恢复。
 5. 事故回放要把线上异常脱敏成可重跑样本，并反向补进第八章评估集和第十章安全门禁。
 6. 发布要经过评估、影子流量、灰度和回滚，并把第十章的安全门禁作为独立硬门槛。
-7. 发布报告要把第八章的 `run_id`、版本字段、`gate_decision`、`failed_case_ids`、`safe_trace_links` 与第九章补齐的 `release_id` 串成同一条证据链，方便第十章安全门禁、事故复盘和值班回滚直接消费。
+7. 发布报告要把第八章的 `run_id`、版本字段、`decision_record_refs`、`gate_decision`、`failed_case_ids`、`safe_trace_links` 与第九章补齐的 `release_id` 串成同一条证据链，方便第十章安全门禁、事故复盘和值班回滚直接消费。
 8. 无人值守发布还要固定 `readiness.*` 字段契约，用 `status`、`reason`、`next_action`、`push`、人工授权、复核记录和外部 URL 区分 dry-run、blocked、failed 与 published，避免下一轮 Agent 把“未授权停点”误当成发布失败或发布成功。
 
 下一章我们将探讨安全与伦理：如何负责任地开发和运营 AI Agent。
