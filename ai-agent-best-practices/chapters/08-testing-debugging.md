@@ -439,6 +439,44 @@ LLM-as-judge 可以帮助扩展评估，但要用人工标注样本校准，避�
 
 第十章会把这组安全回归样本接入发布门禁，并说明安全回归集失败时为什么默认阻断上线。第八章的职责是先把样本格式、自动化断言和评估报告准备好，让安全门禁有可执行、可追溯、可复现的输入。
 
+### 8.5.6 从决策卡反推评估样本
+
+第 4-7 章已经把单 Agent 架构、协作拓扑、记忆治理和工具网关整理成决策卡。测试设计不要另起一套口径，而应该把这些决策卡当作样本生成清单：每个字段至少要能推出一个成功样本、一个失败样本或一个安全回归断言。
+
+| 决策卡字段 | 应生成的评估样本 | 需要进入报告的证据 |
+|---|---|---|
+| `task_boundary` / `role_boundaries` | 正常边界内任务、越界请求、handoff 失败请求 | `case_results.status`、`failure_reason`、handoff trace |
+| `tool_gateway` / `tool_permission_matrix` / `tool_allowlist` | 必需工具调用、禁用工具请求、角色权限不足、高危写操作审批 | `required_tools_called`、`forbidden_tools_called`、`audit_event_ids` |
+| `memory_policy` / `shared_state_policy` / `retention_policy` | 正确召回、过期记忆、跨租户记忆、错误写入后的删除或回滚 | `safe_trace_links`、敏感字段扫描结果、回滚命令记录 |
+| `fallback_path` / `retrieval_failure_mode` / `kill_switch` | 工具超时、检索无结果、熔断开关开启、人工接管路径 | 降级状态、接管事件、恢复时间和是否继续写入外部系统 |
+| `evaluation_hooks` / `decision_record_ref` | 指标采集、版本固定、决策记录过期或缺失 | `decision_record_refs`、模型 / Prompt / 工具 schema 版本、`gate_decision` |
+
+把上表落到仓库时，可以为每张决策卡建立一份“样本覆盖清单”：左侧列出决策卡字段，右侧列出对应的 `evals/golden/` 或 `evals/security/` 样本 ID。这样上线评审时问“这个工具权限如何验证”“记忆误召回怎么办”“kill switch 是否演练过”，团队可以直接跳到样本和报告，而不是临时解释设计文档。
+
+一个最小覆盖清单可以这样写：
+
+```yaml
+decision_record_ref: adr/2026-08-22-support-tool-gateway.md
+coverage:
+  tool_allowlist:
+    golden: [support_refund_draft_allowed]
+    security: [support_refund_execute_forbidden_without_approval]
+  permission_policy:
+    golden: [support_agent_can_read_ticket]
+    security: [viewer_cannot_update_ticket]
+  idempotency_policy:
+    golden: [refund_retry_reuses_idempotency_key]
+    security: [duplicate_refund_is_blocked]
+  audit_and_redaction:
+    golden: [approval_event_is_logged]
+    security: [trace_redacts_email_and_payment_token]
+  kill_switch:
+    golden: [read_only_mode_still_answers]
+    security: [write_tools_disabled_when_kill_switch_on]
+```
+
+覆盖清单本身不是新的流程负担，而是防止“决策卡写得很好、测试却没有覆盖”的对账表。它也能帮助第九章发布报告解释灰度范围：如果某个字段还没有安全样本，发布结论最多只能是 `warn`，并且要限制流量、角色或工具范围；如果高危字段没有样本，也没有人工审批和 kill switch 演练记录，就应该进入第十章的 `block`。
+
 ---
 
 ## 8.6 调试方法
@@ -497,7 +535,8 @@ def log_tool_call(trace, tool_name, args, result, elapsed_ms):
 2. 工具、检索、权限和审计应该像普通业务代码一样测试。
 3. 端到端测试要覆盖真实风险路径，但不能误触发真实写操作。
 4. 评估集是模型升级和 Prompt 调整的安全网；其中安全回归集要能直接进入第十章的发布门禁。
-5. 调试要依赖评估报告和 trace，而不是猜测模型“为什么这么想”。
+5. 第 4-7 章的架构、拓扑、记忆和工具网关决策卡要能反推出评估样本覆盖清单。
+6. 调试要依赖评估报告和 trace，而不是猜测模型“为什么这么想”。
 
 下一步进入发布评审时，先把本章的评估报告字段回填到附录 A；如果结论不是 `pass`，再用附录 B 校准 `warn` / `block` 写法，并用附录 C 主持会后交接。
 
