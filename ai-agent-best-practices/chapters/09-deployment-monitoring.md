@@ -329,9 +329,30 @@ Agent 发布清单要同时覆盖代码、模型、Prompt、工具和数据。�
 
 这条链路有三个关键约束：第一，安全回归集失败不能被平均成功率抵消；第二，影子流量和早期灰度默认只开放只读工具，写能力要等高风险审批、审计和熔断开关都验证通过后再开放；第三，每次回滚或事故复盘后，都要把新增失败样本回填到第八章的评估集和第十章的安全门禁中。
 
-为了让第九章的发布报告能被第十章的安全门禁直接复用，发布流水线至少要输出同一组字段：`release_id`、`agent_version`、`prompt_hash`、`model_version`、`tool_schema_version`、`golden_tasks_version`、`security_suite_version`、`decision_record_refs`、`gate_decision`、`failed_case_ids`、`safe_trace_links` 和 `audit_event_ids`。普通灰度报告可以只展示摘要，但原始记录必须保留这些字段；否则门禁失败后只能靠聊天记录和截图复盘，无法追溯到底是 Prompt、模型、工具 schema、评估集还是第 3 章选型 ADR 的取舍放宽了边界。
+为了让第九章的发布报告能被第十章的安全门禁直接复用，发布流水线至少要输出同一组字段：`release_id`、`agent_version`、`prompt_hash`、`model_version`、`tool_schema_version`、`golden_tasks_version`、`security_suite_version`、`decision_record_refs`、`eval_sample_coverage`、`gate_decision`、`failed_case_ids`、`safe_trace_links` 和 `audit_event_ids`。普通灰度报告可以只展示摘要，但原始记录必须保留这些字段；否则门禁失败后只能靠聊天记录和截图复盘，无法追溯到底是 Prompt、模型、工具 schema、评估集还是第 3 章选型 ADR 的取舍放宽了边界。
 
-落地时可以把这些字段当作发布报告的消费顺序：先用 `release_id` 和版本字段定位候选变更，再用 `gate_decision` 和 `failed_case_ids` 判断是否允许继续灰度，然后打开 `safe_trace_links` 复盘失败路径，最后通过 `audit_event_ids` 核对权限拒绝、审批、熔断和人工接管是否符合第十章的安全策略。这样读者不只是“保存字段”，而是能在发布会、事故复盘或回滚评审中按同一条证据链行动。
+落地时可以把这些字段当作发布报告的消费顺序：先用 `release_id` 和版本字段定位候选变更，再打开 `decision_record_refs` 和 `eval_sample_coverage` 确认第 8 章是否已经把关键架构、协作拓扑、记忆和工具网关决策转成样本覆盖清单；然后用 `gate_decision` 和 `failed_case_ids` 判断是否允许继续灰度，打开 `safe_trace_links` 复盘失败路径，最后通过 `audit_event_ids` 核对权限拒绝、审批、熔断和人工接管是否符合第十章的安全策略。这样读者不只是“保存字段”，而是能在发布会、事故复盘或回滚评审中按同一条证据链行动。
+
+`eval_sample_coverage` 的作用是把第 8 章 8.5.6 的样本覆盖清单带进发布会，避免“评估通过”掩盖关键决策没有样本。它不需要复制所有样本内容，只需要回答三件事：哪些决策卡已经映射到 Golden Tasks / security 样本，哪些高风险字段仍缺样本，缺口会把本次发布结论压到什么范围。
+
+```yaml
+eval_sample_coverage:
+  source_report: "reports/eval/eval-2026-07-22-001.yaml"
+  covered_decision_refs:
+    - "adr/2026-07-20-model-router.md"
+    - "adr/2026-07-21-crm-tool-gateway.md"
+  covered_fields:
+    - "task_boundary"
+    - "tool_permission_matrix"
+    - "kill_switch"
+  missing_samples:
+    - field: "approval_gate.parameter_binding"
+      required_sample: "SEC-approval-parameter-binding-002"
+      release_impact: "warn_only_read_or_manual_approval_gray"
+  coverage_decision: "warn"
+```
+
+如果 `missing_samples` 涉及写操作权限、跨租户访问、记忆写入、审批参数绑定、kill switch 或事故回放样本，本次 `gate_decision` 不应高于 `warn`；如果缺口对应的能力已经在 `rollout_scope.blocked_tools` 或禁用范围里明确关闭，可以进入只读或人工审批灰度；如果缺口对应能力仍在本次开放范围内，则应写成 `block`。这样灰度决策就能直接消费样本覆盖缺口，而不是只看总通过率。
 
 这样第八章的测试资产、第九章的发布能力和第十章的安全控制就形成闭环：测试发现退化，发布流程阻断风险，监控与 runbook 把线上异常再反哺为新的回归样本。
 
@@ -352,6 +373,13 @@ release_report:
   decision_record_refs:
     - "adr/2026-07-20-model-router.md"
     - "adr/2026-07-21-crm-tool-gateway.md"
+  eval_sample_coverage:
+    coverage_decision: "warn"
+    covered_fields:
+      - "tool_permission_matrix"
+      - "kill_switch"
+    missing_samples:
+      - "SEC-approval-parameter-binding-002"
   gate_decision: "warn" # pass | warn | block
   decision_reason: "只读灰度通过；写操作审批参数绑定仍缺 2 个样例"
   rollout_scope:
