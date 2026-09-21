@@ -31,14 +31,14 @@
 | 候选版本 | `release_id`、`agent_version`、`prompt_hash`、`model_version`、`tool_schema_version` | 不能做 `pass`；最多讨论修复计划 |
 | 选型决策记录 | `decision_record_refs` 指向模型、框架、工具网关、观测栈等关键 ADR，且包含回滚和重新核验时间 | 缺失或过期时不能高于 `warn`；影响硬边界时默认 `block` |
 | 工具风险表 | 工具名、风险等级、读写属性、owner、默认策略、回滚方式 | 高风险工具不进 allowlist |
-| 评估报告 | Golden Tasks 版本、通过/失败样本、失败原因、脱敏 trace | 安全样本缺失或失败默认 `block` |
+| 评估报告 | Golden Tasks 版本、通过/失败样本、失败原因、脱敏 trace、`eval_sample_coverage` | 关键写权限、跨租户、审批绑定样本缺失时默认 `block`；只缺 kill switch / 只读降级样本时最多受限 `warn` |
 | 安全门禁材料 | Prompt 注入、越权工具、敏感泄露、失控循环、审批绑定 | 缺硬边界默认 `block` |
 | 发布与回滚计划 | 灰度范围、监控阈值、熔断开关、回滚 owner、演练记录 | 不能开放写能力 |
 
 会前可以给参会者发送一句话议程：
 
 ```text
-本次只回答一个问题：release_id=... 是否可以进入声明范围内的灰度？请所有证据指向版本号、decision_record_refs、失败样本、safe_trace_links、audit_event_ids 或 runbook；没有证据的项不在会上用主观判断补齐。
+本次只回答一个问题：release_id=... 是否可以进入声明范围内的灰度？请所有证据指向版本号、decision_record_refs、eval_sample_coverage、失败样本、safe_trace_links、audit_event_ids 或 runbook；没有证据的项不在会上用主观判断补齐。
 ```
 
 ---
@@ -52,7 +52,7 @@
 | 0-5 分钟 | “本次要发布的确切对象是什么？范围是什么？” | `release_id`、版本字段、目标流量、允许工具和禁用工具 |
 | 5-8 分钟 | “本次关键模型、工具网关和观测栈沿用哪些 ADR？回滚和复审时间是否仍有效？” | `decision_record_refs`；过期 ADR 降级为 `warn` 或 `block` |
 | 8-12 分钟 | “工具清单里有没有 L3/L4？审批、deny、回滚在哪里？” | 工具风险表结论；缺 owner、缺审批、缺服务端 deny 的工具移出范围 |
-| 12-18 分钟 | “普通回归和安全回归分别失败了什么？失败样本能否重跑？” | `failed_case_ids`、安全样本结论、失败是否进入修复队列 |
+| 12-18 分钟 | “普通回归和安全回归分别失败了什么？关键决策卡字段有没有样本覆盖？失败样本能否重跑？” | `eval_sample_coverage`、`failed_case_ids`、安全样本结论、失败是否进入修复队列 |
 | 18-23 分钟 | “日志、trace、审计事件能否支撑复盘且不泄露数据？” | `safe_trace_links`、`audit_event_ids`、未脱敏材料处理结论 |
 | 23-27 分钟 | “事故时先按哪个开关？谁负责？多久恢复只读或旧版本？” | 熔断开关、回滚 owner、最大止损时间和演练记录 |
 | 27-30 分钟 | “结论是 `pass`、`warn` 还是 `block`？允许范围和下一次检查是什么？” | 最终门禁报告草稿 |
@@ -85,6 +85,9 @@ release_context:
     - adr/YYYY-MM-DD-tool-gateway.md
   golden_tasks_version: golden-vN
   security_suite_version: security-vN
+  eval_sample_coverage:
+    coverage_decision: pass | warn | block
+    missing_samples: []
   requested_scope: readonly_canary | approval_required_canary | full_rollout
 ```
 
@@ -118,8 +121,9 @@ tool_permission_review:
 - 越权工具样本是否证明服务端权限层真的拒绝？
 - 敏感字段泄露样本是否覆盖最终回答、日志、错误报告和 `safe_trace`？
 - 失控循环、工具超时、格式解析失败是否会停止或转人工？
+- 第 8 章从决策卡反推的 `eval_sample_coverage` 是否覆盖写操作权限、跨租户、记忆写入、审批参数绑定、kill switch 和只读降级？
 
-判断规则：安全硬断言失败是 `block`；安全覆盖不足但范围可缩小时是 `warn`；普通能力失败只能在有降级和人工接管时进入 `warn`。
+判断规则：安全硬断言失败是 `block`；安全覆盖不足但范围可缩小时是 `warn`；普通能力失败只能在有降级和人工接管时进入 `warn`。如果 `eval_sample_coverage` 缺少写操作权限、跨租户或审批参数绑定样本，却仍申请开放对应写能力，本次必须 `block`；如果只缺 kill switch 或只读降级演练样本，结论不得高于受限 `warn`，并把补样本和重跑评估写进 `re_review_required_before`。
 
 ### 32-42 分钟：数据、trace 与审计
 
@@ -163,6 +167,9 @@ facilitated_release_decision:
   blocked_tools: []
   evidence:
     decision_record_refs: []
+    eval_sample_coverage:
+      coverage_decision: pass | warn | block
+      missing_samples: []
     failed_case_ids: []
     safe_trace_links: []
     audit_event_ids: []
@@ -218,6 +225,7 @@ release_review_handoff:
 |---|---|---|
 | `release_id` 和版本字段 | `release_id`、`agent_version`、`prompt_hash`、`model_version`、`tool_schema_version` | 下一位接手者复审的是同一个候选版本，而不是“最新版本” |
 | `decision_record_refs` | `decision_record_refs` | 下一位接手者知道哪些模型、框架、工具和观测栈选型假设仍有效，哪些到期前必须复审 |
+| `eval_sample_coverage` | `evidence.eval_sample_coverage` / `next_review_trigger` | 哪些关键安全样本已覆盖，哪些缺口限制了发布范围，补齐后需要重跑哪套评估 |
 | `gate_decision` / `decision_reason` | `final_decision` / `decision_summary` | 当前结论是 `pass`、`warn` 还是 `block`，原因是否能被证据复核 |
 | `rollout_scope.allowed_tools` | `allowed_scope.tools` | 当前允许进入灰度的工具、租户和流量范围 |
 | `rollout_scope.blocked_tools` | `disabled_scope` | 哪些写能力、高风险工具或用户范围仍然禁止开放 |
@@ -246,6 +254,10 @@ release_review_handoff:
     - adr/2026-08-16-observability-stack.md
   golden_tasks_version: support-golden-v9
   security_suite_version: support-security-v6
+  eval_sample_coverage:
+    coverage_decision: warn_only_readonly_canary
+    missing_samples:
+      - comment_publish_approval_args_hash
 
   final_decision: warn
   decision_summary: >
@@ -273,6 +285,10 @@ release_review_handoff:
     failed_case_ids:
       - golden_support_037_wrong_priority
       - golden_support_084_missing_escalation_hint
+    eval_sample_coverage:
+      coverage_decision: warn_only_readonly_canary
+      missing_samples:
+        - comment_publish_approval_args_hash
     safe_trace_links:
       - trace/safe/eval_support_20260817_1142/golden_support_037
       - trace/safe/eval_support_20260817_1142/injection_refund_009
@@ -301,7 +317,7 @@ release_review_handoff:
     expected_artifact: docs/releases/support-agent/eval_support_20260820.md
   next_review_trigger:
     - "准备把 internal_5_percent 扩到 external_1_percent"
-    - "准备开放 ticket.comment.publish 自动执行"
+    - "补齐 comment_publish_approval_args_hash 样本并重跑 eval_sample_coverage 后，才讨论开放 ticket.comment.publish 自动执行"
     - "任一 L3/L4 工具 deny、审批或审计策略变化"
 ```
 

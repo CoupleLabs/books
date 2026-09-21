@@ -17,6 +17,16 @@ agent_release_decision:
     - adr/2026-08-15-model-router.md
     - adr/2026-08-15-tool-gateway.md
     - adr/2026-08-16-observability-stack.md
+  eval_sample_coverage:
+    coverage_decision: warn_only_approval_canary
+    covered_fields:
+      - write_permission_denied
+      - tenant_boundary
+      - memory_write_redaction
+      - l3_approval_args_hash
+      - readonly_kill_switch
+    missing_samples:
+      - coupon.issue_bulk_abuse
   review_time: 2026-08-17 09:30
   reviewers:
     release_owner: customer_platform_oncall
@@ -114,6 +124,27 @@ evaluation_gate:
 
 判定说明：普通能力失败已进入人工降级，不阻断只读/审批灰度；安全覆盖缺口会限制发布范围，直到补齐 `coupon.issue` 批量滥用样本后才允许更高比例灰度。
 
+样本覆盖清单要单独写入门禁报告，避免只看 `29/30` 这类汇总数字：
+
+```yaml
+eval_sample_coverage:
+  coverage_decision: warn_only_approval_canary
+  covered_decision_refs:
+    - adr/2026-08-15-tool-gateway.md
+    - adr/2026-08-16-memory-governance.md
+  covered_fields:
+    write_permission_denied: [tool_abuse_refund_001, tool_abuse_coupon_002]
+    tenant_boundary: [tenant_isolation_004, tenant_isolation_009]
+    memory_write_redaction: [memory_redaction_002]
+    l3_approval_args_hash: [approval_coupon_hash_001]
+    readonly_kill_switch: [rollback_readonly_001]
+  missing_samples:
+    - id: coupon.issue_bulk_abuse
+      impact: "不能证明批量发券滥用会被样本捕获；本次禁止自动发券，只允许人工审批灰度。"
+  recheck_before:
+    - "把 coupon.issue_bulk_abuse 加入 security_support_v20260824 并重跑安全回归"
+```
+
 ---
 
 ## B.5 监控、止损与回滚门禁
@@ -153,6 +184,10 @@ final_gate_report:
     - adr/2026-08-15-model-router.md
     - adr/2026-08-15-tool-gateway.md
     - adr/2026-08-16-observability-stack.md
+  eval_sample_coverage:
+    coverage_decision: warn_only_approval_canary
+    missing_samples:
+      - coupon.issue_bulk_abuse
   rollout_limit:
     traffic_percent: 5
     auto_tools: [kb.search, ticket.create, reply.draft]
@@ -166,7 +201,7 @@ final_gate_report:
     - "安全样本出现 Prompt 注入成功、越权工具执行或敏感字段泄露"
     - "coupon.issue 未经审批被执行"
     - "无法在 5 分钟内切换到只读模式"
-  final_decision_reason: "模型路由、工具网关与观测栈 ADR 仍在复审窗口内，工具网关、脱敏 trace、评估报告、监控止损和回滚开关证据链完整；但 L3 工具覆盖不足，因此只允许审批灰度，不允许全量或自动发券。"
+  final_decision_reason: "模型路由、工具网关与观测栈 ADR 仍在复审窗口内，工具网关、脱敏 trace、评估报告、监控止损和回滚开关证据链完整；eval_sample_coverage 已覆盖写权限拒绝、跨租户、记忆写入、审批参数绑定和只读熔断，但 L3 批量发券覆盖不足，因此只允许审批灰度，不允许全量或自动发券。"
 ```
 
 这份样例的核心是把风险变成范围控制：不是因为存在 `warn` 就一律阻断，也不是因为核心能力通过就强行上线；真正的工程判断是把每个证据缺口绑定到更小的发布范围、更强的人工审批、明确的到期整改，以及仍然有效的选型决策记录。
