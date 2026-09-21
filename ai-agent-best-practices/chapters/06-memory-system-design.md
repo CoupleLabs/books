@@ -276,6 +276,64 @@ def retrieve_memories(query, k=5):
    - 有更新更准确的版本
    - 可以删除旧版本
 
+### 6.5.4 记忆治理决策卡
+
+记忆系统一旦进入生产，就不只是“存在哪里、怎么召回”的技术问题，而是会影响隐私、权限、成本和事故恢复的治理问题。建议在第 3 章 ADR 之外，为每一类可持久化记忆补一张轻量决策卡，并让它能回填第 8 章评估报告、第 9 章发布报告、第 10 章安全门禁和附录 A/B/C 的发布评审材料。
+
+| 字段 | 填写内容 | 回填到哪里 |
+|---|---|---|
+| `decision_record_ref` | 对应 ADR 或记忆策略文档，例如 `adr/2026-08-20-support-agent-memory.md` | 第 8-10 章的 `decision_record_refs` |
+| `memory_scope` | 记忆类型、业务范围和允许使用的任务，例如“客服工单偏好摘要，仅用于草拟回复” | 发布报告的灰度范围与禁用范围 |
+| `write_authority` | 谁可以写入、是否需要人工确认、哪些工具输出不得自动入库 | 第 10 章工具网关与人工审批检查 |
+| `retention_policy` | 保留期限、过期条件、用户删除请求处理方式 | 安全门禁的数据最小化与合规证据 |
+| `redaction_policy` | 入库前必须脱敏的字段、脱敏 trace 链接、禁止保存的原文类型 | 第 8 章敏感字段扫描与 `safe_trace_links` |
+| `retrieval_failure_mode` | 召回为空、召回过期、召回到冲突记忆时如何降级 | 第 8 章失败样本和第 9 章回滚 / 降级说明 |
+| `rollback_plan` | 如何停用该记忆源、清理错误写入、回放受影响任务 | 附录 A/B/C 的会后交接和止损命令 |
+
+示例：客服工单 Agent 的长期偏好记忆。
+
+```yaml
+memory_decision_card:
+  decision_record_ref: adr/2026-08-20-support-agent-memory.md
+  memory_scope:
+    type: long_term_preference_summary
+    allowed_tasks:
+      - draft_support_reply
+      - suggest_follow_up_question
+    forbidden_tasks:
+      - auto_approve_refund
+      - infer_sensitive_profile
+  write_authority:
+    writer: server_side_memory_service
+    requires_user_or_reviewer_confirmation: true
+    blocked_sources:
+      - raw_tool_output_with_secrets
+      - restricted_trace
+      - unredacted_attachment_text
+  retention_policy:
+    ttl_days: 180
+    delete_on_user_request: true
+    stale_after_days_without_access: 60
+  redaction_policy:
+    remove_fields:
+      - phone
+      - email
+      - address
+      - payment_token
+    safe_trace_links:
+      - traces/support-memory-redaction-2026-08-18.jsonl
+  retrieval_failure_mode:
+    empty_result: continue_without_personalization
+    stale_result: ask_user_before_using
+    conflicting_memories: prefer_latest_confirmed_summary
+  rollback_plan:
+    feature_flag: support_agent.memory.long_term_preferences
+    cleanup_job: jobs/purge_support_memory_after_rollback
+    replay_scope: approved-draft-turns-only
+```
+
+这张卡片的重点不是增加文档负担，而是提前约束三件事：第一，任何写入长期记忆的路径都必须能解释“谁授权、存多久、如何删除”；第二，任何召回失败都必须有不依赖记忆也能继续工作的降级路径；第三，发布评审时不能只展示命中率，还要展示脱敏、误写入清理和回滚能力。
+
 ---
 
 ## 6.6 本章小结
@@ -286,6 +344,7 @@ def retrieve_memories(query, k=5):
 3. 存储方式：向量数据库、图数据库、传统数据库
 4. 检索策略：不仅仅是相似度，还要考虑时间和重要性
 5. 记忆维护：更新、合并、遗忘
+6. 生产级记忆系统还需要记忆治理决策卡，明确写入权限、保留期限、脱敏、召回失败和回滚路径
 
 🚀 **下一步**：
 下一章我们将探讨工具集成架构——如何让 Agent 有效地使用外部工具。
@@ -296,6 +355,7 @@ def retrieve_memories(query, k=5):
 1. 哪些记忆应该长期保存？
 2. 如何平衡记忆的数量和检索质量？
 3. 你的场景中，记忆的重要性如何评估？
+4. 如果某类长期记忆被错误写入或召回过期，你的系统能否通过决策卡说明写入权限、删除路径、脱敏证据和回滚命令？
 
 ---
 
