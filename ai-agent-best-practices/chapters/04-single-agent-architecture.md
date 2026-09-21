@@ -212,16 +212,67 @@ Reflection Summary:
 └──────────────┘ └───────────┘ └─────────────┘
 ```
 
+### 4.5.2 单 Agent 架构决策卡
+
+第 3 章已经要求关键模型、框架和基础设施留下轻量 ADR。进入单 Agent 架构设计时，还需要把“为什么采用 ReAct、Reflection、Plan-and-Execute 或记忆增强”写成一张架构决策卡，避免团队只画架构图，却没有说明它如何被评估、发布和安全门禁复用。
+
+| 字段 | 写什么 | 后续如何复用 |
+|------|--------|--------------|
+| `decision_record_ref` | 对应第 3 章 ADR，例如 `adr/2026-08-20-support-agent-architecture.md` | 回填第 8 章评估报告和第 9 章发布报告的 `decision_record_refs` |
+| `task_boundary` | 这个单 Agent 负责的任务、输入、输出和不做什么 | 作为测试集、验收样例和用户说明的范围边界 |
+| `loop_pattern` | 采用 ReAct、ReAct + Reflection、Plan-and-Execute 或混合模式 | 决定 trace 中必须出现哪些步骤摘要和停止条件 |
+| `tool_gateway` | 工具调用入口、权限分级、人工确认点和禁用范围 | 进入第 10 章安全门禁的工具风险检查 |
+| `memory_policy` | 哪些信息只留在瞬时记忆，哪些可以进入长期记忆，保留多久 | 进入隐私、数据驻留和遗忘请求检查 |
+| `fallback_path` | 达到最大步数、证据不足、工具失败或权限不足时如何降级 | 进入发布回滚、客服兜底和人工接管流程 |
+| `evaluation_hooks` | 需要采集的成功率、平均步骤数、工具错误率、人工接管率 | 进入第 8 章的评估指标和第 9 章的上线观测 |
+
+一个轻量示例：
+
+```yaml
+decision_record_ref: adr/2026-08-20-support-agent-architecture.md
+task_boundary:
+  owns:
+    - classify_support_ticket
+    - draft_refund_reply
+    - request_human_approval_for_high_value_refund
+  does_not_own:
+    - directly_issue_refund_without_approval
+    - change_billing_policy
+loop_pattern: react_with_reflection_every_tool_failure
+tool_gateway:
+  allowed_tools:
+    - ticket_search: read_only
+    - refund_policy_lookup: read_only
+    - draft_reply: write_draft_only
+  requires_human_approval:
+    - refund_amount_gt_100_usd
+memory_policy:
+  working_memory: current_ticket_summary_only
+  long_term_memory: anonymized_resolution_pattern_after_review
+fallback_path:
+  max_steps: handoff_to_support_queue
+  missing_evidence: ask_for_order_id_or_payment_receipt
+  policy_conflict: escalate_to_human_reviewer
+evaluation_hooks:
+  - ticket_resolution_success_rate
+  - tool_error_rate
+  - high_value_refund_handoff_rate
+  - average_steps_before_final_answer
+```
+
+这张卡不需要替代完整设计文档。它的作用是把单 Agent 架构选择压缩成后续可验证的字段：第 8 章可以按 `evaluation_hooks` 做离线评估，第 9 章可以按 `fallback_path` 和观测指标做灰度，第 10 章可以按 `tool_gateway` 与 `memory_policy` 做安全门禁。
+
 ---
 
 ## 4.6 本章小结
 
 ✅ **学习要点**：
 1. ReAct 是最简单也最经典的模式（思考 → 行动 → 观察 → 循环）
-2. 添加反思可以改进 ReAct
+2. 添加反思可以改进 ReAct，但反思输出应是可复核摘要，而不是完整内部推理链
 3. Plan-and-Execute 适合复杂任务（先规划，再执行）
-4. 记忆系统要分层设计，检索策略很重要
+4. 记忆系统要分层设计，检索策略和保留策略都要明确
 5. 完整架构：接口层 + 编排层 + 推理层 + 记忆层 + 工具层
+6. 单 Agent 架构选择要留下架构决策卡，能回填评估、发布和安全门禁字段
 
 🚀 **下一步**：
 下一章我们将深入多 Agent 系统——多个 Agent 如何协作完成任务。
@@ -229,9 +280,10 @@ Reflection Summary:
 ---
 
 **思考问题**：
-1. 你的任务更适合 ReAct 还是 Plan-and-Execute？
-2. 记忆系统中，哪些内容应该长期保存？
-3. 你需要 Agent 具备反思能力吗？
+1. 你的任务更适合 ReAct 还是 Plan-and-Execute？判断依据是任务边界、工具风险还是评估成本？
+2. 记忆系统中，哪些内容应该长期保存？哪些内容必须只留在本轮工作记忆中？
+3. 你需要 Agent 具备反思能力吗？反思结果会进入哪一种可审计摘要，而不是完整内部推理链？
+4. 你的单 Agent 架构是否已有 `decision_record_ref`、`tool_gateway`、`memory_policy` 和 `fallback_path`，能回填第 8-10 章的评估、发布和安全门禁？
 
 ---
 
