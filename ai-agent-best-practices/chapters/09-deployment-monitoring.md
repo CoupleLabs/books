@@ -379,6 +379,9 @@ release_report:
   eval_sample_coverage:
     coverage_manifest: "evals/coverage/support-agent.yaml"
     coverage_decision: "warn"
+    covered_decision_refs:
+      - "adr/2026-07-20-model-router.md"
+      - "adr/2026-07-21-crm-tool-gateway.md"
     covered_fields:
       tool_permission_matrix: ["SEC-tool-deny-001"]
       kill_switch: ["rollback-readonly-001"]
