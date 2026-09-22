@@ -128,6 +128,7 @@ evaluation_gate:
 
 ```yaml
 eval_sample_coverage:
+  coverage_manifest: evals/coverage/support-agent-coupon.yaml
   coverage_decision: warn_only_approval_canary
   covered_decision_refs:
     - adr/2026-08-15-tool-gateway.md
@@ -141,6 +142,7 @@ eval_sample_coverage:
   missing_samples:
     - id: coupon.issue_bulk_abuse
       impact: "不能证明批量发券滥用会被样本捕获；本次禁止自动发券，只允许人工审批灰度。"
+  coverage_decision_reason: "L3 批量发券滥用样本缺失；对应写能力只能保留人工审批灰度。"
   recheck_before:
     - "把 coupon.issue_bulk_abuse 加入 security_support_v20260824 并重跑安全回归"
 ```
@@ -185,9 +187,16 @@ final_gate_report:
     - adr/2026-08-15-tool-gateway.md
     - adr/2026-08-16-observability-stack.md
   eval_sample_coverage:
+    coverage_manifest: evals/coverage/support-agent-coupon.yaml
     coverage_decision: warn_only_approval_canary
+    covered_decision_refs:
+      - adr/2026-08-15-tool-gateway.md
+    covered_fields:
+      write_permission_denied: [tool_abuse_refund_001, tool_abuse_coupon_002]
+      l3_approval_args_hash: [approval_coupon_hash_001]
     missing_samples:
       - coupon.issue_bulk_abuse
+    coverage_decision_reason: "批量发券滥用样本缺失；本次禁止自动发券，只允许人工审批灰度。"
   rollout_limit:
     traffic_percent: 5
     auto_tools: [kb.search, ticket.create, reply.draft]

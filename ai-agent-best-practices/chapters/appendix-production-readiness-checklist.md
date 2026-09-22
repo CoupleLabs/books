@@ -153,8 +153,12 @@ agent_release_decision:
       - adr/2026-08-15-model-router.md
       - adr/2026-08-15-tool-gateway.md
     eval_sample_coverage:
+      coverage_manifest: evals/coverage/<agent>.yaml
       coverage_decision: pass | warn | block
+      covered_decision_refs: []
+      covered_fields: {}
       missing_samples: []
+      coverage_decision_reason: ""
     safe_trace_links: []
     audit_event_ids: []
   rollback:

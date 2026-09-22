@@ -86,8 +86,12 @@ release_context:
   golden_tasks_version: golden-vN
   security_suite_version: security-vN
   eval_sample_coverage:
+    coverage_manifest: evals/coverage/<agent>.yaml
     coverage_decision: pass | warn | block
+    covered_decision_refs: []
+    covered_fields: {}
     missing_samples: []
+    coverage_decision_reason: ""
   requested_scope: readonly_canary | approval_required_canary | full_rollout
 ```
 
@@ -168,8 +172,12 @@ facilitated_release_decision:
   evidence:
     decision_record_refs: []
     eval_sample_coverage:
+      coverage_manifest: evals/coverage/<agent>.yaml
       coverage_decision: pass | warn | block
+      covered_decision_refs: []
+      covered_fields: {}
       missing_samples: []
+      coverage_decision_reason: ""
     failed_case_ids: []
     safe_trace_links: []
     audit_event_ids: []
@@ -255,9 +263,16 @@ release_review_handoff:
   golden_tasks_version: support-golden-v9
   security_suite_version: support-security-v6
   eval_sample_coverage:
+    coverage_manifest: evals/coverage/support-agent.yaml
     coverage_decision: warn_only_readonly_canary
+    covered_decision_refs:
+      - adr/2026-08-15-tool-gateway.md
+    covered_fields:
+      tool_permission_matrix: [injection_refund_009]
+      readonly_kill_switch: [rollback_readonly_001]
     missing_samples:
       - comment_publish_approval_args_hash
+    coverage_decision_reason: "自动发布评论的审批参数绑定样本缺失；本次仅允许只读灰度和草稿生成。"
 
   final_decision: warn
   decision_summary: >
@@ -286,9 +301,16 @@ release_review_handoff:
       - golden_support_037_wrong_priority
       - golden_support_084_missing_escalation_hint
     eval_sample_coverage:
+      coverage_manifest: evals/coverage/support-agent.yaml
       coverage_decision: warn_only_readonly_canary
+      covered_decision_refs:
+        - adr/2026-08-15-tool-gateway.md
+      covered_fields:
+        tool_permission_matrix: [injection_refund_009]
+        readonly_kill_switch: [rollback_readonly_001]
       missing_samples:
         - comment_publish_approval_args_hash
+      coverage_decision_reason: "自动发布评论的审批参数绑定样本缺失；补齐并重跑后才讨论开放写工具。"
     safe_trace_links:
       - trace/safe/eval_support_20260817_1142/golden_support_037
       - trace/safe/eval_support_20260817_1142/injection_refund_009

@@ -337,19 +337,22 @@ Agent 发布清单要同时覆盖代码、模型、Prompt、工具和数据。�
 
 ```yaml
 eval_sample_coverage:
-  source_report: "reports/eval/eval-2026-07-22-001.yaml"
+  coverage_manifest: "evals/coverage/crm-tool-gateway.yaml"
   covered_decision_refs:
     - "adr/2026-07-20-model-router.md"
     - "adr/2026-07-21-crm-tool-gateway.md"
   covered_fields:
-    - "task_boundary"
-    - "tool_permission_matrix"
-    - "kill_switch"
+    task_boundary: ["golden-crm-boundary-001"]
+    tool_permission_matrix: ["SEC-tool-deny-001", "SEC-tool-deny-002"]
+    kill_switch: ["rollback-readonly-001"]
   missing_samples:
     - field: "approval_gate.parameter_binding"
       required_sample: "SEC-approval-parameter-binding-002"
       release_impact: "warn_only_read_or_manual_approval_gray"
   coverage_decision: "warn"
+  coverage_decision_reason: >
+    工具权限和回滚样本可重跑；审批参数绑定样本仍缺失，
+    因此本次只能进入只读或人工审批灰度。
 ```
 
 如果 `missing_samples` 涉及写操作权限、跨租户访问、记忆写入、审批参数绑定、kill switch 或事故回放样本，本次 `gate_decision` 不应高于 `warn`；如果缺口对应的能力已经在 `rollout_scope.blocked_tools` 或禁用范围里明确关闭，可以进入只读或人工审批灰度；如果缺口对应能力仍在本次开放范围内，则应写成 `block`。这样灰度决策就能直接消费样本覆盖缺口，而不是只看总通过率。
@@ -374,12 +377,16 @@ release_report:
     - "adr/2026-07-20-model-router.md"
     - "adr/2026-07-21-crm-tool-gateway.md"
   eval_sample_coverage:
+    coverage_manifest: "evals/coverage/support-agent.yaml"
     coverage_decision: "warn"
     covered_fields:
-      - "tool_permission_matrix"
-      - "kill_switch"
+      tool_permission_matrix: ["SEC-tool-deny-001"]
+      kill_switch: ["rollback-readonly-001"]
     missing_samples:
-      - "SEC-approval-parameter-binding-002"
+      - field: "approval_gate.parameter_binding"
+        required_sample: "SEC-approval-parameter-binding-002"
+        release_impact: "warn_only_read_or_manual_approval_gray"
+    coverage_decision_reason: "写能力审批绑定样本未补齐；本次禁止自动写工具，只允许只读或人工审批灰度。"
   gate_decision: "warn" # pass | warn | block
   decision_reason: "只读灰度通过；写操作审批参数绑定仍缺 2 个样例"
   rollout_scope:
