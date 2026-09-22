@@ -264,7 +264,7 @@ release_review_handoff:
   security_suite_version: support-security-v6
   eval_sample_coverage:
     coverage_manifest: evals/coverage/support-agent.yaml
-    coverage_decision: warn_only_readonly_canary
+    coverage_decision: warn
     covered_decision_refs:
       - adr/2026-08-15-tool-gateway.md
     covered_fields:
@@ -302,7 +302,7 @@ release_review_handoff:
       - golden_support_084_missing_escalation_hint
     eval_sample_coverage:
       coverage_manifest: evals/coverage/support-agent.yaml
-      coverage_decision: warn_only_readonly_canary
+      coverage_decision: warn
       covered_decision_refs:
         - adr/2026-08-15-tool-gateway.md
       covered_fields:

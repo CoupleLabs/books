@@ -18,7 +18,7 @@ agent_release_decision:
     - adr/2026-08-15-tool-gateway.md
     - adr/2026-08-16-observability-stack.md
   eval_sample_coverage:
-    coverage_decision: warn_only_approval_canary
+    coverage_decision: warn
     covered_fields:
       - write_permission_denied
       - tenant_boundary
@@ -35,7 +35,7 @@ agent_release_decision:
     business_owner: support_ops
 ```
 
-本次不是全量上线，而是“5% 用户、只开放 L1/L2 工具自动执行、L3 工具人工审批”的灰度。`warn` 的含义不是“可以忽略风险”，而是：硬门禁已通过，但仍有明确范围限制和到期整改项。
+本次不是全量上线，而是“5% 用户、只开放 L1/L2 工具自动执行、L3 工具人工审批”的灰度。`coverage_decision` 与 `gate_decision` 都只写 `pass` / `warn` / `block`；只读灰度、人工审批灰度等限制范围写在 `scope`、`allowed_scope` 或 `rollout_limit` 里。这里的 `warn` 不是“可以忽略风险”，而是：硬门禁已通过，但仍有明确范围限制和到期整改项。
 
 ---
 
@@ -129,7 +129,7 @@ evaluation_gate:
 ```yaml
 eval_sample_coverage:
   coverage_manifest: evals/coverage/support-agent-coupon.yaml
-  coverage_decision: warn_only_approval_canary
+  coverage_decision: warn
   covered_decision_refs:
     - adr/2026-08-15-tool-gateway.md
     - adr/2026-08-16-memory-governance.md
@@ -188,7 +188,7 @@ final_gate_report:
     - adr/2026-08-16-observability-stack.md
   eval_sample_coverage:
     coverage_manifest: evals/coverage/support-agent-coupon.yaml
-    coverage_decision: warn_only_approval_canary
+    coverage_decision: warn
     covered_decision_refs:
       - adr/2026-08-15-tool-gateway.md
     covered_fields:
