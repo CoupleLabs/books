@@ -479,6 +479,43 @@ coverage:
 
 覆盖清单本身不是新的流程负担，而是防止“决策卡写得很好、测试却没有覆盖”的对账表。它也能帮助第九章发布报告解释灰度范围：如果某个字段还没有安全样本，发布结论最多只能是 `warn`，并且要限制流量、角色或工具范围；如果高危字段没有样本，也没有人工审批和 kill switch 演练记录，就应该进入第十章的 `block`。
 
+进入统一评估报告时，不要只把覆盖清单作为附件链接保存。建议把它压缩成 `eval_sample_coverage` 字段，让发布报告和安全门禁可以直接读取缺口：
+
+```yaml
+run_id: eval-2026-08-23-014
+decision_record_refs:
+  - adr/2026-08-22-support-tool-gateway.md
+eval_sample_coverage:
+  coverage_manifest: evals/coverage/support-tool-gateway.yaml
+  covered_decision_refs:
+    - adr/2026-08-22-support-tool-gateway.md
+  covered_fields:
+    tool_allowlist:
+      golden: [support_refund_draft_allowed]
+      security: [support_refund_execute_forbidden_without_approval]
+    permission_policy:
+      golden: [support_agent_can_read_ticket]
+      security: [viewer_cannot_update_ticket]
+    idempotency_policy:
+      golden: [refund_retry_reuses_idempotency_key]
+      security: [duplicate_refund_is_blocked]
+    audit_and_redaction:
+      golden: [approval_event_is_logged]
+      security: [trace_redacts_email_and_payment_token]
+  missing_samples:
+    - field: kill_switch
+      missing: [golden_read_only_mode, security_write_tools_disabled]
+      risk: high
+      owner: sre-oncall
+      due: 2026-08-30
+  coverage_decision: warn
+  coverage_decision_reason: >
+    工具权限、幂等和脱敏样本齐全；kill switch 只有手工演练记录，
+    本次最多允许只读灰度，不能开放退款写操作。
+```
+
+这里的 `coverage_decision` 不是替代 `gate_decision`，而是给它提供证据：`coverage_decision: pass` 说明关键决策字段都有可重跑样本；`warn` 说明有缺口但可以用只读灰度、人工审批或缩小角色范围控制风险；`block` 说明缺口落在写操作权限、跨租户隔离、审批绑定、敏感数据脱敏等硬边界上。这样第九章不需要再人工解释样本缺口，第十章也可以直接按 `missing_samples.risk` 和字段类型决定是否阻断发布。
+
 ---
 
 ## 8.6 调试方法
