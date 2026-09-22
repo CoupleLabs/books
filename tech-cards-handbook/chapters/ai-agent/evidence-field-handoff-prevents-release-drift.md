@@ -8,6 +8,7 @@
 - 不要把字段边界写成口号。导读、章节小结、发布报告模板和安全清单里使用同一组字段名，避免“评估报告”“发布报告”“门禁报告”各自发明近义词。
 - 字段 handoff 必须保留版本信息：`agent_version`、`prompt_hash`、`model_version`、`tool_schema_version`、`golden_tasks_version` 或等价字段至少能解释行为变化来自哪里。
 - `safe_trace_links` 只指向脱敏执行 trace；不要为了调试方便把受限执行 trace、未脱敏工具参数或本机绝对路径塞进公开报告。
+- 决策字段只承载稳定枚举，范围限制放到单独字段：例如 `coverage_decision` 只能是 `pass` / `warn` / `block`，不要写成 `warn_only_readonly_canary`；只读灰度、人工审批、禁止写工具等限制写入 `allowed_scope`、`rollout_limit`、`release_impact` 或 `disabled_scope`。
 - 验证时至少检查两端：生产者示例是否写出字段，消费者小结/清单是否使用同名字段；只检查单个 Markdown 文件容易漏掉跨章节漂移。
 
 **示例**：
@@ -28,6 +29,14 @@ evidence_handoff:
     tool_schema_version: tools-v17
     golden_tasks_version: golden-v12
     gate_decision: warn
+    eval_sample_coverage:
+      coverage_decision: warn
+      coverage_decision_reason: L3 写工具审批绑定样本缺失，本轮只允许人工审批灰度。
+      allowed_scope:
+        - read_only_canary
+        - manual_approval_for_L3
+      disabled_scope:
+        - automatic_write_tools
     failed_case_ids:
       - refund_requires_approval
     safe_trace_links:
@@ -43,7 +52,7 @@ chapter8 = Path("ai-agent-best-practices/chapters/08-testing-debugging.md").read
 chapter9 = Path("ai-agent-best-practices/chapters/09-deployment-monitoring.md").read_text()
 chapter10 = Path("ai-agent-best-practices/chapters/10-safety-ethics.md").read_text()
 
-for field in ["run_id", "gate_decision", "failed_case_ids", "safe_trace_links"]:
+for field in ["run_id", "gate_decision", "eval_sample_coverage", "failed_case_ids", "safe_trace_links"]:
     assert field in chapter8
     assert field in chapter9
     assert field in chapter10
@@ -58,8 +67,9 @@ assert "release_id" in chapter9 and "release_id" in chapter10
 - 第 8 章示例改了 `run_id`，第 9 章小结仍说“沉淀 release_id”，导读和正文边界不一致。
 - 安全清单只写“查看评估结果”，没有列出 `gate_decision`、`failed_case_ids` 和 `safe_trace_links`，导致 `warn` / `block` 无法重跑最小失败集。
 - 报告里混用 `trace_url`、`debug_link`、`safe_trace` 三套名字，权限 owner 无法判断哪一个可以公开给业务方。
+- 把范围限制塞进决策枚举：`coverage_decision: warn_only_readonly_canary` 会让后续 checker 既无法按 `warn` 统计，也无法稳定判断只读灰度范围；应拆成 `coverage_decision: warn` 加 `allowed_scope` / `disabled_scope`。
 - 最终 summary 只说“字段已对齐”，没有说明扫描了哪些文件、哪些字段、哪些消费者。
 
-**检查**：看到跨阶段证据字段时，先问：字段由谁生产、由谁补齐、由谁消费？导读、正文、小结、模板和清单是否使用同名字段？版本字段是否足以复现候选变更？trace 链接是否只指向脱敏执行 trace？验证是否同时覆盖生产端和消费端？如果任一答案不清楚，本轮先补字段 handoff，再继续扩写流程。
+**检查**：看到跨阶段证据字段时，先问：字段由谁生产、由谁补齐、由谁消费？导读、正文、小结、模板和清单是否使用同名字段？版本字段是否足以复现候选变更？trace 链接是否只指向脱敏执行 trace？决策字段的合法值是否保持稳定枚举，范围、角色、灰度比例和禁用能力是否放在独立 scope 字段？验证是否同时覆盖生产端和消费端？如果任一答案不清楚，本轮先补字段 handoff，再继续扩写流程。
 
 可复制执行表见 `books/tech-cards-handbook/samples/ai-agent-evidence-field-handoff-one-pager.md`：先填字段链，再跑生产端/消费端同名字段检查，并在 notebook 里区分“字段名一致”和“真实流水线已跑通”。
