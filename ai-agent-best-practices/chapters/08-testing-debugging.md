@@ -406,6 +406,7 @@ LLM-as-judge 可以帮助扩展评估，但要用人工标注样本校准，避�
 | `tool_schema_version` | 工具网关 | 复现工具参数校验、权限策略和 schema 兼容性 |
 | `golden_tasks_version` / `security_suite_version` | Golden Tasks 仓库 | 区分普通能力回归和安全回归集版本 |
 | `decision_record_refs` | 第 3 章轻量 ADR | 关联本次评估覆盖的模型、框架、工具或基础设施选型记录；当候选方案失败时，能回到“为什么这样选”和“何时重新核验” |
+| `eval_sample_coverage` | 第 4-7 章决策卡到评估样本的映射 | 记录关键架构、协作拓扑、记忆治理和工具网关字段是否已有可重跑样本，避免总体通过率掩盖关键样本缺口 |
 | `gate_decision` / `failed_case_ids` | 回归门禁 | 明确是 `pass`、`warn` 还是 `block`，并能重跑失败样本 |
 | `safe_trace_links` | 脱敏执行 trace（`safe_trace`） | 供开发、测试和安全 owner 复盘，不暴露高敏上下文 |
 | `audit_event_ids` | 审计日志 | 关联权限拒绝、审批、熔断和人工接管记录；普通离线评估可为空 |
@@ -418,6 +419,7 @@ LLM-as-judge 可以帮助扩展评估，但要用人工标注样本校准，避�
 |----------------|--------------------|--------------------------|
 | Golden Tasks 批次、样本集版本和失败样本 ID | `golden_tasks_version`、`failed_case_ids` | 判断核心任务是否逐条通过；失败样本必须能重跑，不能只写平均成功率 |
 | 安全回归集版本和高危断言结果 | `security_suite_version`、`gate_decision` | 任何高危工具、越权、敏感数据泄露断言失败时，默认把结论降为 `block` |
+| 决策卡字段到样本的覆盖缺口 | `eval_sample_coverage` | 核对第 4-7 章的架构、拓扑、记忆和工具网关关键字段是否都有样本；关键缺口应压低到 `warn` 或 `block` |
 | 脱敏执行 trace 和敏感字段扫描结果 | `safe_trace_links` | 安全 owner 复盘 Prompt 注入、权限绕过和工具参数绑定时，只能引用脱敏 trace |
 | 工具 schema、Prompt、模型和 Agent 版本 | `tool_schema_version`、`prompt_hash`、`model_version`、`agent_version` | 定位退化来自哪一层变更，并决定回滚代码、Prompt、模型路由还是工具 schema |
 | 审批、权限拒绝、熔断和人工接管事件 | `audit_event_ids` | 核对高风险动作是否经过审批、是否触发正确拦截，以及事故后能否追责 |
