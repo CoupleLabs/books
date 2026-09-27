@@ -27,16 +27,15 @@
 Case Publishing Ladder
 
 1. Source
-- 来源类型：30 分钟路线 / 固定范围审查 / 发布反馈 / 公开项目复盘
-- 是否真实材料：真实脱敏 / 合成样例 / 公开项目
-- 是否允许公开：Yes / No / Unknown
+- source：30 分钟路线 / 固定范围审查 / 发布反馈 / 公开项目复盘（保留入口类型，不写私人联系方式）
+- material_type：真实脱敏 / 合成样例 / 公开项目
+- public_boundary：Yes / No / Unknown；必须排除的客户名、仓库名、日志片段、绝对路径：
 
-2. Evidence shape
-- PR / diff：
-- 失败命令或验证命令：
-- agent log / final report：
-- review comment / 用户原话：
-- 缺失证据：
+2. Feedback evidence shape
+- quote：原话或 review comment（不要先改写成需求结论）：
+- evidence_shape：PR / diff / failed command / agent log / final report / review comment / 只有互动量：
+- proof_link_or_location：可复核位置（issue、PR、命令输出、脱敏摘要；不写未授权私密 URL）：
+- missing_evidence：
 
 3. Claim labels
 - Fact：
@@ -46,10 +45,13 @@ Case Publishing Ladder
 - Stop：
 
 4. Publishing decision
-- Continue / Narrow / Stop：
-- Next evidence needed：
-- 可发布形态：匿名案例 / 公开案例 / 方法样板 / 不发布
+- decision：Continue / Narrow / Stop：
+- next_evidence_needed：下一条可获取证据，不写“继续观察”这种空动作：
+- reusable_asset：审查报告 / 方法样板 / 命令梯 / 证据请求；若没有复用形态则写 None：
+- publish_shape：匿名案例 / 公开案例 / 方法样板 / 不发布
 ```
+
+如果输入来自发布反馈，先填 `quote`、`evidence_shape`、`public_boundary`、`claim_label`、`next_evidence_needed`；互动量只能放在 hook 备注里，不能替代 evidence shape。
 
 ## 从报告到案例的四步
 
@@ -62,10 +64,13 @@ Case Publishing Ladder
 
 ```text
 本案例来自一次固定范围 AI 编程审查；路径、业务名和私有上下文已脱敏。
+Source：<入口类型>；Material type：<真实脱敏 / 合成样例 / 公开项目>；Public boundary：<允许公开范围>。
+Quote："<原话或 review comment>"；Evidence shape：<命令 / PR / log / final report / 只有互动量>。
 Fact：本轮只验证了 <命令 / 文件 / review comment>，结果是 <摘要>。
 Inference：基于这些证据，我们优先判断风险集中在 <范围>，而不是 <未证明范围>。
 Unverified：未检查 <生产数据 / 权限 / 浏览器 smoke / 长期指标>。
 Next evidence needed：下一步只需要补 <一条命令 / 一个日志片段 / 一个授权确认>。
+Reusable asset：<报告 / 方法样板 / 命令梯 / 证据请求 / None>。
 Publishing decision：Continue / Narrow / Stop，因为 <证据形状 + 公开边界>。
 ```
 
@@ -73,9 +78,12 @@ Publishing decision：Continue / Narrow / Stop，因为 <证据形状 + 公开�
 
 发布或交给下一轮前检查：
 
-- 是否写明来源是“真实脱敏、合成样例还是公开项目”？
+- 是否写明来源是“真实脱敏、合成样例还是公开项目”，并保留入口类型而不是私人身份？
+- 每条发布反馈是否保留 `quote`、`evidence_shape`、`public_boundary`、`next_evidence_needed` 和 `decision`？
 - 每个核心 claim 是否标了 `Fact`、`Inference`、`Unverified`、`Private` 或 `Stop`？
 - 是否把用户原话、PR、命令、log、final report 或 review comment 留成可复核证据，而不是只保留 AI 总结？
+- 是否把点赞、收藏、转发单独降级为 hook 信号，没有混进 `Fact` 或 `Continue`？
 - 是否删除了无证据的收益数字、转化率、事故率和客户画像？
 - 是否确认公开边界；如果没有确认，是否降级为方法样板或停止发布？
+- 是否写出 `reusable_asset`；如果没有可复用形态，是否明确写 `None` 而不是硬凑模板？
 - 是否用 `Continue / Narrow / Stop` 收口，并写出下一步第一条证据动作？
