@@ -1,6 +1,6 @@
 # AI Agent 系统实践卡片
 
-本目录按“一张卡片一个 Markdown 文件”维护，共 92 张。文件名使用英文 `kebab-case`。
+本目录按“一张卡片一个 Markdown 文件”维护，共 93 张。文件名使用英文 `kebab-case`。
 
 每张卡片解决一个工程问题。先选择当前任务的入口，需要背景时再查看目录；书中示例流程不自动成为所在项目的执行规则。
 
@@ -117,6 +117,7 @@
 | AI 辅助 PR 审查路径要像产品阶梯，不要只是一组文章 | [ai-assisted-pr-review-path-is-product-ladder.md](ai-assisted-pr-review-path-is-product-ladder.md) |
 | 先复用已有技能，不要把每条观察都写成新技能 | [reuse-existing-skill-before-new-skill.md](reuse-existing-skill-before-new-skill.md) |
 | 下一条安全命令梯不是测试清单，不要只写“再跑一遍” | [next-safe-command-ladder-is-not-test-list.md](next-safe-command-ladder-is-not-test-list.md) |
+| 测试地图要指向下一段风险，不要写成覆盖清单 | [test-map-names-next-risk.md](test-map-names-next-risk.md) |
 | 匿名案例不能编造证据，不要把样板写成战报 | [anonymous-case-must-not-invent-evidence.md](anonymous-case-must-not-invent-evidence.md) |
 | 公开案例先分事实、推断和未验证，不要把审查记录直接写成结论 | [public-case-separates-facts-inferences-unverified.md](public-case-separates-facts-inferences-unverified.md) |
 | 模板入口先分两层，不要让 Agent 复制错输入 | [two-layer-template-entry-prevents-wrong-copy.md](two-layer-template-entry-prevents-wrong-copy.md) |
