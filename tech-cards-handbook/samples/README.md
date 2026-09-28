@@ -24,13 +24,15 @@
 | 部分边界没有覆盖，但本轮验证没有失败 | [`ai-agent-unverified-handoff-one-pager.md`](ai-agent-unverified-handoff-one-pager.md) | 拆开已验证事实、未验证原因、结论措辞和下一步第一条动作 |
 | 验证被失败阻断，需要把失败证据交给下一轮 | [`ai-agent-verification-failure-handoff-template.md`](ai-agent-verification-failure-handoff-template.md) | 固定“已验证 / 未验证 / 结论措辞 / 下一步 / 证据位置”字段 |
 | 最终报告容易漏字段 | [`ai-agent-final-report-field-quickref.md`](ai-agent-final-report-field-quickref.md) | 核对成果、验证、notebook、commit hash、未接管边界和下一段接力点 |
-| 想把 AI 编程审查变成固定范围付费交付 | [`ai-agent-audit-report-one-pager.md`](ai-agent-audit-report-one-pager.md) | 用一页纸输出 Scope、Top Risks、下一条安全命令梯、handoff 和 Continue / Narrow / Stop 判断 |
-| 想把首份审查报告安全推进成匿名/公开案例 | [`ai-agent-case-publishing-ladder-one-pager.md`](ai-agent-case-publishing-ladder-one-pager.md) | 按证据形状、公开边界和 claim 标签决定 Continue / Narrow / Stop，避免把样板包装成战报 |
+| 想把 AI 编程审查变成固定范围付费交付 | [`ai-agent-audit-report-one-pager.md`](ai-agent-audit-report-one-pager.md) | 用一页纸输出 Scope、Top Risks、下一条安全命令梯、handoff 和 Continue / Narrow / Stop 判断；该判断只决定下一步审查/取证，不自动授权公开案例 |
+| 想把首份审查报告安全推进成匿名/公开案例 | [`ai-agent-case-publishing-ladder-one-pager.md`](ai-agent-case-publishing-ladder-one-pager.md) | 在首份报告之后另填 Source、Evidence shape、Public boundary、Next evidence needed 和 Reusable asset，再按 claim 标签决定 Continue / Narrow / Stop，避免把样板包装成战报 |
 | 一条观察看起来值得沉淀成新 skill，但还不确定是否已经可复用 | [`ai-agent-skill-reuse-before-new-skill-one-pager.md`](ai-agent-skill-reuse-before-new-skill-one-pager.md) | 先记录观察快照、复用路径、停止条件和技能化门槛，避免把单次 Narrow 结果误写成新 skill |
 | Agent 准备好外发文案或付费 offer，但没有明确发布授权 | [`ai-agent-external-publish-authorization-one-pager.md`](ai-agent-external-publish-authorization-one-pager.md) | 填授权包（渠道、账号、联系路径、观察窗口），缺任一项就不发布；配套 `chapters/ai-agent/external-publish-needs-authorization.md` |
 | 发布脚本已经准备接 `--push`，但担心 review note、dry-run sample 或旧日期记录被误用 | [`ai-agent-publish-gate-review-note-one-pager.md`](ai-agent-publish-gate-review-note-one-pager.md) | 填 canonical review note、checker 输出、六个硬门禁和未触发副作用；配套 `chapters/ai-agent/publish-gate-fields-before-push.md` |
 
 ### 发布相关场景
+
+首份审查报告和案例发布是两段不同入口：先用 [审查报告一页纸](ai-agent-audit-report-one-pager.md) 判断下一步是否继续、收窄或停止；只有获得可引用证据和公开边界后，才切到 [案例发布阶梯](ai-agent-case-publishing-ladder-one-pager.md)。不要把报告里的 `Continue` 当成发布授权。
 
 只有本轮涉及发布时才使用 [发布门禁一页纸](ai-agent-publish-gate-review-note-one-pager.md)，按缺口查看 review note、readiness 或 fixture 小节。它的生产发布边界不适用于普通文案修订。
 
