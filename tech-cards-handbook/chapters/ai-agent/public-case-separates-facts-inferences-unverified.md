@@ -24,6 +24,7 @@ AI 编程审查或 Agent 工作流复盘很容易从“我看到了这些证据�
 2. **事实和推断分段**：事实回答“发生了什么”，推断回答“为什么先查这里”。
 3. **未验证项不要消失**：读者最需要知道边界；把缺口写成 `Next evidence needed`，而不是省略。
 4. **公开版本只保留可公开证据**：私有证据可以支撑内部判断，但公开稿只写脱敏摘要。
+5. **先过案例边界再写正文**：如果材料来自首份审查报告，先确认 [`first-report-before-consulting.md`](first-report-before-consulting.md) 中的报告结论没有被误当成公开授权；再补 `Evidence shape`、`Public boundary`、`Reusable asset` 和可引用证据。
 
 ## 示例
 
@@ -50,6 +51,7 @@ Fact: focused reducer test 暴露了 error branch 与 empty state 的分支混�
 Inference: 因为风险集中在状态语义而不是类型错误，本轮优先建议补 reducer 分支测试，再做最小 UI smoke。
 Unverified: 未执行浏览器 smoke，未观察生产数据，也没有足够证据声称“显著提升质量”。
 Next evidence needed: 补一条错误态 UI smoke，或记录使用方按建议修改后的验证结果。
+Public boundary: 只能写脱敏方法和证据类型；不能引用客户原话、仓库名或收益数字。
 ```
 
 这段看起来没有“战报”刺激，但它让读者知道哪些可以相信、哪些还不能相信。
@@ -59,6 +61,7 @@ Next evidence needed: 补一条错误态 UI smoke，或记录使用方按建议�
 - **把推断写成事实**：例如把“可能影响错误态渲染”写成“已经导致线上故障”。
 - **删除未验证项**：省略 `Unverified` 会让案例更流畅，但也会隐藏方法边界。
 - **用客户反馈替代技术证据**：用户说“有用”是反馈事实，不等于修复已经上线或指标已经改善。
+- **用报告决策替代发布边界**：首份报告的 `Continue / Narrow / Stop` 是交付判断，不是案例发布判断；公开前必须另写 `Public boundary` 和 `Next evidence needed`。
 - **把脱敏当作自由改编**：可以替换名称和路径，不能改变验证结果、失败原因和因果顺序。
 - **为了转化补收益数字**：没有来源的百分比、节省小时数和事故率，比没有数字更危险。
 
@@ -71,7 +74,8 @@ Next evidence needed: 补一条错误态 UI smoke，或记录使用方按建议�
 3. `Inference` 是否写明依据和不确定性，没有伪装成确定结果？
 4. `Unverified` 是否保留在公开稿或转成 `Next evidence needed`？
 5. `Private` 信息是否只留下公共安全摘要，没有泄露客户、仓库、代码或权限边界？
-6. 如果出现 `Stop`，是否真的停止发布，而不是继续包装成匿名案例？
+6. 如果材料来自首份报告，是否另行补齐 `Evidence shape`、`Public boundary`、`Reusable asset` 和可引用证据？
+7. 如果出现 `Stop`，是否真的停止发布，而不是继续包装成匿名案例？
 
 最后把发布动作落到 `Continue / Narrow / Stop`：证据充分就继续发布；证据局部不足就缩小为方法样板；授权、合规或证据链断裂就停止。
 
