@@ -18,11 +18,15 @@
 - Included: <本轮实际查看的文件、命令、记录>
 - Excluded: <未接触的生产环境、凭据、外部服务、全量代码区域>
 - Evidence inspected: <真实命令输出、CI 记录、diff、文档或日志位置>
+- Evidence shape: <PR / diff / failed command / agent log / final report / review comment；没有就写 missing>
+- Source / material type: <固定范围审查 / 30 分钟路线 / 发布反馈；真实脱敏 / 合成样例 / 公开项目>
+- Public boundary: <是否可外发、必须脱敏或禁止公开的相对路径 / repo 名 / 日志片段>
 
 ## Executive Summary
 - Decision: Continue / Narrow / Stop
 - Main reason: <用一两句话说明最主要风险或推进依据>
 - Next owner action: <下一轮第一条可执行命令、文件读取或人工检查>
+- Next evidence needed: <如果要继续服务或发布案例，下一条必须补齐的证据>
 
 ## Top Risks
 | Priority | Risk | Evidence | Recommended fix |
@@ -40,6 +44,8 @@
 - Skipped checks: <没有覆盖的检查和原因>
 - Unverified items: <不能得出的结论>
 - Next owner action: <下一轮第一条动作>
+- Reusable asset: <审查报告 / 方法样板 / 命令梯 / 证据请求 / None>
+- Case publishing boundary: <Continue / Narrow / Stop；只有证据链和公开边界足够时才允许进入案例草稿>
 
 ## Continue / Narrow / Stop
 - Continue if: <证据足够、风险可控、下一条验证明确>
@@ -57,6 +63,21 @@
 | 20-25 分钟 | 写下一条安全命令梯，每级都写 pass/fail 语义 | Next Safe Command Ladder |
 | 25-30 分钟 | 做 Continue / Narrow / Stop 判断，并写下一轮第一条动作 | Executive Summary |
 
+## 反馈证据补丁
+
+如果这份报告之后要进入案例、销售页或公开样板，不要只复用 `Executive Summary`。先补齐以下字段，再交给 [`ai-agent-case-publishing-ladder-one-pager.md`](ai-agent-case-publishing-ladder-one-pager.md)：
+
+| 字段 | 写法 | 降级规则 |
+| --- | --- | --- |
+| `source` | 固定范围审查 / 30 分钟路线 / 发布反馈 / 公开项目复盘 | 不写私人联系方式、客户身份或绝对路径 |
+| `quote` | 原话、review comment 或 report 里的可引用句 | 只有点赞、收藏、转发时只能作为 hook 信号 |
+| `evidence_shape` | PR / diff / failed command / agent log / final report / review comment | 没有可复核材料时，发布决策默认 `Narrow` 或 `Stop` |
+| `public_boundary` | 可公开、需脱敏、禁止公开的具体边界 | 未确认公开边界时，不写匿名案例，只写方法样板或停止 |
+| `next_evidence_needed` | 下一条命令、日志片段、授权确认或反馈原话 | 不写“继续观察”；必须能交给下一轮执行 |
+| `reusable_asset` | 报告、方法样板、命令梯、证据请求或 `None` | 没有复用形态时不要硬凑模板包或 offer |
+
+报告结论和案例结论分开：报告可以判断“下一轮先做什么”，但只有补齐 `quote`、`evidence_shape` 和 `public_boundary` 后，才能判断“是否可公开”。
+
 ## 示例风险写法
 
 | Priority | Risk | Evidence | Recommended fix |
@@ -71,6 +92,8 @@
 - 每个风险是否都有相对路径、命令、CI、diff 或报告字段作为证据？
 - 是否明确写了 `Excluded` 和 `Unverified items`，没有把未覆盖项包装成结论？
 - 是否真的做了 `Continue / Narrow / Stop` 判断，而不是默认继续服务？
+- 是否补了 `Evidence shape`、`Public boundary` 和 `Next evidence needed`，避免后续把报告摘要直接改成案例？
+- 如果只有互动量或泛泛认可，是否把它降级为 hook 信号，而不是需求验证或客户案例？
 - 是否能在不接生产权限和不改代码的情况下交付？
 
 相关背景：固定范围 offer 见 [`../chapters/ai-agent/ai-coding-audit-is-fixed-scope-offer.md`](../chapters/ai-agent/ai-coding-audit-is-fixed-scope-offer.md)，首份报告策略见 [`../chapters/ai-agent/first-report-before-consulting.md`](../chapters/ai-agent/first-report-before-consulting.md)，命令梯写法见 [`ai-agent-next-safe-command-ladder-one-pager.md`](ai-agent-next-safe-command-ladder-one-pager.md)。
