@@ -12,6 +12,7 @@ AI 编程审查的收入实验很容易从一个样本回复跳到“长期顾�
 - **范围只读且短**：输入限定为一个 PR、一次 agent final report、一段失败日志或一条命令链；不要接生产权限、密钥、客户数据或大范围仓库改造。
 - **输出压缩到 1 页**：包含 `Scope`、`Highest Risk`、`Evidence inspected`、`Next Safe Command Ladder`、`Unverified items` 和 `Continue / Narrow / Stop`；可直接复用 [`../../samples/ai-agent-audit-report-one-pager.md`](../../samples/ai-agent-audit-report-one-pager.md) 的字段骨架。
 - **用证据决定升级**：只有当对方愿意补第二段证据、允许匿名复盘或明确询问模板化交付时，才讨论 paid audit、团队 checklist、PR template 或 agent skill。
+- **报告结论不等于案例授权**：首份报告可以给出 `Continue / Narrow / Stop`，但不能自动变成公开战报。要外发案例，必须另填 `Evidence shape`、`Public boundary`、`Next evidence needed`、`Reusable asset` 等字段，并复用 [`../../samples/ai-agent-case-publishing-ladder-one-pager.md`](../../samples/ai-agent-case-publishing-ladder-one-pager.md) 做二次判断。
 - **材料不足时主动缩小**：如果样本只支持一个判断，就交付命令梯或证据边界片段；如果缺授权、脱敏或最小证据，就 `Stop`，不要用想象补全案例。
 
 ## 示例
@@ -48,6 +49,18 @@ Next evidence needed: PR diff、agent final report、CI 配置或 reviewer comme
 
 这样即使没有升级成咨询，也留下了可信交付和下一步证据需求。
 
+如果对方接着问“能不能写成案例/样板”，不要直接把首份报告改成战报。先补一段发布判断：
+
+```text
+Case publishing boundary: Not granted yet
+Evidence shape: One report conclusion + missing PR diff
+Public boundary: Private by default; no channel / name / quote permission
+Next evidence needed: 可引用原话、脱敏 diff 或对方确认的公开范围
+Reusable asset: None until the above evidence exists
+```
+
+只有这些字段足以支撑 `Fact / Inference / Unverified / Stop` 标签时，才进入 [`../../samples/ai-agent-case-publishing-ladder-one-pager.md`](../../samples/ai-agent-case-publishing-ladder-one-pager.md)；否则案例化结论保持 `Stop` 或 `Narrow`。
+
 如果要把首份报告交给真实买家或下一轮 Agent，先复制 [`../../samples/ai-agent-audit-report-one-pager.md`](../../samples/ai-agent-audit-report-one-pager.md)，只填已检查证据；无法落到 `Top Risks` 或 `Next Safe Command Ladder` 的判断，放进 `Unverified items`，不要混进结论。
 
 ## 坑
@@ -57,7 +70,8 @@ Next evidence needed: PR diff、agent final report、CI 配置或 reviewer comme
 - **没有停止条件**：样本缺授权、缺证据或含敏感数据时还继续写，会把方法论变成不可信案例。
 - **只写建议不写证据**：报告里没有 `Evidence inspected` 和 `Unverified items`，读者无法判断哪些建议可执行。
 - **把免费样本无限延长**：首份报告之后必须进入 `Continue / Narrow / Stop`，否则会变成无边界免费咨询。
+- **把报告结论当成发布许可**：报告里的 `Continue` 只表示下一步交付或取证可继续；没有 `Public boundary`、可引用原话和证据形状时，不能改写成匿名案例、销售页或公开样板。
 
 ## 检查
 
-交付前检查：输入是否能在 10 分钟内准备；审查是否只读；报告是否压缩到 1 页；是否已经用 [`../../samples/ai-agent-audit-report-one-pager.md`](../../samples/ai-agent-audit-report-one-pager.md) 或等价字段补齐 `Scope`、`Evidence inspected`、`Top Risks`、`Next Safe Command Ladder`、`Unverified items`；每个关键判断是否有 `Fact`、`Inference`、`Unverified` 或 `Stop` 标签；是否写清 `Next evidence needed`；收尾是否明确 `Continue / Narrow / Stop`。只有 `Continue` 有新证据或明确购买意愿时，才进入咨询、模板化或产品化讨论。
+交付前检查：输入是否能在 10 分钟内准备；审查是否只读；报告是否压缩到 1 页；是否已经用 [`../../samples/ai-agent-audit-report-one-pager.md`](../../samples/ai-agent-audit-report-one-pager.md) 或等价字段补齐 `Scope`、`Evidence inspected`、`Top Risks`、`Next Safe Command Ladder`、`Unverified items`；每个关键判断是否有 `Fact`、`Inference`、`Unverified` 或 `Stop` 标签；是否写清 `Next evidence needed`；收尾是否明确 `Continue / Narrow / Stop`；若要把报告推进成案例或销售材料，是否另行补齐 `Evidence shape`、`Public boundary`、`Reusable asset` 和可引用证据。只有 `Continue` 有新证据或明确购买意愿时，才进入咨询、模板化或产品化讨论；只有公开边界和证据形状成立时，才进入案例发布判断。
