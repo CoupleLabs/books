@@ -2,6 +2,7 @@
 
 > 选自《技术卡片随身宝典》AI Agent 系列（共 93 张）。10 张精选卡片提供背景，附录提供可复制输入。先按当前任务选择一段，不要求按顺序读完。
 > 短接力直接使用 [一页纸](ai-agent-dirty-workspace-one-pager.md)；需要完整 prompt 时跳到“附录：dirty workspace 心跳交接输入样例”；其他场景查 [样本索引](README.md)。
+> 审查报告和公开案例是两段入口：`Continue / Narrow / Stop` 只决定下一步审查或取证；要外发案例，必须另填 Source、Evidence shape、Public boundary、Next evidence needed 和 Reusable asset。
 > 示例中的路径、notebook、提交和跨项目切换都须按当前任务授权替换；书中流程不会自动扩大用户的任务范围。
 
 ## 验证入口速记
@@ -419,8 +420,8 @@ notebook 提交：summaries `8c026a9` `Record Hermes heartbeat progress`（提�
 执行顺序：
 1. 先读 `books/tech-cards-handbook/chapters/ai-agent/ai-coding-audit-is-fixed-scope-offer.md`，把服务压成一个固定范围 offer。
 2. 用 `books/tech-cards-handbook/samples/ai-agent-audit-report-one-pager.md` 填交付报告：Scope、Executive Summary、Top Risks、Next Safe Command Ladder、Handoff Template、Continue / Narrow / Stop。
-3. 如果材料不足以支持风险结论，先降级为 `NARROW_FIRST` 或 `Unverified`，不要补想象中的测试结果。
-4. 如果想把交付物转成内容或案例，再用 `books/tech-cards-handbook/samples/ai-agent-case-publishing-ladder-one-pager.md` 判断 Evidence shape、公开边界和 Claim labels。
+3. 如果材料不足以支持风险结论，先降级为 `NARROW_FIRST` 或 `Unverified`，不要补想象中的测试结果；报告里的 `Continue` 也不能自动变成公开案例授权。
+4. 如果想把交付物转成内容或案例，再用 `books/tech-cards-handbook/samples/ai-agent-case-publishing-ladder-one-pager.md` 另填 Source、Evidence shape、Public boundary、Next evidence needed、Reusable asset 和 Claim labels。
 5. 如果内容准备外发到社媒、邮件列表、群组或付费渠道，先填 `books/tech-cards-handbook/samples/ai-agent-external-publish-authorization-one-pager.md`；缺少明确 offer / 实验、渠道授权、账号/身份、回复入口、目标对象或受众、观察窗口时，默认结论是 `Wait for authorization`，不是继续润色文案。
 6. 公开输出只能使用可公开证据；客户私有上下文、未验证推断和缺失命令必须降级或删除。
 
