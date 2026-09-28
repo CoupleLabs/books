@@ -15,9 +15,11 @@
 | 有联系入口，但没有目标对象或受众 | `Narrow` | `Target audience / authorized targets` |
 | 有发布许可，但没有观察窗口 | `Narrow` | `Observation window` |
 | 有完整授权包，且只发一个渠道 | `Publish` | `Evidence log` |
+| 有案例/反馈材料，但缺来源、证据形态或公开边界 | `Wait for authorization` | `Case / evidence source`, `Evidence shape`, `Public boundary` |
+| 有需求判断，但只有点赞、浏览或收藏 | `Narrow` | `Next evidence needed`, `Claim labels` |
 | agent 想同时发多个渠道 | `Narrow` | `Single-channel scope` |
 
-默认规则：缺 `Offer / experiment`、`Channel authorization`、账号/身份、`Contact path`、`Target audience / authorized targets` 或 `Observation window` 任一项，都不要外发；只允许把阻塞压缩成授权请求或单渠道 preflight。
+默认规则：缺 `Offer / experiment`、`Channel authorization`、账号/身份、`Contact path`、`Target audience / authorized targets` 或 `Observation window` 任一项，都不要外发；如果发布内容包含案例、反馈、需求判断或销售承诺，还必须补 `Case / evidence source`、`Evidence shape`、`Public boundary`、`Claim labels`、`Next evidence needed` 和 `Reusable asset`。只允许把阻塞压缩成授权请求或单渠道 preflight。
 
 ## Authorization packet
 
@@ -29,6 +31,12 @@ Contact path:
 Target audience / authorized targets:
 Observation window:
 Allowed publish copy:
+Case / evidence source:
+Evidence shape:
+Public boundary:
+Claim labels:
+Next evidence needed:
+Reusable asset:
 Do-not-touch fields:
 ```
 
@@ -40,6 +48,13 @@ Do-not-touch fields:
 - `Contact path` 必须能接收回复或线索；`mailto:`、落地页或本地样例只能证明联系入口存在，不能替代渠道授权或需求证据。
 - `Target audience / authorized targets` 写清楚允许触达的人群、社群或名单；不能把“公开互联网”当作默认受众。
 - `Observation window` 写开始/结束时间，避免发布后无人记录反馈。
+- `Allowed publish copy` 必须是最终外发版本；agent 不能在发布前临时增加价格、承诺、客户名、截图或联系方式。
+- `Case / evidence source` 写明材料来自审查报告、用户反馈、公开 issue、付费交付还是本地样例；如果只是报告结论，不能自动当成案例授权。
+- `Evidence shape` 写清楚证据形态，例如“可引用原话”“匿名前后对比”“公开链接”“只有内部观察”；没有可引用证据时写 `None`。
+- `Public boundary` 写允许公开、必须匿名、只可内部复盘或不得公开；不确定时默认 `Wait for authorization`。
+- `Claim labels` 把每个对外结论标成 `Fact`、`Inference`、`Unverified` 或 `Opinion`，不要把推断写成事实。
+- `Next evidence needed` 写发布后要观察的具体回复、咨询、转化或复用信号；点赞、浏览量只能作为 hook 信号。
+- `Reusable asset` 写这次发布能沉淀成什么模板、清单、报告样例或销售页模块；没有就写 `None`，不要虚构资产。
 - `Do-not-touch fields` 写价格、承诺、截图、客户名、联系方式等不能由 agent 自行改动的字段。
 
 ## 单渠道发布前最后检查
@@ -60,12 +75,19 @@ Next safe command:
 2. 文案是否与授权包逐字一致，未新增价格、承诺或联系方式？
 3. 目标对象或受众是否落在授权范围内？
 4. 回复由谁处理，在哪里记录？
-5. 如果 24 小时内没有有效回复，下一步是继续、收窄、停止还是切换？
+5. 案例、反馈或需求判断是否都有来源、证据形态、公开边界和 claim labels？
+6. 如果 24 小时内没有有效回复，下一步是继续、收窄、停止还是切换？
 
 ## 阻塞时的最小交接句
 
 ```text
-Decision: Wait for authorization. Missing: Offer / Channel authorization / Account / Contact path / Target audience / Observation window. Do not publish. Next safe command: ask user to fill the authorization packet, then run the single-channel preflight and record the evidence log path.
+Decision: Wait for authorization. Missing: Offer / Channel authorization / Account / Contact path / Target audience / Observation window / Case evidence fields. Do not publish. Next safe command: ask user to fill the authorization packet, then run the single-channel preflight, preserve the approved copy exactly, and record the evidence log path.
+```
+
+如果只缺案例/反馈字段，用更窄的交接句：
+
+```text
+Decision: Wait for authorization. Missing: Case / evidence source, Evidence shape, Public boundary, Claim labels, Next evidence needed, or Reusable asset. Do not turn an audit report, local draft, likes, views, or inferred demand into a public case. Next safe command: request publishable evidence and boundary, then rerun the single-channel preflight.
 ```
 
 ## 常见反模式
@@ -77,12 +99,15 @@ Decision: Wait for authorization. Missing: Offer / Channel authorization / Accou
 - 为了显得有进展，继续扩 offer 功能、价格页或交付模板。
 - 没有观察窗口就发布，导致后续无法判断 `Continue / Narrow / Stop / Switch`。
 - 发布前临时改价格、承诺、交付范围或客户案例边界。
+- 把审查报告里的 `Continue`、本地 demo、点赞浏览或用户转述直接升级成“可公开案例”或“已有需求”。
+- 缺少 `Reusable asset` 时仍声称本次发布能沉淀模板、销售页或案例库。
 
 ## 验收标准
 
 一轮外部发布动作只有在下面条件同时满足时才算可执行：
 
 - 授权包关键字段完整：`Offer / experiment`、`Channel authorization`、账号/身份、`Contact path`、`Target audience / authorized targets`、`Observation window`。
+- 若文案包含案例、反馈、需求判断或销售承诺，`Case / evidence source`、`Evidence shape`、`Public boundary`、`Claim labels`、`Next evidence needed`、`Reusable asset` 已逐项填写；不能用报告决策、互动量或本地样例代替。
 - 决策表写出 `Publish`，并说明为什么不是 `Wait for authorization`。
 - `Next safe command` 是具体发布或记录命令，不是“继续完善”。
 - 发布后立刻记录 URL、时间、账号/身份、联系路径、目标对象或受众、观察窗口和下一次复盘点。
