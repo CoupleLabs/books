@@ -11,6 +11,7 @@
 - **owned-dirty 需要证据，不靠记忆。** 只有当启动前 notebook、提交范围台账或用户指令能说明该 dirty path 属于本轮可继续交付，才把它标成 `owned-dirty`；否则默认 `unknown-dirty`。
 - **summary-only 不是成果 repo。** `summaries/` 负责记录节拍和接力，不能因为它 clean 且可提交，就把“写 notebook”当本轮唯一产出；它应跟随实际工作提交。
 - **选择顺序要写进规划。** 推荐顺序是 `owned-dirty with proof -> clean small slice -> read-only intake -> summary-only record`；只有没有安全切片时，才只做观察和下一步计划。
+- **unknown-dirty 要留下可接力的入口。** 本轮跳过归属不明的 repo 时，不要只写“未接管”；至少记录一个下次可执行的只读 intake 动作，例如查看具体 diff、寻找上次提交说明或定位测试入口。这样既不混入未知改动，也避免 dirty repo 永久变成盲区。
 
 ## 示例
 
@@ -44,7 +45,7 @@ Excluded boundary: unknown-dirty repos stay untouched; final report names them s
 - 把 `summaries/` 的提交当作本轮成果，而没有任何项目、文档、书稿或技能推进。
 - 因为上一轮 notebook 提到某个 dirty repo，就默认本轮有权提交其中所有 path。
 - clean repo 里选择过大的主题，最后又演变成无法验证的重构。
-- 最终报告只写 included commit，没有写明哪些 `unknown-dirty` repo 被排除。
+- 最终报告只写 included commit，没有写明哪些 `unknown-dirty` repo 被排除，以及下次怎样只读确认归属。
 
 ## 检查
 
@@ -52,4 +53,4 @@ Excluded boundary: unknown-dirty repos stay untouched; final report names them s
 - 本轮选择是否来自矩阵，而不是来自惯性接力点？
 - 如果跳过 dirty repo，是否仍尝试在 clean repo 推进一个可验证小切片？
 - `summaries/` 是否只记录实际工作，而不是充当唯一成果？
-- 最终报告是否同时列出 included paths、project commit、summary commit 和 excluded dirty boundaries？
+- 最终报告是否同时列出 included paths、project commit、summary commit、excluded dirty boundaries，以及每个 excluded repo 的下一次只读 intake 入口？
