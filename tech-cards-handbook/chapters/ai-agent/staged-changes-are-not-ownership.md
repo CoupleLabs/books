@@ -14,6 +14,7 @@
 - **状态证据必须进入最终报告**：报告不只写“未接管 dirty path”，还要列出启动前/收尾 `git status --short` 中仍存在的 staged path，说明它们为什么没有被本轮验证或提交。
 - **验证只覆盖本轮边界**：如果没有验证启动前 staged 文件，就在最终报告里写成未接管边界，而不是把它藏在“workspace 还有其他改动”里。
 - **必要时先读 cached diff，不要先改 index**：`git diff --cached -- <path>` 能帮助判断内容，但不要在未确认归属前 reset、amend 或整理别人的 staged 状态。
+- **只读 intake 不是接管证明**：即使你读过 cached diff、理解了主题，甚至对 staged 文件跑过局部 proof，也只能说明“内容可观察/检查过”；除非有明确归属或授权，下一步仍是留下 receipt，而不是替别人提交。
 
 ## 示例
 
@@ -30,7 +31,9 @@ A  docs/plans/2026-06-12/10:46-workflow-stage-navigation.md
 ```text
 本轮不接管 `loom`：存在启动前 staged 新文件和修改文件，归属未知。
 状态证据：启动快照中 `M  docs/PLANS.md`、`A  docs/plans/...` 为启动前 index 状态；收尾仍列为未接管边界。
-若要继续推进，先打开 notebook 或计划文档寻找证据；没有证据时，只能在另一个 clean path 完成小任务，并在最终报告里列出未接管边界。
+只读 intake：可以查看 `git diff --cached -- docs/PLANS.md docs/plans/...`，并在 notebook 写清主题、验证命令和下一条安全命令。
+边界：只读 intake 不等于 ownership receipt；没有 notebook、用户授权或上一轮 commit 失败证据时，不提交这些 staged path。
+若要继续推进，只能在另一个 clean path 完成小任务，并在最终报告里列出未接管边界。
 ```
 
 如果必须在同一个 repo 另开小任务：
@@ -47,6 +50,7 @@ git -C books commit -m "Add staged ownership card"
 - **把 staged 当作“上一轮已经决定提交”**：上一轮可能被中断、验证失败，或只是临时 stage；没有证据就不要代签名。
 - **为了清爽状态重置 index**：`git reset` 可能破坏用户或其他 agent 的工作现场；除非本轮明确负责整理，否则只记录边界。
 - **最终报告只说“未接管 dirty path”**：staged path 要单独点名，因为它们更容易在下一次无意中被提交。
+- **把只读 proof 当成提交许可**：局部检查通过只能证明当前文件格式或链接暂时没问题，不能证明 staged 差异属于本轮。
 - **提交后才发现混入 staged 文件**：提交前用 `git diff --cached --name-status` 复核 index；提交后再补救会增加历史噪音。
 
 ## 检查
@@ -56,7 +60,8 @@ git -C books commit -m "Add staged ownership card"
 1. 启动前 staged path 是否被记录为相对路径？
 2. 本轮提交的每个 path 是否都是本轮明确创建或修改的？
 3. `git diff --cached --name-status` 是否只包含本轮要提交的 path？
-4. 最终报告是否把启动前 staged path 连同 `git status --short` 状态证据列入未接管边界？
-5. 下一段接力是否说明第一步是归属判断，而不是直接提交？
+4. 如果对启动前 staged path 做过只读 intake，记录是否仍明确区分“已观察/已验证”和“已授权接管”？
+5. 最终报告是否把启动前 staged path 连同 `git status --short` 状态证据列入未接管边界？
+6. 下一段接力是否说明第一步是归属判断，而不是直接提交？
 
 只要 staged path 的归属无法回答，就把它视为“需要 triage 的交接信号”，而不是“可以顺手提交的半成品”。
