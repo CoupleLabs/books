@@ -9,8 +9,9 @@
 - **授权缺口不是内容缺口。** 如果缺的是渠道、账号、联系路径、目标受众或观察窗口，就不要再扩写 launch copy、交付包或价格表。
 - **先固定等待请求。** 把需要人类回答的字段压成一段可转发请求，后续重复 surfaced 同一请求，而不是每轮换一种说法制造漂移。
 - **无人值守默认切换到 proof work。** 当授权缺口无法自动补齐时，转向本地可验证的代码质量、检查脚本、文档索引、样本 smoke test 或读者资产；不要假装已经做了市场验证。
+- **proof work 也要设重复上限。** 如果连续几轮都在同一授权门禁周边补字段、改模板、刷新说明，但没有新的外部事实，就把该链路标记为“已足够阻塞”，下一轮切到其他 clean repo 或新的用户资产；不要把等待授权包装成无限局部打磨。
 - **只在事实变化时更新 dashboard。** 只有真实渠道授权、可用 URL、真实脱敏反馈、检查失败或用户改选 offer，才改推荐决策；普通思考不应刷新“Last verified”来制造进展感。
-- **最终报告分清 blocked 与 progressed。** 写清哪个 offer 仍 blocked by authorization，以及本轮改为推进了哪个可验证切片。
+- **最终报告分清 blocked、progressed 与 stopped polishing。** 写清哪个 offer 仍 blocked by authorization，本轮推进了哪个可验证切片，以及是否刻意停止继续扩同一门禁。
 
 ## 示例
 
@@ -29,7 +30,8 @@ Decision: Wait for channel authorization
 1. 保持授权请求不变：列出 channel/account/contact/target/window 五个字段。
 2. 不执行 publish、DM、push 或 paid listing 创建。
 3. 切到 clean repo 的 proof work：例如补一个 smoke test、修一个文档链接、写一张可复用的运行边界卡片。
-4. notebook 记录：offer blocked; replacement work completed; 回到 offer 的条件是真实授权字段已补齐。
+4. 如果前几轮已经围绕同一 gate 补了多份模板，只做一次分工核对；确认无新事实后停止继续打磨该 gate。
+5. notebook 记录：offer blocked; replacement work completed; stopped polishing repeated gate; 回到 offer 的条件是真实授权字段已补齐。
 ```
 
 如果后续用户只说“可以发一下试试”，但没有指定账号、渠道、联系人或观察窗口，仍然不能把它升级成发布许可；先回到固定字段请求。
@@ -40,6 +42,7 @@ Decision: Wait for channel authorization
 - 在 cron / scheduled job 里自动外发消息、创建付费链接或伪造公开 URL。
 - 每轮改写 dashboard 的时间戳，却没有任何新的外部证据。
 - 把 waitlist、草稿、样例页面说成真实购买信号。
+- 连续多轮只在同一授权门禁附近改字段和说明，却没有写明“下一轮不要继续打磨，除非出现新授权或新证据”。
 - 最终报告只写“继续等待授权”，没有说明本轮实际推进了什么可验证资产。
 
 ## 检查
@@ -48,4 +51,5 @@ Decision: Wait for channel authorization
 - 是否已经有一段稳定的授权请求可以直接转发？
 - 本轮有没有避免外发、发布、收费、push 等需要授权的动作？
 - 替代任务是否有明确文件变更和验证命令，而不只是 notebook？
+- 如果已经连续多轮处理同一 gate，是否写明停止继续打磨的条件和下一轮切换方向？
 - 回到 offer 的条件是否写成可观察事实：授权字段齐备、真实 URL 出现、真实反馈进入，或用户明确改选实验？
