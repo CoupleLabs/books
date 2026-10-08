@@ -11,6 +11,7 @@
 - **先确认今天的记录文件。** 用当前时间决定 `summaries/hermes/YYYY-MM-DD.md`，不要把零点后的工作追加到昨天文件。
 - **昨天接力点只算输入。** 昨天的 `Next safe command`、clean 状态和选择理由不能自动变成今天的授权；今天必须重新跑候选 repo 的 `git status --short`。
 - **日切换要重建状态矩阵。** 至少把候选 repo 标成 `clean`、`owned-dirty`、`unknown-dirty`、`summary-only`，并在规划里说明为什么继续、停止或切换。
+- **今天的 summary 要能迁移。** 新快照写进 `summaries/hermes/YYYY-MM-DD.md` 时，按 [Summary 事实需要可迁移证据](summary-facts-need-portable-evidence.md) 保留相对路径、命令输出摘要、验证范围和未接管边界。
 - **实质 repo 与 summaries 分开提交。** 先提交本轮明确拥有的书稿、文档、代码或技能改动，再在 `summaries/` 内只提交当天 notebook。
 - **下一段接力写第一条命令。** 日切换后的 handoff 要写清下次先看哪个文件、跑什么检查、遇到什么状态应停止。
 
@@ -55,5 +56,6 @@ Guard: do not reuse yesterday's proof output; rerun markdown checker after today
 3. 昨天接力点是否被写成候选信号，而不是默认授权？
 4. 项目 repo 提交和 `summaries/` notebook 提交是否分开、且各自只包含本轮相关文件？
 5. 后续接力是否包含下一次第一条命令、验证方式和遇到 unknown dirty 时的停止条件？
+6. 今天写入 summary 的 clean / dirty、验证通过和未接管结论，是否都有可迁移证据，而不是沿用昨天记忆？
 
-只要第 2 或第 3 项答不上来，就不要修改项目文件；先补今天的快照，再重新选择任务。
+只要第 2 或第 3 项答不上来，就不要修改项目文件；如果第 6 项答不上来，就先补 summary 证据，再重新选择任务。
