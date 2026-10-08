@@ -1,6 +1,6 @@
 # AI Agent 系统实践卡片
 
-本目录按“一张卡片一个 Markdown 文件”维护，共 93 张。文件名使用英文 `kebab-case`。
+本目录按“一张卡片一个 Markdown 文件”维护，共 94 张。文件名使用英文 `kebab-case`。
 
 每张卡片解决一个工程问题。先选择当前任务的入口，需要背景时再查看目录；书中示例流程不自动成为所在项目的执行规则。
 
@@ -52,6 +52,7 @@
 | Agent 必须有迭代上限和失败出口 | [agent-iteration-limit-failure-exit.md](agent-iteration-limit-failure-exit.md) |
 | 心跳工作流让长期任务不漂移 | [heartbeat-workflow-prevents-drift.md](heartbeat-workflow-prevents-drift.md) |
 | 工作日志是可复用资产，不要写成心情流水账 | [work-log-is-reusable-asset.md](work-log-is-reusable-asset.md) |
+| Summary 事实需要可迁移证据，不要写成本机记忆 | [summary-facts-need-portable-evidence.md](summary-facts-need-portable-evidence.md) |
 | 启动快照先于规划，不要凭上一轮印象选任务 | [startup-snapshot-before-planning.md](startup-snapshot-before-planning.md) |
 | 日切换需要新快照，不要继承昨天的授权 | [day-rollover-needs-fresh-snapshot.md](day-rollover-needs-fresh-snapshot.md) |
 | Multi-repo status matrix before task selection | [multi-repo-status-matrix-before-task-selection.md](multi-repo-status-matrix-before-task-selection.md) |
