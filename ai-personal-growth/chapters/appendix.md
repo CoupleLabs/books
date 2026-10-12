@@ -699,7 +699,7 @@ AI 参与环节：
 - [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) / [Gen AI Security Project](https://genai.owasp.org/)：跟踪提示注入、敏感信息泄露、过度代理、工具误用等安全风险。（访问日期：2026-07-23）
 - [C2PA 与内容来源标准](https://c2pa.org/)：关注 AI 生成内容的来源标识、媒体真实性和版权协作。（访问日期：2026-07-23）
 
-下面是按时间排序的“近期发布的关键报告”，用来补充趋势 / 技能 / 治理的最新口径；每次新读到一份值得长期记住的报告就追加一行，旧的报告保留以反映时间顺序，不替换原有访问日期。
+下面是按时间排序的“近期发布的关键报告”，用来补充趋势 / 事实与来源 / 治理的最新口径；每次新读到一份值得长期记住的报告就追加一行，旧的报告保留以反映时间顺序，不替换原有访问日期。三条新建条目按用途分类：Microsoft 2026 Work Trend Index 偏“趋势 / 组织”,Stanford HAI AI Index 偏“事实与来源 / 指标”,NIST AI RMF 偏“治理 / 红线”;如果未来追加新报告，也要按这条维度标明它补的是趋势 / 技能 / 事实 / 治理 中的哪一格，避免再次退化成“随手丢链接”。
 
 - [Microsoft 2026 Work Trend Index（年度旗舰）](https://www.microsoft.com/en-us/worklab/work-trend-index/)：把“Agent、人类主动性、组织机会”作为年度主题，强调从“员工是否使用 AI”升级到“AI 能否进入跨应用、跨角色、跨流程的协作”。（访问日期：2026-10-12）注：用于第 10 章 2026 年版行动原则与第 1 章 AI 使用环境的口径刷新。
 - [Stanford HAI AI Index 报告索引页](https://hai.stanford.edu/ai-index)：作为“指标与基准”入口；具体年度报告链接和访问日期按需追加。注：用于校准第 1 章“AI 在真实任务上的进步速度”和 A.21“事实与来源”口径。（访问日期：2026-10-12）
