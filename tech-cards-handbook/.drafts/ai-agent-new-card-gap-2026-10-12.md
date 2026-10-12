@@ -13,9 +13,19 @@
 
 每次都要重新走一遍 `uncommitted-handoff-needs-ownership-triage.md` → `foreign-agent-summary-boundary.md` → `staged-changes-are-not-ownership.md` → `path-scoped-commit-boundary.md` → `commit-scope-ledger-prevents-mixed-ownership.md` 五张卡片。
 
-## 2. 反复出现的真实场景
+## 2. 反复出现的真实场景（按工作日统计）
 
-| 场景 | 出现频率（近 5 个心跳） | 已有覆盖 |
+把"出现频率（近 5 个心跳）"扩成"近 5 个工作日"的真实信号，避免被时钟心跳稀释掉"每天都要走同一流程"的强度。范围是 `summaries/hermes/` 下仍归本仓的 2026-09-30、2026-10-07、2026-10-08、2026-10-09、2026-10-12 五个工作日文件，每个工作日先用 `grep -c` 数"`本轮不接管`"出现条数，再人工核对是不是同一句式（而不是误命中其它用法）：
+
+| 工作日 | `summaries/hermes/` 文件 | `本轮不接管` 命中数 | 是否包含 "docs/、skills/、loom/、rememberme/ 仍属于其他任务" 句式 |
+| --- | --- | --- | --- |
+| 2026-09-30（周二） | `hermes/2026-09-30.md` | 26 | 是（出现 `\`skills/\`：大量 skill 与测试文件有启动前未归属改动，本轮不接管`、`\`docs/\`：存在启动前 staged 文件，本轮不接管，避免混入用户或其他任务改动` 等句式） |
+| 2026-10-07（周二） | `hermes/2026-10-07.md` | 2（全文仅 29 行、2 段） | 是（出现 `\`docs/\`、\`skills/\`、\`loom/\`、\`study-buddy/\`、\`lesson-ledger/\` 均有大量既有改动，应避免混入`） |
+| 2026-10-08（周三） | `hermes/2026-10-08.md` | 11 | 是（出现 `\`docs/\` 仍有既有 ... 改动`、`\`skills/\`、\`loom/\` 有大量既有改动`，并固定写`本轮不接管`） |
+| 2026-10-09（周四） | `hermes/2026-10-09.md` | 17 | 是（出现 `\`docs/\` 仍有既有 ... 改动`、`\`skills/\` 与 \`loom/\` 有大量既有改动`，连续 5 段都以`本轮不接管`收尾） |
+| 2026-10-12（周日） | `hermes/2026-10-12.md`（本轮新增段） | 15 | 是（`docs/`、`skills/`、`loom/`、`rememberme/` 仍属于其他任务，本轮不接管、不 commit 5 处连用） |
+
+| 场景 | 工作日命中率（5 个工作日） | 已有覆盖 |
 | --- | --- | --- |
 | 其他 agent 在自己拥有的路径上暂存改动 | 5/5 | `uncommitted-handoff-needs-ownership-triage.md`、`staged-changes-are-not-ownership.md`、`path-scoped-commit-boundary.md` |
 | 别人摘要里描述了"我做过的改动"，但本轮无所有权 | 5/5 | `foreign-agent-summary-boundary.md` |
@@ -23,7 +33,7 @@
 | 既有改动可被本轮顺手 commit 帮忙收尾 | 0/5（明确为其他任务，从不接管） | 已有 `no-new-surface-without-reuse-proof.md` 规则禁止 |
 | 想新增一张"决策模板"卡片把上述判定一次写完 | 0/5（每次都靠 notebook 一行复述） | 现成卡片已完整覆盖决策输入；缺的只是"输出模板" |
 
-最后一行是本轮唯一可以问"要不要新写"的潜在缺口。
+最后一行是本轮唯一可以问"要不要新写"的潜在缺口。值得提醒的是，"0/5 协助收尾"和"0/5 决策模板缺口"两个 0 看起来都"不是真缺口"，但前者代表 `no-new-surface-without-reuse-proof.md` 的禁止规则在持续生效，后者代表本轮已经用 `.drafts/ai-agent-new-card-gap-2026-10-12.md` 这篇草稿本身作为"决策模板"出口——这是空白仍存在、但已经用 `.drafts/` 接住的形态，不是空白已消失。
 
 ## 3. "决策模板"卡片的 reuse proof 检查
 
