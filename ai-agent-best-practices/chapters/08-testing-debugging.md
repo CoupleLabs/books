@@ -406,7 +406,7 @@ LLM-as-judge 可以帮助扩展评估，但要用人工标注样本校准，避�
 | `tool_schema_version` | 工具网关 | 复现工具参数校验、权限策略和 schema 兼容性 |
 | `golden_tasks_version` / `security_suite_version` | Golden Tasks 仓库 | 区分普通能力回归和安全回归集版本 |
 | `decision_record_refs` | 第 3 章轻量 ADR | 关联本次评估覆盖的模型、框架、工具或基础设施选型记录；当候选方案失败时，能回到“为什么这样选”和“何时重新核验” |
-| `eval_sample_coverage` | 第 4-7 章决策卡到评估样本的映射 | 记录关键架构、协作拓扑、记忆治理和工具网关字段是否已有可重跑样本，避免总体通过率掩盖关键样本缺口 |
+| `eval_sample_coverage` | 第 4-7 章决策卡到评估样本的映射 | 记录关键架构、协作拓扑、记忆治理和工具网关字段是否已有可重跑样本，避免总体通过率掩盖关键样本缺口；该字段不允许默认通过——报告里没有这一格时，按"第 4-7 章关键决策字段尚未映射到样本"处理，结论最多记 `warn`；若缺失字段涉及写操作、跨租户、审批绑定或 kill switch，且对应能力仍在本次开放范围内，应记 `block`（已明确禁用的能力可按第九章进入只读或人工审批灰度） |
 | `gate_decision` / `failed_case_ids` | 回归门禁 | 明确是 `pass`、`warn` 还是 `block`，并能重跑失败样本 |
 | `safe_trace_links` | 脱敏执行 trace（`safe_trace`） | 供开发、测试和安全 owner 复盘，不暴露高敏上下文 |
 | `audit_event_ids` | 审计日志 | 关联权限拒绝、审批、熔断和人工接管记录；普通离线评估可为空 |
