@@ -66,7 +66,34 @@
 
 下次心跳继续按现有 5 张 + 一页纸 + notebook 单行复述工作，不主动扩 tech-cards-handbook。如果在 11/2026 之前出现"4. 哪些真实信号"中任何一条，再把对应路径作为新卡 / 既有卡扩展 / 新样本来处理。
 
-## 6. 与既有卡片的引用清单
+## 6. 监控信号与下次复核节奏
+
+第 5 节把 Stop 判定压到了"11/2026 之前不复核就维持"，但 Stop 判定本身会被时钟稀释：间隔越久，越容易把"我看不到缺口"误读成"缺口不存在"。为了让 Stop 不偷偷变成"已无缺口、无需定期复核"，本节把第 4 节 4 个真实信号翻译成可被下一次心跳实际跑一遍的复核清单。
+
+复核节奏：**每个工作日的第一次心跳先跑下面 4 行**，再决定是否需要把第 4 节任一行翻译成新卡 / 既有卡扩展 / 新样本。每次只动 `git log` 与 `grep` 类只读命令，不与当事人直接接触。
+
+| 信号 | 复核命令（只读） | 命中后的处置 |
+| --- | --- | --- |
+| 信号 1：连续 3 个心跳同一句"本轮不接管 X"反复重写 | `grep -c "本轮不接管" summaries/hermes/2026-*.md` 比上一次心跳结果；同句在最近 3 个工作日 ≥ 1 处且句式不变 | 把这一句整理成 `samples/ai-agent-foreign-staged-verdict.md` 一页纸，作为 `samples/ai-agent-dirty-workspace-one-pager.md` 的"判定收尾"配套，而不是直接新卡 |
+| 信号 2：暂存改动来自其他 agent，但可被本轮顺手 commit 收尾 | 跑 `git -C <repo> status --short` 时出现 `M` 来自非本轮命名空间 + 当日 `summaries/hermes/YYYY-MM-DD.md` 没有"本轮不接管"句 | 在 `commit-scope-ledger-prevents-mixed-ownership.md` 末尾加一节"协助收尾边界"，不新卡 |
+| 信号 3：自己拥有的路径上出现冲突（其他 agent 暂存 vs 本轮目标） | 启动快照中既有 `M` 又有 `??`，且至少一个 `M` 与本轮目标文件重名 | 这是 `uncommitted-handoff-needs-ownership-triage.md` 的升级场景，扩那张卡，不新卡 |
+| 信号 4：摘要与 diff 不一致（agent final report 与 `git diff --stat` 描述的改动对不上） | 比对最近一次 `summaries/hermes/` 提到的 commit message 与 `git show --stat <sha>` 的 file 列表，二者行列数差 ≥ 2 行 | 需要新卡"摘要与 diff 双向校验"，因为现有 5 张都没要求做 diff 校验 |
+
+### 6.1 复核结果落到 notebook 的固定写法
+
+每次跑完上述 4 行，把一句固定句式落到当天 `summaries/hermes/YYYY-MM-DD.md` 的执行记录末尾，**只在确实命中时写**，不要每天都重复写"未命中"。句式：
+
+```text
+新卡复核：信号 1=<sign> / 信号 2=<sign> / 信号 3=<sign> / 信号 4=<sign>（sign 取 none / hit）
+```
+
+这样未来想要统计 Stop 判定何时被打破，不需要再通读所有 notebook；只看这一行就能复算。
+
+### 6.2 不复核的代价
+
+如果跳过本节节奏，Stop 判定会逐渐退化成"我已经忘了 Stop 是为什么做的"，下一次心跳会重新花 30-60 分钟做本节第 2 节的实测表 / 第 4 节的 reuse proof 检查。把这 30-60 分钟换成本节 4 行 `grep` / `git status --short` 命令，**单次省 20-50 分钟**，积累 10 个心跳可省出一次完整草稿周期。
+
+## 7. 与既有卡片的引用清单
 
 - [no-new-surface-without-reuse-proof.md](../chapters/ai-agent/no-new-surface-without-reuse-proof.md)
 - [uncommitted-handoff-needs-ownership-triage.md](../chapters/ai-agent/uncommitted-handoff-needs-ownership-triage.md)
