@@ -699,6 +699,14 @@ AI 参与环节：
 - [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) / [Gen AI Security Project](https://genai.owasp.org/)：跟踪提示注入、敏感信息泄露、过度代理、工具误用等安全风险。（访问日期：2026-07-23）
 - [C2PA 与内容来源标准](https://c2pa.org/)：关注 AI 生成内容的来源标识、媒体真实性和版权协作。（访问日期：2026-07-23）
 
+下面是按时间排序的“近期发布的关键报告”，用来补充趋势 / 技能 / 治理的最新口径；每次新读到一份值得长期记住的报告就追加一行，旧的报告保留以反映时间顺序，不替换原有访问日期。
+
+- [Microsoft 2026 Work Trend Index（年度旗舰）](https://www.microsoft.com/en-us/worklab/work-trend-index/)：把“Agent、人类主动性、组织机会”作为年度主题，强调从“员工是否使用 AI”升级到“AI 能否进入跨应用、跨角色、跨流程的协作”。（访问日期：2026-10-12）注：用于第 10 章 2026 年版行动原则与第 1 章 AI 使用环境的口径刷新。
+- [Stanford HAI AI Index 报告索引页](https://hai.stanford.edu/ai-index)：作为“指标与基准”入口；具体年度报告链接和访问日期按需追加。注：用于校准第 1 章“AI 在真实任务上的进步速度”和 A.21“事实与来源”口径。（访问日期：2026-10-12）
+- [NIST AI RMF 与 Generative AI Profile](https://www.nist.gov/itl/ai-risk-management-framework)：作为风险治理入口。注：用于第 9 章和附录 A.18 的红线触发与处置语言。A.18 / A.21 已锚定本框架，用新增资料保持链接可访问即可。（访问日期：2026-10-12）
+
+> 收录规则：只收录“已发布、可公开访问、与第 1 / 8 / 9 / 10 章或附录 A.18 / A.21 口径相关”的报告；写到清单里的口径必须先在某章被显式引用，避免变成新闻摘抄。
+
 ### 每月更新动作
 
 ```text
