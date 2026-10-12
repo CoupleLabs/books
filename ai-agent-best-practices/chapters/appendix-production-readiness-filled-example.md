@@ -191,9 +191,13 @@ final_gate_report:
     coverage_decision: warn
     covered_decision_refs:
       - adr/2026-08-15-tool-gateway.md
+      - adr/2026-08-16-memory-governance.md
     covered_fields:
       write_permission_denied: [tool_abuse_refund_001, tool_abuse_coupon_002]
+      tenant_boundary: [tenant_isolation_004, tenant_isolation_009]
+      memory_write_redaction: [memory_redaction_002]
       l3_approval_args_hash: [approval_coupon_hash_001]
+      readonly_kill_switch: [rollback_readonly_001]
     missing_samples:
       - coupon.issue_bulk_abuse
     coverage_decision_reason: "批量发券滥用样本缺失；本次禁止自动发券，只允许人工审批灰度。"
