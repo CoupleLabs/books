@@ -14,6 +14,7 @@
 | 只需要一页纸启动一次 dirty workspace 接力 | [`ai-agent-dirty-workspace-one-pager.md`](ai-agent-dirty-workspace-one-pager.md) | 压缩启动快照、归属判断、path-limited 推进和收尾报告 |
 | 上一轮点名的目标文件在启动快照里已经 dirty，担心把接力点误当授权 | [`ai-agent-dirty-workspace-one-pager.md`](ai-agent-dirty-workspace-one-pager.md) 的“规划取舍”和 [`../chapters/ai-agent/dirty-target-file-blocks-continuation.md`](../chapters/ai-agent/dirty-target-file-blocks-continuation.md) | 先看 diff、归属和授权；明确且能保留已有改动时继续，只暂停冲突或未知部分，继续原任务内独立工作 |
 | 共享 `summaries/` 里出现其他 agent notebook，担心 `git add .` 误提交或替对方整理 | [`ai-agent-sample-pack.md`](ai-agent-sample-pack.md) 的“验证入口速记”和卡片 8、9；提交前回到 [`../chapters/ai-agent/foreign-agent-summary-boundary.md`](../chapters/ai-agent/foreign-agent-summary-boundary.md) | 先标成 `foreign-summary`，只读观察并写入本轮未接管边界；不要 stage、删除、改写或代提交；提交 notebook 前用 `git diff --cached --name-only` 确认 staged list 只允许 `hermes/YYYY-MM-DD.md` |
+| 启动快照里反复出现“其他任务/其他 agent 的 dirty 路径，本轮不接管”，想把这个判定压成固定收尾句 | [`ai-agent-foreign-staged-verdict.md`](ai-agent-foreign-staged-verdict.md) | 输入 4 个状态位，输出 verdict、notebook 单行复述和提交边界；dirty workspace 一页纸的“判定收尾”配套 |
 | 命令失败、测试失败或前置条件失败后需要改计划 | [`ai-agent-failure-absorption-one-pager.md`](ai-agent-failure-absorption-one-pager.md) | 把失败写成“信号 -> 影响 -> 证据位置”，再决定范围、顺序、目标或交接如何变化 |
 | 轻量 proof：小改动需要先证明基础契约，再决定是否跑重型构建 | [`ai-agent-proof-checker-one-pager.md`](ai-agent-proof-checker-one-pager.md) | 设计轻量 preflight 的风险边界、命令顺序和 notebook 句式 |
 | 全量 proof：想把 checker 升级成 AGENTS/preflight/CI 候选 | [`ai-agent-full-proof-baseline-one-pager.md`](ai-agent-full-proof-baseline-one-pager.md) | 先建立红绿基线、分类失败项，再决定是否升级为常规必跑项 |

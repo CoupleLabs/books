@@ -15,15 +15,15 @@
 
 ## 2. 反复出现的真实场景（按工作日统计）
 
-把"出现频率（近 5 个心跳）"扩成"近 5 个工作日"的真实信号，避免被时钟心跳稀释掉"每天都要走同一流程"的强度。范围是 `summaries/hermes/` 下仍归本仓的 2026-09-30、2026-10-07、2026-10-08、2026-10-09、2026-10-12 五个工作日文件，每个工作日先用 `grep -c` 数"`本轮不接管`"出现条数，再人工核对是不是同一句式（而不是误命中其它用法）：
+把"出现频率（近 5 个心跳）"扩成"近 5 个工作日"的真实信号，避免被时钟心跳稀释掉"每天都要走同一流程"的强度。范围是 `summaries/hermes/` 下仍归本仓的 2026-09-30、2026-10-07、2026-10-08、2026-10-09、2026-10-12 五个工作日文件。2026-10-12 20:00 心跳复核发现：下表初版数字（26 / 2 / 11 / 17 / 15）把不同口径与不同统计时点混在一起，任何单一口径都复现不出来，属于第 6 节信号 4（摘要与数据不一致）的同族命中；本表已按统一口径重测勘误。勘误后口径：窄口径只数 `本轮不接管` 字面；宽口径按同义句式族 `本轮不接管|本轮不触碰|继续避开|应避免混入` 统计；快照时点为 2026-10-12 20:01（当天文件尚未写完本时段段，数字会随心跳追加继续增长）：
 
-| 工作日 | `summaries/hermes/` 文件 | `本轮不接管` 命中数 | 是否包含 "docs/、skills/、loom/、rememberme/ 仍属于其他任务" 句式 |
-| --- | --- | --- | --- |
-| 2026-09-30（周二） | `hermes/2026-09-30.md` | 26 | 是（出现 `\`skills/\`：大量 skill 与测试文件有启动前未归属改动，本轮不接管`、`\`docs/\`：存在启动前 staged 文件，本轮不接管，避免混入用户或其他任务改动` 等句式） |
-| 2026-10-07（周二） | `hermes/2026-10-07.md` | 2（全文仅 29 行、2 段） | 是（出现 `\`docs/\`、\`skills/\`、\`loom/\`、\`study-buddy/\`、\`lesson-ledger/\` 均有大量既有改动，应避免混入`） |
-| 2026-10-08（周三） | `hermes/2026-10-08.md` | 11 | 是（出现 `\`docs/\` 仍有既有 ... 改动`、`\`skills/\`、\`loom/\` 有大量既有改动`，并固定写`本轮不接管`） |
-| 2026-10-09（周四） | `hermes/2026-10-09.md` | 17 | 是（出现 `\`docs/\` 仍有既有 ... 改动`、`\`skills/\` 与 \`loom/\` 有大量既有改动`，连续 5 段都以`本轮不接管`收尾） |
-| 2026-10-12（周日） | `hermes/2026-10-12.md`（本轮新增段） | 15 | 是（`docs/`、`skills/`、`loom/`、`rememberme/` 仍属于其他任务，本轮不接管、不 commit 5 处连用） |
+| 工作日 | `summaries/hermes/` 文件 | 窄口径命中数 | 宽口径命中数 | 是否包含 "docs/、skills/、loom/、rememberme/ 仍属于其他任务" 句式 |
+| --- | --- | --- | --- | --- |
+| 2026-09-30（周二） | `hermes/2026-09-30.md` | 16 | 16 | 是（出现 `\`skills/\`：大量 skill 与测试文件有启动前未归属改动，本轮不接管`、`\`docs/\`：存在启动前 staged 文件，本轮不接管，避免混入用户或其他任务改动` 等句式） |
+| 2026-10-07（周二） | `hermes/2026-10-07.md` | 0（全文仅 29 行、2 段） | 2（全文仅 29 行、2 段） | 是（出现 `\`docs/\`、\`skills/\`、\`loom/\`、\`study-buddy/\`、\`lesson-ledger/\` 均有大量既有改动，应避免混入`） |
+| 2026-10-08（周三） | `hermes/2026-10-08.md` | 0 | 15（句式漂移日：当日用 "本轮不触碰/继续避开/应避免混入"） | 是（出现 `\`docs/\` 仍有既有 ... 改动`、`\`skills/\`、\`loom/\` 有大量既有改动`，但当日收尾句固定写 "本轮不触碰" 而非 "本轮不接管"——这正是窄口径漏检、需要宽口径的原因） |
+| 2026-10-09（周四） | `hermes/2026-10-09.md` | 6 | 14 | 是（出现 `\`docs/\` 仍有既有 ... 改动`、`\`skills/\` 与 \`loom/\` 有大量既有改动`，连续 5 段都以`本轮不接管`收尾） |
+| 2026-10-12（周日） | `hermes/2026-10-12.md`（本轮新增段） | 18（复核时点实测；含 12:00-19:00 已写的 8 个时段） | 19 | 是（`docs/`、`skills/`、`loom/`、`rememberme/` 仍属于其他任务，本轮不接管、不 commit 5 处连用） |
 
 | 场景 | 工作日命中率（5 个工作日） | 已有覆盖 |
 | --- | --- | --- |
@@ -57,24 +57,24 @@
 
 | 信号 | 触发新卡片的条件 |
 | --- | --- |
-| 连续 3 个心跳里都因为同一句"本轮不接管 X"反复重写 | 把这一句做成 `samples/ai-agent-foreign-staged-verdict.md` 一页纸，作为 `samples/ai-agent-dirty-workspace-one-pager.md` 的"判定收尾"配套 |
+| 连续 3 个心跳里都因为同一句"本轮不接管 X"反复重写 | 把这一句做成 `samples/ai-agent-foreign-staged-verdict.md` 一页纸，作为 `samples/ai-agent-dirty-workspace-one-pager.md` 的"判定收尾"配套（2026-10-12 20:00 复核确认命中并已落地，见 `samples/ai-agent-foreign-staged-verdict.md`） |
 | 出现"暂存改动来自其他 agent，但刚好可被本轮顺手 commit 收尾"的新场景 | 在 `commit-scope-ledger-prevents-mixed-ownership.md` 末尾加一节"协助收尾边界"，而不是新卡 |
 | 出现"其他 agent 在自己拥有的路径上出现冲突，必须决定是改自己路径还是协商" | 这是 `uncommitted-handoff-needs-ownership-triage.md` 的升级场景，需要扩那张卡，而不是新卡 |
 | 出现"自己拥有的路径上出现暂存改动，但摘要与 diff 不一致" | 需要新卡"摘要与 diff 双向校验"，因为现有 5 张都没要求做 diff 校验 |
 
 ## 5. 最小行动
 
-下次心跳继续按现有 5 张 + 一页纸 + notebook 单行复述工作，不主动扩 tech-cards-handbook。如果在 11/2026 之前出现"4. 哪些真实信号"中任何一条，再把对应路径作为新卡 / 既有卡扩展 / 新样本来处理。
+下次心跳继续按现有 5 张 + 一页纸 + notebook 单行复述工作，不主动扩 tech-cards-handbook。2026-10-12 20:00 复核：信号 1 命中（当日 8 个心跳同句 + 近 5 个工作日同族句式 5/5），已按第 4 节预定处置把判定收尾压成 `samples/ai-agent-foreign-staged-verdict.md` 一页纸并登记进 `samples/README.md`；同时勘误了第 2 节实测表（初版数字不可复现，已改为双口径 + 固定快照时点）。信号 2 / 3 / 4 未命中。此后继续监控剩余信号；如果在 11/2026 之前出现"4. 哪些真实信号"中任何一条，再把对应路径作为新卡 / 既有卡扩展 / 新样本来处理。
 
 ## 6. 监控信号与下次复核节奏
 
 第 5 节把 Stop 判定压到了"11/2026 之前不复核就维持"，但 Stop 判定本身会被时钟稀释：间隔越久，越容易把"我看不到缺口"误读成"缺口不存在"。为了让 Stop 不偷偷变成"已无缺口、无需定期复核"，本节把第 4 节 4 个真实信号翻译成可被下一次心跳实际跑一遍的复核清单。
 
-复核节奏：**每个工作日的第一次心跳先跑下面 4 行**，再决定是否需要把第 4 节任一行翻译成新卡 / 既有卡扩展 / 新样本。每次只动 `git log` 与 `grep` 类只读命令，不与当事人直接接触。
+复核节奏：**每个工作日的第一次心跳先跑下面 4 行**，再决定是否需要把第 4 节任一行翻译成新卡 / 既有卡扩展 / 新样本。（2026-10-12 20:00 已第一次实际执行本节复核并命中信号 1、勘误第 2 节数据；后续心跳继续按此节奏跑。）每次只动 `git log` 与 `grep` 类只读命令，不与当事人直接接触。
 
 | 信号 | 复核命令（只读） | 命中后的处置 |
 | --- | --- | --- |
-| 信号 1：连续 3 个心跳同一句"本轮不接管 X"反复重写 | `grep -c "本轮不接管" summaries/hermes/2026-*.md` 比上一次心跳结果；同句在最近 3 个工作日 ≥ 1 处且句式不变 | 把这一句整理成 `samples/ai-agent-foreign-staged-verdict.md` 一页纸，作为 `samples/ai-agent-dirty-workspace-one-pager.md` 的"判定收尾"配套，而不是直接新卡 |
+| 信号 1：连续 3 个心跳同一句"本轮不接管 X"（或其同义句式）反复重写 | `grep -cE "本轮不接管|本轮不触碰|继续避开|应避免混入" summaries/hermes/2026-*.md` 比上一次心跳结果；同族句式在最近 3 个工作日每天都 ≥ 1 处（按句式族统计，不按单一字面串，防句式漂移漏检——2026-10-08 窄口径 0 但宽口径 15 即为此例） | 把这一句整理成 `samples/ai-agent-foreign-staged-verdict.md` 一页纸，作为 `samples/ai-agent-dirty-workspace-one-pager.md` 的"判定收尾"配套，而不是直接新卡 |
 | 信号 2：暂存改动来自其他 agent，但可被本轮顺手 commit 收尾 | 跑 `git -C <repo> status --short` 时出现 `M` 来自非本轮命名空间 + 当日 `summaries/hermes/YYYY-MM-DD.md` 没有"本轮不接管"句 | 在 `commit-scope-ledger-prevents-mixed-ownership.md` 末尾加一节"协助收尾边界"，不新卡 |
 | 信号 3：自己拥有的路径上出现冲突（其他 agent 暂存 vs 本轮目标） | 启动快照中既有 `M` 又有 `??`，且至少一个 `M` 与本轮目标文件重名 | 这是 `uncommitted-handoff-needs-ownership-triage.md` 的升级场景，扩那张卡，不新卡 |
 | 信号 4：摘要与 diff 不一致（agent final report 与 `git diff --stat` 描述的改动对不上） | 比对最近一次 `summaries/hermes/` 提到的 commit message 与 `git show --stat <sha>` 的 file 列表，二者行列数差 ≥ 2 行 | 需要新卡"摘要与 diff 双向校验"，因为现有 5 张都没要求做 diff 校验 |
@@ -102,3 +102,4 @@
 - [path-scoped-commit-boundary.md](../chapters/ai-agent/path-scoped-commit-boundary.md)
 - [commit-scope-ledger-prevents-mixed-ownership.md](../chapters/ai-agent/commit-scope-ledger-prevents-mixed-ownership.md)
 - [samples/ai-agent-dirty-workspace-one-pager.md](../samples/ai-agent-dirty-workspace-one-pager.md)
+- [samples/ai-agent-foreign-staged-verdict.md](../samples/ai-agent-foreign-staged-verdict.md)（信号 1 命中后于 2026-10-12 20:00 落地）
