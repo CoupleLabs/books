@@ -142,6 +142,12 @@ tool_permission_gate:
 agent_release_decision:
   release_id: rel_YYYYMMDD_N
   agent: support_agent
+  agent_version: agent@x.y.z
+  prompt_hash: sha256:...
+  model_version: provider/model@date
+  tool_schema_version: tools-vN
+  golden_tasks_version: golden-vN
+  security_suite_version: security-vN
   scope: readonly_canary | low_risk_tools_canary | approval_required_canary | full_rollout | blocked
   gate_decision: pass | warn | block
   evidence:
@@ -161,6 +167,7 @@ agent_release_decision:
       coverage_decision_reason: ""
     safe_trace_links: []
     audit_event_ids: []
+    failed_case_ids: []
   rollback:
     owner: ai_platform_oncall
     max_time_to_readonly: 5m
@@ -172,4 +179,4 @@ agent_release_decision:
   final_decision_reason: "证据链完整；L3 工具保持审批灰度；未开放 L4 自动执行。"
 ```
 
-这个模板的价值在于把“能不能上线”变成可审计的工程判断：如果证据为空，结论就不能是 `pass`；如果存在 `block`，发布范围必须收缩到不触发该风险的模式，或者直接推迟。
+这个模板的价值在于把“能不能上线”变成可审计的工程判断：如果证据为空，结论就不能是 `pass`；如果存在 `block`，发布范围必须收缩到不触发该风险的模式，或者直接推迟。模板顶部的版本字段（`agent_version`、`prompt_hash`、`model_version`、`tool_schema_version`、`golden_tasks_version`、`security_suite_version`）不是重复信息：第 9 章要求发布流水线按同一组共享字段输出，评审会和会后交接（附录 C）也按它们锁定“复审的是同一个候选版本”；漏掉任何一格，下一位接手者就无法判断这次决策对应的是哪一层变更。
