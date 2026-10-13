@@ -11,18 +11,18 @@
 
 | 文件 | 内容 |
 |------|------|
-| `chapters/00-preface.md` | 前言:为什么你必须在 AI 时代重塑自己 |
-| `chapters/01-ai-era-survival-rules.md` | 第一章:AI 时代的生存法则 |
-| `chapters/02-ai-tools-landscape.md` | 第二章:AI 工具全景地图 |
-| `chapters/03-ai-learning-methodology.md` | 第三章:高效学习的 AI 方法论 |
-| `chapters/04-work-efficiency-guide.md` | 第四章:工作效率翻倍指南 |
-| `chapters/05-creativity-and-ai-collaboration.md` | 第五章:创造力与 AI 协作 |
-| `chapters/06-personal-knowledge-management-2.0.md` | 第六章:个人知识管理 2.0 |
-| `chapters/07-side-hustles-and-income-diversification.md` | 第七章:副业与收入多元化 |
-| `chapters/08-ai-era-career-planning.md` | 第八章:AI 时代的职业规划 |
-| `chapters/09-ai-ethics-and-boundary-awareness.md` | 第九章:AI 伦理与边界意识 |
-| `chapters/10-30-day-action-handbook.md` | 第十章:30 天行动手册 |
-| `chapters/appendix.md` | 附录:模板、清单与提示词 |
+| `chapters/00-preface.md` | 前言：为什么你必须在 AI 时代重塑自己 |
+| `chapters/01-ai-era-survival-rules.md` | 第一章：AI 时代的生存法则 |
+| `chapters/02-ai-tools-landscape.md` | 第二章：AI 工具全景地图 |
+| `chapters/03-ai-learning-methodology.md` | 第三章：高效学习的 AI 方法论 |
+| `chapters/04-work-efficiency-guide.md` | 第四章：工作效率翻倍指南 |
+| `chapters/05-creativity-and-ai-collaboration.md` | 第五章：创造力与 AI 协作 |
+| `chapters/06-personal-knowledge-management-2.0.md` | 第六章：个人知识管理 2.0 |
+| `chapters/07-side-hustles-and-income-diversification.md` | 第七章：副业与收入多元化 |
+| `chapters/08-ai-era-career-planning.md` | 第八章：AI 时代的职业规划 |
+| `chapters/09-ai-ethics-and-boundary-awareness.md` | 第九章：AI 伦理与边界意识 |
+| `chapters/10-30-day-action-handbook.md` | 第十章：30 天行动手册 |
+| `chapters/appendix.md` | 附录：模板、清单与提示词 |
 
 ## 当前状态
 
