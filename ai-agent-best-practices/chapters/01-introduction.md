@@ -83,7 +83,7 @@ Agent 预订机票：
 **类型**：
 - **短期记忆**（Short-term Memory）：当前会话的上下文
 - **长期记忆**（Long-term Memory）：历史交互、知识库
-- **情景记忆**（Episodic Memory）：特定事件的详细记录
+- **情景记忆**（Episodic Memory）：长期记忆的一个子类，特定事件的详细记录（第 6 章的分层模型把这类记录归入长期记忆）
 
 **实现方式**：
 - 向量数据库（Pinecone, Weaviate, Milvus, Chroma）
