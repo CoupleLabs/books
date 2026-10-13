@@ -92,7 +92,7 @@ release_context:
     covered_fields: {}
     missing_samples: []
     coverage_decision_reason: ""
-  requested_scope: readonly_canary | approval_required_canary | full_rollout
+  requested_scope: readonly_canary | low_risk_tools_canary | approval_required_canary | full_rollout
 ```
 
 如果说不清候选对象，会议结论不能超过 `block` 或“补材料后重开评审”。
@@ -165,7 +165,7 @@ tool_permission_review:
 facilitated_release_decision:
   release_id: rel_YYYYMMDD_N
   gate_decision: pass | warn | block
-  allowed_scope: readonly_canary | approval_required_canary | full_rollout | blocked
+  allowed_scope: readonly_canary | low_risk_tools_canary | approval_required_canary | full_rollout | blocked
   allowed_tools: []
   approval_required_tools: []
   blocked_tools: []
@@ -236,6 +236,7 @@ release_review_handoff:
 | `eval_sample_coverage` | `evidence.eval_sample_coverage` / `next_review_trigger` | 哪些关键安全样本已覆盖，哪些缺口限制了发布范围，补齐后需要重跑哪套评估 |
 | `gate_decision` / `decision_reason` | `final_decision` / `decision_summary` | 当前结论是 `pass`、`warn` 还是 `block`，原因是否能被证据复核 |
 | `rollout_scope.allowed_tools` | `allowed_scope.tools` | 当前允许进入灰度的工具、租户和流量范围 |
+| `rollout_scope.approval_required_tools` | `allowed_scope.human_approval_required`（附录 C.4 结论模板的 `approval_required_tools`） | 哪些工具只能人工审批后执行；审批参数绑定样本未补齐时，这一层必须为空或显式列名，不能并入 `allowed_tools` 静默放行 |
 | `rollout_scope.blocked_tools` | `disabled_scope` | 哪些写能力、高风险工具或用户范围仍然禁止开放 |
 | `evidence.failed_case_ids`、`safe_trace_links`、`audit_event_ids` | `evidence` | 复审和事故排查时先看哪些失败样本、脱敏 trace 和审计事件 |
 | `rollback` | `rollback_runbook` 或 `next_safe_action.command` | 告警后谁执行版本开关、能力开关和流量开关 |
