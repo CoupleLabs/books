@@ -358,6 +358,8 @@ Day 27 不要求你一次性完成“全网发布”。更稳的做法是把它�
 
 如果你在 30 天内至少留下 3 条这样的 Agent 委派记录,就已经不只是"会用 AI 聊天",而是在训练可审计、可复用、可交接的个人工作流。
 
+这版协议和记录表是 30 天行动内的最小实践版。当委派涉及提交/发布、付款、生产接口或客户数据等高影响边界时,改用附录 A.15 的完整模板:它的权限条款更细(联网搜索、提交/发布审批条件、禁止操作清单),记录表也多一行"人工确认点"。同一次委派只留一份记录——日常任务用上面的 6 行表,高影响任务直接用 A.15 的 7 行表——不要同时维护两套平行日志。
+
 ### 4. 本章参考与延伸阅读
 
 - Microsoft WorkLab, [*2026 Work Trend Index: Agents, Human Agency, and the Opportunity for Every Organization*](https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization)：关注 Agent、人类主动性和组织 AI 化机会。（访问日期：2026-07-23）
