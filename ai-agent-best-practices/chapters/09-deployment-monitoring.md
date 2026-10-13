@@ -331,7 +331,7 @@ Agent 发布清单要同时覆盖代码、模型、Prompt、工具和数据。�
 
 为了让第九章的发布报告能被第十章的安全门禁直接复用，发布流水线至少要输出同一组字段：`release_id`、`agent_version`、`prompt_hash`、`model_version`、`tool_schema_version`、`golden_tasks_version`、`security_suite_version`、`decision_record_refs`、`eval_sample_coverage`、`gate_decision`、`failed_case_ids`、`safe_trace_links` 和 `audit_event_ids`。普通灰度报告可以只展示摘要，但原始记录必须保留这些字段；否则门禁失败后只能靠聊天记录和截图复盘，无法追溯到底是 Prompt、模型、工具 schema、评估集还是第 3 章选型 ADR 的取舍放宽了边界。
 
-落地时可以把这些字段当作发布报告的消费顺序：先用 `release_id` 和版本字段定位候选变更，再打开 `decision_record_refs` 和 `eval_sample_coverage` 确认第 8 章是否已经把关键架构、协作拓扑、记忆和工具网关决策转成样本覆盖清单；然后用 `gate_decision` 和 `failed_case_ids` 判断是否允许继续灰度，打开 `safe_trace_links` 复盘失败路径，最后通过 `audit_event_ids` 核对权限拒绝、审批、熔断和人工接管是否符合第十章的安全策略。这样读者不只是“保存字段”，而是能在发布会、事故复盘或回滚评审中按同一条证据链行动。
+落地时可以把这些字段当作发布报告的消费顺序：先用 `release_id` 和版本字段定位候选变更，再打开 `decision_record_refs` 和 `eval_sample_coverage` 确认第 8 章是否已经把关键架构、协作拓扑、记忆和工具网关决策转成样本覆盖清单，并核对每条 ADR 的状态是否可辨（`accepted` / `trial` / `rejected`）：状态不清或已 `rejected` 的记录不得作为本次发布候选的依据（第 3 章 3.6 的字段完整性核对）；然后用 `gate_decision` 和 `failed_case_ids` 判断是否允许继续灰度，打开 `safe_trace_links` 复盘失败路径，最后通过 `audit_event_ids` 核对权限拒绝、审批、熔断和人工接管是否符合第十章的安全策略。这样读者不只是“保存字段”，而是能在发布会、事故复盘或回滚评审中按同一条证据链行动。
 
 `eval_sample_coverage` 的作用是把第 8 章 8.5.6 的样本覆盖清单带进发布会，避免“评估通过”掩盖关键决策没有样本。它不需要复制所有样本内容，只需要回答三件事：哪些决策卡已经映射到 Golden Tasks / security 样本，哪些高风险字段仍缺样本，缺口会把本次发布结论压到什么范围。
 

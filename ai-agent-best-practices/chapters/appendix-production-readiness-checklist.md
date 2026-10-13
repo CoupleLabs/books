@@ -112,7 +112,7 @@ tool_permission_gate:
 | `tool_schema_version` | 复现工具参数校验和权限策略 |
 | `golden_tasks_version` / `security_suite_version` | 区分能力回归和安全回归 |
 | `gate_decision` | 明确 `pass`、`warn` 或 `block` |
-| `decision_record_refs` | 关联第 3 章轻量 ADR，核对模型、框架、工具和观测栈选型假设 |
+| `decision_record_refs` | 关联第 3 章轻量 ADR，核对模型、框架、工具和观测栈选型假设与状态（`accepted` / `trial` / `rejected`；状态不清或已 `rejected` 的记录不得作为发布依据） |
 | `eval_sample_coverage` | 关联第 8 章从决策卡反推的样本覆盖清单，核对写操作权限、跨租户、记忆写入、审批参数绑定、kill switch 和只读降级是否已有样本证据 |
 | `failed_case_ids` | 让失败可重跑、可复盘、可补测试 |
 | `safe_trace_links` | 复盘执行链路，不暴露高敏上下文 |

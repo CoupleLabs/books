@@ -29,7 +29,7 @@
 | 材料 | 最小要求 | 缺失时默认处理 |
 |---|---|---|
 | 候选版本 | `release_id`、`agent_version`、`prompt_hash`、`model_version`、`tool_schema_version` | 不能做 `pass`；最多讨论修复计划 |
-| 选型决策记录 | `decision_record_refs` 指向模型、框架、工具网关、观测栈等关键 ADR，且包含回滚和重新核验时间 | 缺失或过期时不能高于 `warn`；影响硬边界时默认 `block` |
+| 选型决策记录 | `decision_record_refs` 指向模型、框架、工具网关、观测栈等关键 ADR，且包含回滚、重新核验时间和状态（`accepted` / `trial` / `rejected`） | 缺失、过期或状态不清时不能高于 `warn`；引用已 `rejected` 的 ADR 作为当前依据时不得进入发布候选清单；影响硬边界时默认 `block` |
 | 工具风险表 | 工具名、风险等级、读写属性、owner、默认策略、回滚方式 | 高风险工具不进 allowlist |
 | 评估报告 | Golden Tasks 版本、通过/失败样本、失败原因、脱敏 trace、`eval_sample_coverage` | 关键写权限、跨租户、审批绑定样本缺失时默认 `block`；只缺 kill switch / 只读降级样本时最多受限 `warn` |
 | 安全门禁材料 | Prompt 注入、越权工具、敏感泄露、失控循环、审批绑定 | 缺硬边界默认 `block` |
@@ -50,7 +50,7 @@
 | 时间盒 | 主持人提问 | 必须产出 |
 |---|---|---|
 | 0-5 分钟 | “本次要发布的确切对象是什么？范围是什么？” | `release_id`、版本字段、目标流量、允许工具和禁用工具 |
-| 5-8 分钟 | “本次关键模型、工具网关和观测栈沿用哪些 ADR？回滚和复审时间是否仍有效？” | `decision_record_refs`；过期 ADR 降级为 `warn` 或 `block` |
+| 5-8 分钟 | “本次关键模型、工具网关和观测栈沿用哪些 ADR？状态、回滚和复审时间是否仍有效？” | `decision_record_refs`；过期或状态不清的 ADR 降级为 `warn` 或 `block` |
 | 8-12 分钟 | “工具清单里有没有 L3/L4？审批、deny、回滚在哪里？” | 工具风险表结论；缺 owner、缺审批、缺服务端 deny 的工具移出范围 |
 | 12-18 分钟 | “普通回归和安全回归分别失败了什么？关键决策卡字段有没有样本覆盖？失败样本能否重跑？” | `eval_sample_coverage`、`failed_case_ids`、安全样本结论、失败是否进入修复队列 |
 | 18-23 分钟 | “日志、trace、审计事件能否支撑复盘且不泄露数据？” | `safe_trace_links`、`audit_event_ids`、未脱敏材料处理结论 |
@@ -233,7 +233,7 @@ release_review_handoff:
 | 第 9 章发布报告字段 | 附录 C 交接字段 | 交接时要说清什么 |
 |---|---|---|
 | `release_id` 和版本字段 | `release_id`、`agent_version`、`prompt_hash`、`model_version`、`tool_schema_version` | 下一位接手者复审的是同一个候选版本，而不是“最新版本” |
-| `decision_record_refs` | `decision_record_refs` | 下一位接手者知道哪些模型、框架、工具和观测栈选型假设仍有效，哪些到期前必须复审 |
+| `decision_record_refs` | `decision_record_refs` | 下一位接手者知道哪些模型、框架、工具和观测栈选型假设仍有效，哪些到期前必须复审；引用的每条 ADR 状态必须可辨（`accepted` / `trial` / `rejected`），状态不清或已 `rejected` 的记录不得作为当前发布依据 |
 | `eval_sample_coverage` | `evidence.eval_sample_coverage` / `next_review_trigger` | 哪些关键安全样本已覆盖，哪些缺口限制了发布范围，补齐后需要重跑哪套评估 |
 | `gate_decision` / `decision_reason` | `final_decision` / `decision_summary` | 当前结论是 `pass`、`warn` 还是 `block`，原因是否能被证据复核 |
 | `warnings` | `warnings`（补 `id` 与 `exit_criteria`，`issue` 改写为 `description`） | warn 整改项由谁负责、到期日与关闭标准；没有关闭标准的整改项无法验收 |

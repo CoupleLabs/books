@@ -177,7 +177,7 @@ release_gate:
 | `release_id` / `agent_version` | 发布流水线 | 定位候选版本和回滚目标 |
 | `prompt_hash` / `model_version` | Prompt 仓库与模型路由 | 判断行为变化来自提示词还是模型切换 |
 | `tool_schema_version` | 工具网关 | 复现工具参数校验、权限策略和 schema 兼容性 |
-| `decision_record_refs` | 第三章轻量 ADR | 核对模型、框架、工具网关和观测栈的原始选型假设、回滚路径与重新核验时间 |
+| `decision_record_refs` | 第三章轻量 ADR | 核对模型、框架、工具网关和观测栈的原始选型假设、回滚路径与重新核验时间；引用的 ADR 状态必须可辨，状态不清或已 `rejected` 的记录不得作为当前发布依据 |
 | `golden_tasks_version` / `security_suite_version` | 第八章评估集 | 区分普通能力回归和安全回归集版本 |
 | `eval_sample_coverage` | 第八章样本覆盖清单、第九章发布报告 | 确认关键安全决策都有样本覆盖，而不是只看总体通过率；至少包含 `coverage_manifest`、`covered_decision_refs`、`covered_fields`、`missing_samples`、`coverage_decision` 和 `coverage_decision_reason` |
 | `gate_decision` / `failed_case_ids` | 门禁执行器 | 明确是 `pass`、`warn` 还是 `block`，并能重跑失败样本 |
