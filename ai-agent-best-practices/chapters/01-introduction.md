@@ -81,7 +81,7 @@ Agent 预订机票：
 #### 1.3.2 记忆系统（Memory）
 
 **类型**：
-- **短期记忆**（Working Memory）：当前会话的上下文
+- **短期记忆**（Short-term Memory）：当前会话的上下文
 - **长期记忆**（Long-term Memory）：历史交互、知识库
 - **情景记忆**（Episodic Memory）：特定事件的详细记录
 
