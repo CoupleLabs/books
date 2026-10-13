@@ -176,7 +176,8 @@ agent_release_decision:
     - owner: ai_safety
       issue: "补齐批量导出场景的安全回归样本"
       due: 2026-08-24
+  block_conditions: [] # 任一条件出现时，warn 立即收束为只读或回滚
   final_decision_reason: "证据链完整；L3 工具保持审批灰度；未开放 L4 自动执行。"
 ```
 
-这个模板的价值在于把“能不能上线”变成可审计的工程判断：如果证据为空，结论就不能是 `pass`；如果存在 `block`，发布范围必须收缩到不触发该风险的模式，或者直接推迟。模板顶部的版本字段（`agent_version`、`prompt_hash`、`model_version`、`tool_schema_version`、`golden_tasks_version`、`security_suite_version`）不是重复信息：第 9 章要求发布流水线按同一组共享字段输出，评审会和会后交接（附录 C）也按它们锁定“复审的是同一个候选版本”；漏掉任何一格，下一位接手者就无法判断这次决策对应的是哪一层变更。
+这个模板的价值在于把“能不能上线”变成可审计的工程判断：如果证据为空，结论就不能是 `pass`；如果存在 `block`，发布范围必须收缩到不触发该风险的模式，或者直接推迟。如果结论是 `warn`，`warnings` 里的整改项必须带 owner 和到期日，`block_conditions` 里写清任一条件出现时立即收束为只读或回滚的运行时升级线——没有收束线的 `warn` 等于无限期接受风险。模板顶部的版本字段（`agent_version`、`prompt_hash`、`model_version`、`tool_schema_version`、`golden_tasks_version`、`security_suite_version`）不是重复信息：第 9 章要求发布流水线按同一组共享字段输出，评审会和会后交接（附录 C）也按它们锁定“复审的是同一个候选版本”；漏掉任何一格，下一位接手者就无法判断这次决策对应的是哪一层变更。

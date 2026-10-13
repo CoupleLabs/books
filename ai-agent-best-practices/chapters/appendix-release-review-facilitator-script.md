@@ -183,12 +183,13 @@ facilitated_release_decision:
     audit_event_ids: []
   warnings: []
   block_reasons: []
+  block_conditions: [] # 任一条件出现时先按 rollback 收束，并回填 block_reasons
   re_review_required_before:
     - condition: "开放 L3 自动执行"
       required_evidence: "审批绑定样例 + 安全回归通过 + 熔断演练记录"
 ```
 
-会议结束前逐项确认：谁负责写最终报告、报告放在哪里、哪些字段要回写到第 9 章发布报告或流水线 artifact、下一次复审触发条件是什么。
+会议结束前逐项确认：谁负责写最终报告、报告放在哪里、哪些字段要回写到第 9 章发布报告或流水线 artifact、下一次复审触发条件是什么。结论是 `warn` 时，还要逐条确认 `block_conditions`：每个收束条件出现时谁执行、按哪条回滚路径收束。
 
 ---
 
@@ -235,6 +236,8 @@ release_review_handoff:
 | `decision_record_refs` | `decision_record_refs` | 下一位接手者知道哪些模型、框架、工具和观测栈选型假设仍有效，哪些到期前必须复审 |
 | `eval_sample_coverage` | `evidence.eval_sample_coverage` / `next_review_trigger` | 哪些关键安全样本已覆盖，哪些缺口限制了发布范围，补齐后需要重跑哪套评估 |
 | `gate_decision` / `decision_reason` | `final_decision` / `decision_summary` | 当前结论是 `pass`、`warn` 还是 `block`，原因是否能被证据复核 |
+| `warnings` | `warnings`（补 `id` 与 `exit_criteria`，`issue` 改写为 `description`） | warn 整改项由谁负责、到期日与关闭标准；没有关闭标准的整改项无法验收 |
+| `block_conditions` | `next_review_trigger` / `block_reasons` | warn 的运行时收束线：任一条件出现先按 `rollback` 收束，触发原因回填 `block_reasons` 后再讨论重审 |
 | `rollout_scope.allowed_tools` | `allowed_scope.tools` | 当前允许进入灰度的工具、租户和流量范围 |
 | `rollout_scope.approval_required_tools` | `allowed_scope.human_approval_required`（附录 C.4 结论模板的 `approval_required_tools`） | 哪些工具只能人工审批后执行；审批参数绑定样本未补齐时，这一层必须为空或显式列名，不能并入 `allowed_tools` 静默放行 |
 | `rollout_scope.blocked_tools` | `disabled_scope` | 哪些写能力、高风险工具或用户范围仍然禁止开放 |
