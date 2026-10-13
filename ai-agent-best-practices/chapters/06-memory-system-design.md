@@ -108,6 +108,13 @@ Agent: 你叫小明，而且今天是你生日！🎂
 - Chroma（本地/自托管）
 
 **示例代码**：
+
+运行前先安装依赖并配置 OpenAI 凭证（embedding 调用是付费接口，构造 `OpenAIEmbeddings` 时就需要 `OPENAI_API_KEY`）：
+
+```bash
+pip install chromadb langchain-chroma langchain-openai
+```
+
 ```python
 from uuid import uuid4
 
