@@ -337,7 +337,7 @@ Agent 发布清单要同时覆盖代码、模型、Prompt、工具和数据。�
 
 ```yaml
 eval_sample_coverage:
-  coverage_manifest: "evals/coverage/crm-tool-gateway.yaml"
+  coverage_manifest: "evals/coverage/support-agent.yaml"
   covered_decision_refs:
     - "adr/2026-07-20-model-router.md"
     - "adr/2026-07-21-crm-tool-gateway.md"
