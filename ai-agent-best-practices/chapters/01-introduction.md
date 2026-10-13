@@ -93,15 +93,13 @@ Agent 预订机票：
 
 #### 1.3.3 工具集（Tools）
 
-**常见工具类型**：
-- 搜索：Google Search, Tavily, Bing
-- 浏览：Playwright, Puppeteer
-- 计算：Python REPL, Calculator
-- 数据：SQL 数据库, API 调用
-- 文件：读写文件, 代码执行
-- 通信：邮件, Slack, 消息推送
+**常见工具类型**（第 7 章 7.2 按同样口径分为四大类展开）：
+- 信息获取：搜索（Google Search, Tavily）、浏览（Playwright, Puppeteer）、数据库查询、API 调用
+- 计算处理：计算器（Python REPL）、代码执行（Jupyter）
+- 文件操作：读写文件、目录管理
+- 通信交互：邮件、Slack、消息推送
 
-**工具设计原则**：
+**工具设计原则**（第 7 章 7.3 与 7.4 逐条展开）：
 - 单一职责：每个工具做一件事
 - 清晰接口：明确的输入输出
 - 错误处理：友好的失败反馈
