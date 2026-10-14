@@ -43,6 +43,8 @@ def authorize_tool_call(user, tool, args):
     if not user.has_permission(policy.required_permission):
         return Decision.block("missing_permission")
 
+    # risk_level 在策略注册表中存为 0-4 的整数等级，对应 10.2.1 表中的 L0-L4；
+    # 工具声明（第 7 章 7.4.3）里的 "L3"/"L4" 字符串枚举在注册时映射为同一套等级
     if policy.risk_level >= 3 and not args.get("approval_id"):
         return Decision.require_approval("high_risk_tool")
 
@@ -183,6 +185,8 @@ release_gate:
 | `gate_decision` / `failed_case_ids` | 门禁执行器 | 明确是 `pass`、`warn` 还是 `block`，并能重跑失败样本 |
 | `safe_trace_links` | 脱敏执行 trace（`safe_trace`） | 供开发、测试和安全 owner 复盘，不暴露高敏上下文 |
 | `audit_event_ids` | 审计日志 | 关联权限拒绝、审批、熔断和人工接管记录 |
+
+这 13 个字段与第 9 章 9.7.3 发布流水线字段清单一一对应；填写底稿可直接用[附录 A：生产就绪检查清单](appendix-production-readiness-checklist.md)的评估与门禁部分。
 
 读者消费门禁报告时，可以按和第 9 章发布报告相同的证据链执行：先用 `release_id`、`agent_version`、`prompt_hash` 和 `model_version` 确认候选变更，再打开 `decision_record_refs` 核对本次模型、框架、工具网关或观测栈是否仍满足第 3 章 ADR 中记录的风险假设、回滚路径和重新核验时间；接着读取 `eval_sample_coverage`，确认写操作权限、跨租户、记忆写入、审批参数绑定、kill switch 与只读降级等关键安全场景都有对应样本，并用 `coverage_decision_reason` 解释为什么缺口被判为 `warn` 或 `block`；然后看 `gate_decision` 是否允许继续发布；如果是 `warn` 或 `block`，先按 `failed_case_ids` 重跑最小失败集，再打开 `safe_trace_links` 复盘越权、泄露或失控循环发生在哪一步；最后用 `audit_event_ids` 核对权限拒绝、审批、熔断和人工接管是否真实发生。这样安全 owner、发布 owner 和事故响应人看到的是同一条证据链，而不是各自维护一份截图或聊天记录。
 
@@ -360,7 +364,7 @@ Agent 系统要明确哪些任务不应该自动化：
 | 阶段 | 适用状态 | 必须先完成 | 暂缓但要记录 |
 |------|----------|------------|--------------|
 | 原型验证 | 只读工具、内部试用、无真实客户数据 | 工具 allowlist、最大步数/预算、敏感字段不进 Prompt、人工可随时中止 | 完整审批系统、自动化红队、复杂合规流程 |
-| 只读 / 人工审批灰度 | 有 L1/L2 数据或可逆写操作 | 服务端鉴权、租户隔离、脱敏执行 trace（`safe_trace`）、基础 Golden Tasks、失败可回滚 | L3/L4 自动执行、多租户自助授权、大规模自动恢复 |
+| 只读 / 人工审批灰度 | 使用 L1 只读敏感工具或 L2 可逆写操作 | 服务端鉴权、租户隔离、脱敏执行 trace（`safe_trace`）、基础 Golden Tasks、失败可回滚 | L3/L4 自动执行、多租户自助授权、大规模自动恢复 |
 | 生产发布 | 面向真实用户和关键业务流程 | 工具风险分级、审批绑定参数、发布安全门禁、事故熔断 runbook、熔断开关 | 自动优化 Prompt、跨系统批量操作、长期记忆自动合并 |
 | 规模化运营 | 多 Agent、多团队、多工具网关 | 安全 owner、策略版本管理、定期演练、评估集治理、审计查询与告警 | 允许模型绕过策略层的“智能例外” |
 
