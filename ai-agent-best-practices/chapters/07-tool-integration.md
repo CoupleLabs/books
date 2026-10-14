@@ -143,7 +143,9 @@ def run_code_safe(code: str):
 - 只读 vs 读写：优先只读
 - 临时 vs 持久：优先临时
 - 受限 vs 完全：优先受限
-- 人工确认 vs 自动执行：高危操作需要确认
+- 人工确认 vs 自动执行：按风险分级处理，而不是一刀切的布尔开关——
+  可逆写操作轻量确认，高影响与不可逆操作强审批
+  （L0-L4 分级与默认策略见第 10 章 10.2.1，审批分层见 10.5）
 ```
 
 ### 7.4.3 为发布门禁预留工具安全元数据
@@ -154,7 +156,7 @@ def run_code_safe(code: str):
 
 | 字段 | 作用 | 示例 |
 |------|------|------|
-| `risk_level` | 决定是否需要审批、灰度和安全回归 | `L0_readonly`、`L3_write`、`L4_irreversible` |
+| `risk_level` | 决定是否需要审批、灰度和安全回归 | `L0`（只读低风险）、`L3`（高影响写操作）、`L4`（不可逆/高危），L0-L4 完整分级与默认策略见第 10 章 10.2.1 |
 | `required_permission` | 交给工具网关中的权限策略做确定性鉴权 | `crm:write`、`billing:refund` |
 | `data_classes` | 判断参数和返回值是否需要脱敏 | `public`、`internal`、`personal`、`high_sensitive` |
 | `side_effect` | 决定是否允许自动重试、重放和回滚 | `none`、`reversible_write`、`irreversible_write` |
@@ -164,7 +166,7 @@ def run_code_safe(code: str):
 ```yaml
 name: refund_payment
 description: "为已确认订单发起退款请求"
-risk_level: L4_irreversible
+risk_level: L4        # 不可逆/高危，L0-L4 分级定义见第 10 章 10.2.1
 required_permission: billing:refund
 data_classes: [personal, payment]
 side_effect: irreversible_write
@@ -215,7 +217,7 @@ tool_gateway_decision_card:
       - model_cannot_request_new_permission
   approval_gate:
     requires_human_approval_when:
-      - risk_level >= L3_write
+      - risk_level >= L3
       - side_effect != none
       - refund_amount_cny > 200
     approval_record: audit.support_refund_approval_id
@@ -253,10 +255,13 @@ tool_gateway_decision_card:
 2. **工具描述优化**：
    - 清晰说明何时使用
    - 说明输入输出格式
+   - 写法按本章 7.3.1 的标准自查：说清"什么时候用"和"输入是什么格式"，不要只写工具名
 
 3. **使用历史**：
    - 记录工具使用频率
    - 优先推荐常用工具
+
+工具选择解决"给模型看哪个子集"；当任务需要在不同能力档位的模型之间分配执行（如高风险决策路由到前沿模型、低风险批量任务路由到小模型），则要回到第 3 章 3.2.3 的多模型路由，两者不要混为一谈。
 
 ---
 
