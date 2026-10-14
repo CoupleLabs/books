@@ -108,6 +108,8 @@ AI 很擅长生成“像答案的东西”。它可以用非常自信的语气�
 3. **第三层：实践验证**  
    对代码、工具、流程、Prompt，不要只看文字说明，要用小样本跑一遍。
 
+三条证据的判断规则就是这三层；逐条结论的登记入口用附录 A.16 的事实核验与来源标注表，写清来源、类型、可信度和是否需要二次核验。
+
 例如，AI 说“某个库支持某个参数”，不要直接写进生产代码。你应该打开官方文档，确认版本号，再写一个最小示例测试。
 
 ### 程序员尤其要警惕“能跑但不对”
@@ -549,3 +551,5 @@ AI 不可以做：编造事实、越权访问、直接发布、直接影响他�
 - OWASP, [*Top 10 for Large Language Model Applications*](https://owasp.org/www-project-top-10-for-large-language-model-applications/)：大模型应用安全风险清单，包括提示词注入、敏感信息泄露、供应链风险、不当输出处理、过度代理能力等。（访问日期：2026-07-23）
 - OWASP Gen AI Security Project, [*LLM Top 10*](https://genai.owasp.org/llm-top-10/)：持续更新的大模型风险与缓解建议入口。（访问日期：2026-07-23）
 - Harvard University, [*Generative AI Guidelines*](https://huit.harvard.edu/ai/guidelines)：围绕信息安全、数据隐私、合规、版权和学术诚信制定的生成式 AI 使用指引，可作为组织规则设计参考。（访问日期：2026-07-23）
+
+本章引用的行业研究与安全框架，多数也收录在附录 A.19 的公开资料源清单里，适合每月集中更新一次。
