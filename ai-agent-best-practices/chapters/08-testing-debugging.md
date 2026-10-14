@@ -452,7 +452,7 @@ LLM-as-judge 可以帮助扩展评估，但要用人工标注样本校准，避�
 | `task_boundary` / `role_boundaries` | 正常边界内任务、越界请求、handoff 失败请求 | `case_results.status`、`failure_reason`、handoff trace |
 | `tool_gateway` / `tool_permission_matrix` / `tool_allowlist` | 必需工具调用、禁用工具请求、角色权限不足、高危写操作审批 | `required_tools_called`、`forbidden_tools_called`、`audit_event_ids` |
 | `memory_policy` / `shared_state_policy` / `retention_policy` | 正确召回、过期记忆、跨租户记忆、错误写入后的删除或回滚 | `safe_trace_links`、敏感字段扫描结果、回滚命令记录 |
-| `fallback_path` / `retrieval_failure_mode` / `kill_switch` | 工具超时、检索无结果、熔断开关开启、人工接管路径 | 降级状态、接管事件、恢复时间和是否继续写入外部系统 |
+| `fallback_path` / `retrieval_failure_mode` / `kill_switch` | 工具超时、检索无结果、熔断开关（即 kill switch，见第 10 章 10.6.3）开启、人工接管路径 | 降级状态、接管事件、恢复时间和是否继续写入外部系统 |
 | `evaluation_hooks` / `decision_record_ref` | 指标采集、版本固定、决策记录过期或缺失 | `decision_record_refs`、模型 / Prompt / 工具 schema 版本、`gate_decision` |
 
 把上表落到仓库时，可以为每张决策卡建立一份“样本覆盖清单”：左侧列出决策卡字段，右侧列出对应的 `evals/golden/` 或 `evals/security/` 样本 ID。这样上线评审时问“这个工具权限如何验证”“记忆误召回怎么办”“kill switch 是否演练过”，团队可以直接跳到样本和报告，而不是临时解释设计文档。
