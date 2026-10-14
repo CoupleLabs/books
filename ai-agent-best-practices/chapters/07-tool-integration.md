@@ -150,7 +150,7 @@ def run_code_safe(code: str):
 
 ### 7.4.3 为发布门禁预留工具安全元数据
 
-第十章会把工具风险分级、工具网关中的权限策略、脱敏执行 trace、审计日志和发布安全门禁串成闭环。为了让后续测试和部署真正能拦住风险，第七章在定义工具时就要把安全元数据写清楚，而不是等上线前再补文档。
+第 10 章会把工具风险分级、工具网关中的权限策略、脱敏执行 trace、审计日志和发布安全门禁串成闭环。为了让后续测试和部署真正能拦住风险，第 7 章在定义工具时就要把安全元数据写清楚，而不是等上线前再补文档。
 
 建议每个工具至少声明：
 
@@ -161,7 +161,7 @@ def run_code_safe(code: str):
 | `data_classes` | 判断参数和返回值是否需要脱敏 | `public`、`internal`、`personal`、`high_sensitive` |
 | `side_effect` | 决定是否允许自动重试、重放和回滚 | `none`、`reversible_write`、`irreversible_write` |
 | `audit_fields` | 指定执行 trace 中必须保留、必须脱敏和必须哈希的字段 | `tenant_id`、`args_hash`、`approval_id` |
-| `rollback_strategy` | 供第九章发布回滚和第十章事故熔断 runbook 使用 | `disable_tool`、`readonly_fallback`、`manual_compensation` |
+| `rollback_strategy` | 供第 9 章发布回滚和第 10 章事故熔断 runbook 使用 | `disable_tool`、`readonly_fallback`、`manual_compensation` |
 
 ```yaml
 name: refund_payment
@@ -178,9 +178,9 @@ rollback_strategy: manual_compensation
 requires_approval: true
 ```
 
-这些字段不是给模型“看起来更谨慎”的提示词，而是给运行时、测试集和发布流水线使用的硬约束：第八章可以据此生成安全回归集，第九章可以在灰度和回滚时关闭高风险工具，第十章可以把失败样本接入发布门禁与事故熔断 runbook。
+这些字段不是给模型“看起来更谨慎”的提示词，而是给运行时、测试集和发布流水线使用的硬约束：第 8 章可以据此生成安全回归集，第 9 章可以在灰度和回滚时关闭高风险工具，第 10 章可以把失败样本接入发布门禁与事故熔断 runbook。
 
-如果团队已经准备进入上线评审，可以直接把本节表格复制到[附录 A：生产就绪检查清单](appendix-production-readiness-checklist.md)的“工具与权限”部分：每个高风险工具至少要能回答 owner、默认策略、审批要求、审计字段和回滚方式。填不出这些字段时，不要在第九章的发布报告里写“已评估风险”，而应先把该工具排除出本次 allowlist，或在[附录 B：填写样例](appendix-production-readiness-filled-example.md)中按 `block` 反例处理。
+如果团队已经准备进入上线评审，可以直接把本节表格复制到[附录 A：生产就绪检查清单](appendix-production-readiness-checklist.md)的“工具与权限”部分：每个高风险工具至少要能回答 owner、默认策略、审批要求、审计字段和回滚方式。填不出这些字段时，不要在第 9 章的发布报告里写“已评估风险”，而应先把该工具排除出本次 allowlist，或在[附录 B：填写样例](appendix-production-readiness-filled-example.md)中按 `block` 反例处理。
 
 ### 7.4.4 工具网关决策卡
 
@@ -276,7 +276,7 @@ tool_gateway_decision_card:
 6. 工具网关决策卡要说明 allowlist、权限策略、审批、幂等、审计脱敏和 kill switch，并能回填第 8-10 章的门禁字段
 7. 智能工具选择：过滤、优化、历史记录
 
-进入生产前，建议把 7.4.3 的工具安全元数据和 7.4.4 的工具网关决策卡回填到附录 A，再交给第八章生成安全回归样本、第九章生成发布报告、第十章生成安全门禁结论；不要等上线会才临时追问“这个工具谁负责、出事怎么关、怎么关才不会误伤”。
+进入生产前，建议把 7.4.3 的工具安全元数据和 7.4.4 的工具网关决策卡回填到附录 A，再交给第 8 章生成安全回归样本、第 9 章生成发布报告、第 10 章生成安全门禁结论；不要等上线会才临时追问“这个工具谁负责、出事怎么关、怎么关才不会误伤”。
 
 🚀 **下一步**：
 下一章我们将探讨 Agent 的测试与调试——如何确保 Agent 可靠地工作。

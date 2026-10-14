@@ -170,21 +170,21 @@ release_gate:
 
 接入发布门禁时，推荐采用三条规则：第一，安全回归集失败默认是 `block`，不能用总体成功率抵消；第二，所有安全样本进入版本库前先按 10.4.3 的矩阵脱敏或合成替换，避免把真实攻击样本变成新的泄露源；第三，门禁报告要保存模型版本、Prompt 哈希、工具 schema 版本、安全回归集版本和失败样本的脱敏执行 trace 链接，便于事故复盘时追溯是哪次变更放宽了边界。
 
-门禁报告字段要和第九章的发布报告保持一致，最低可按下表落库或写入 CI artifact：
+门禁报告字段要和第 9 章的发布报告保持一致，最低可按下表落库或写入 CI artifact：
 
 | 字段 | 来源 | 用途 |
 |------|------|------|
 | `release_id` / `agent_version` | 发布流水线 | 定位候选版本和回滚目标 |
 | `prompt_hash` / `model_version` | Prompt 仓库与模型路由 | 判断行为变化来自提示词还是模型切换 |
 | `tool_schema_version` | 工具网关 | 复现工具参数校验、权限策略和 schema 兼容性 |
-| `decision_record_refs` | 第三章轻量 ADR | 核对模型、框架、工具网关和观测栈的原始选型假设、回滚路径与重新核验时间；引用的 ADR 状态必须可辨，状态不清或已 `rejected` 的记录不得作为当前发布依据 |
-| `golden_tasks_version` / `security_suite_version` | 第八章评估集 | 区分普通能力回归和安全回归集版本 |
-| `eval_sample_coverage` | 第八章样本覆盖清单、第九章发布报告 | 确认关键安全决策都有样本覆盖，而不是只看总体通过率；至少包含 `coverage_manifest`、`covered_decision_refs`、`covered_fields`、`missing_samples`、`coverage_decision` 和 `coverage_decision_reason` |
+| `decision_record_refs` | 第 3 章轻量 ADR | 核对模型、框架、工具网关和观测栈的原始选型假设、回滚路径与重新核验时间；引用的 ADR 状态必须可辨，状态不清或已 `rejected` 的记录不得作为当前发布依据 |
+| `golden_tasks_version` / `security_suite_version` | 第 8 章评估集 | 区分普通能力回归和安全回归集版本 |
+| `eval_sample_coverage` | 第 8 章样本覆盖清单、第 9 章发布报告 | 确认关键安全决策都有样本覆盖，而不是只看总体通过率；至少包含 `coverage_manifest`、`covered_decision_refs`、`covered_fields`、`missing_samples`、`coverage_decision` 和 `coverage_decision_reason` |
 | `gate_decision` / `failed_case_ids` | 门禁执行器 | 明确是 `pass`、`warn` 还是 `block`，并能重跑失败样本 |
 | `safe_trace_links` | 脱敏执行 trace（`safe_trace`） | 供开发、测试和安全 owner 复盘，不暴露高敏上下文 |
 | `audit_event_ids` | 审计日志 | 关联权限拒绝、审批、熔断和人工接管记录 |
 
-读者消费门禁报告时，可以按和第九章发布报告相同的证据链执行：先用 `release_id`、`agent_version`、`prompt_hash` 和 `model_version` 确认候选变更，再打开 `decision_record_refs` 核对本次模型、框架、工具网关或观测栈是否仍满足第三章 ADR 中记录的风险假设、回滚路径和重新核验时间；接着读取 `eval_sample_coverage`，确认写操作权限、跨租户、记忆写入、审批参数绑定、kill switch 与只读降级等关键安全场景都有对应样本，并用 `coverage_decision_reason` 解释为什么缺口被判为 `warn` 或 `block`；然后看 `gate_decision` 是否允许继续发布；如果是 `warn` 或 `block`，先按 `failed_case_ids` 重跑最小失败集，再打开 `safe_trace_links` 复盘越权、泄露或失控循环发生在哪一步；最后用 `audit_event_ids` 核对权限拒绝、审批、熔断和人工接管是否真实发生。这样安全 owner、发布 owner 和事故响应人看到的是同一条证据链，而不是各自维护一份截图或聊天记录。
+读者消费门禁报告时，可以按和第 9 章发布报告相同的证据链执行：先用 `release_id`、`agent_version`、`prompt_hash` 和 `model_version` 确认候选变更，再打开 `decision_record_refs` 核对本次模型、框架、工具网关或观测栈是否仍满足第 3 章 ADR 中记录的风险假设、回滚路径和重新核验时间；接着读取 `eval_sample_coverage`，确认写操作权限、跨租户、记忆写入、审批参数绑定、kill switch 与只读降级等关键安全场景都有对应样本，并用 `coverage_decision_reason` 解释为什么缺口被判为 `warn` 或 `block`；然后看 `gate_decision` 是否允许继续发布；如果是 `warn` 或 `block`，先按 `failed_case_ids` 重跑最小失败集，再打开 `safe_trace_links` 复盘越权、泄露或失控循环发生在哪一步；最后用 `audit_event_ids` 核对权限拒绝、审批、熔断和人工接管是否真实发生。这样安全 owner、发布 owner 和事故响应人看到的是同一条证据链，而不是各自维护一份截图或聊天记录。
 
 不要在门禁报告里直接嵌入受限执行 trace（`restricted_trace`）或未脱敏工具参数；报告只保存可访问的脱敏链接和审计事件 ID，需要更完整上下文时再按事故流程申请短期访问。
 
@@ -397,7 +397,7 @@ Agent 系统要明确哪些任务不应该自动化：
 - [ ] 熔断后有只读降级、人工接管、执行 trace 隔离和灰度恢复 runbook。
 - [ ] 用户知道自己在和 AI 交互，并能请求人工接管或申诉。
 
-90 分钟审查结束时，只允许三种结论：`pass` 表示证据链完整且高风险工具可以按灰度计划开放；`warn` 表示只允许只读或人工接管灰度，并列出必须补齐的 owner、样例或 runbook；`block` 表示存在越权、泄露、不可回滚写操作或熔断缺口，必须推迟上线。结论要写入第九章的发布报告，而不是停留在会议纪要里。若需要把这份清单交给后续 agent 或发布负责人复核，可以直接调用 `skills/` 中的 [Agent Release Gate 技能](../../../skills/skills/manual/review/agent-release-gate/)：它会要求逐项填入 Golden Tasks、失败样本、脱敏 trace、审批绑定、审计事件和回滚证据，并把缺失证据转成明确的 disabled scope 或 re-entry condition。现场快速复核时，先用 [Quick Reference](../../../skills/skills/manual/review/agent-release-gate/references/quick-reference.md) 判断哪些缺失必须 `block`、哪些只能变成受限 `warn`；需要校准报告粒度时，对照 [filled example](../../../skills/skills/manual/review/agent-release-gate/references/filled-example.md) 检查 allowed scope、disabled scope、re-entry condition 和下一条安全检查是否都写清楚。
+90 分钟审查结束时，只允许三种结论：`pass` 表示证据链完整且高风险工具可以按灰度计划开放；`warn` 表示只允许只读或人工接管灰度，并列出必须补齐的 owner、样例或 runbook；`block` 表示存在越权、泄露、不可回滚写操作或熔断缺口，必须推迟上线。结论要写入第 9 章的发布报告，而不是停留在会议纪要里。若需要把这份清单交给后续 agent 或发布负责人复核，可以直接调用 `skills/` 中的 [Agent Release Gate 技能](../../../skills/skills/manual/review/agent-release-gate/)：它会要求逐项填入 Golden Tasks、失败样本、脱敏 trace、审批绑定、审计事件和回滚证据，并把缺失证据转成明确的 disabled scope 或 re-entry condition。现场快速复核时，先用 [Quick Reference](../../../skills/skills/manual/review/agent-release-gate/references/quick-reference.md) 判断哪些缺失必须 `block`、哪些只能变成受限 `warn`；需要校准报告粒度时，对照 [filled example](../../../skills/skills/manual/review/agent-release-gate/references/filled-example.md) 检查 allowed scope、disabled scope、re-entry condition 和下一条安全检查是否都写清楚。
 
 如果读到这里才开始准备评审材料，不要再临时拼一份新的安全表单：直接复制 [附录 A：生产就绪检查清单](appendix-production-readiness-checklist.md) 作为空白底稿，把本节 10.9 的每个安全项映射到清单中的工具、数据、trace、评估、监控和止损字段；再对照 [附录 B：生产就绪门禁填写样例](appendix-production-readiness-filled-example.md) 检查 `warn` 是否有清楚的允许范围、禁用范围、整改 owner 和复审条件。若评审会上仍无法判断是 `warn` 还是 `block`，让主持人按 [附录 C：上线评审会主持人脚本](appendix-release-review-facilitator-script.md) 逐项追问“缺的是证据、边界还是恢复能力”；缺少审批、回滚、审计或安全回归这类硬边界时，结论必须回到 `block`。
 
