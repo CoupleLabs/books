@@ -162,7 +162,7 @@ observability_stack = {
     "logs": ["structured logging", "PII redaction"],
     "traces": ["OpenTelemetry", "LangSmith", "provider tracing"],
     "metrics": ["Prometheus", "Grafana"],
-    "evals": ["golden tasks", "LLM-as-judge with calibration", "human review"],
+    "evals": ["Golden Tasks", "LLM-as-judge with calibration", "human review"],
     "cost": ["token usage", "tool calls", "retry count", "cache hit rate"],
 }
 ```
