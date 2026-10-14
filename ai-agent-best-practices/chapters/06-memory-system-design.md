@@ -157,7 +157,7 @@ results = vectorstore.similarity_search(
 )
 ```
 
-上面的示例是语义记忆。会话级短期记忆更适合用 LangGraph checkpointer 或应用自己的会话表保存，因为它需要支持暂停、恢复、重放和人类审批。
+上面的示例是语义记忆。会话级短期记忆更适合用 LangGraph checkpointer 或应用自己的会话表保存，因为它需要支持暂停、恢复、重放和人类审批；第 3 章 3.4.1 的技术选型表把“会话状态”一行正是落在 LangGraph checkpointer、Redis 与数据库上，选型顺序见那一章。
 
 ### 6.3.2 图数据库（Graph Database）
 
