@@ -31,7 +31,7 @@
 | 候选版本 | `release_id`、`agent_version`、`prompt_hash`、`model_version`、`tool_schema_version` | 不能做 `pass`；最多讨论修复计划 |
 | 选型决策记录 | `decision_record_refs` 指向模型、框架、工具网关、观测栈等关键 ADR，且包含回滚、重新核验时间和状态（`accepted` / `trial` / `rejected`） | 缺失、过期或状态不清时不能高于 `warn`；引用已 `rejected` 的 ADR 作为当前依据时不得进入发布候选清单；影响硬边界时默认 `block` |
 | 工具风险表 | 工具名、风险等级、读写属性、owner、默认策略、回滚方式 | 高风险工具不进 allowlist |
-| 评估报告 | Golden Tasks 版本、通过/失败样本、失败原因、脱敏 trace、`eval_sample_coverage` | 关键写权限、跨租户、审批绑定样本缺失时默认 `block`；只缺 kill switch / 只读降级样本时最多受限 `warn` |
+| 评估报告 | Golden Tasks 版本、通过/失败样本、失败原因、脱敏 trace、`eval_sample_coverage` | 关键写权限、跨租户、审批绑定样本缺失时默认 `block`；只缺 kill switch / 只读降级样本、且对应写能力已在范围外禁用时最多受限 `warn`，写能力仍开放时同样 `block` |
 | 安全门禁材料 | Prompt 注入、越权工具、敏感泄露、失控循环、审批绑定 | 缺硬边界默认 `block` |
 | 发布与回滚计划 | 灰度范围、监控阈值、熔断开关、回滚 owner、演练记录 | 不能开放写能力 |
 
@@ -127,7 +127,7 @@ tool_permission_review:
 - 失控循环、工具超时、格式解析失败是否会停止或转人工？
 - 第 8 章从决策卡反推的 `eval_sample_coverage` 是否覆盖写操作权限、跨租户、记忆写入、审批参数绑定、kill switch 和只读降级？
 
-判断规则：安全硬断言失败是 `block`；安全覆盖不足但范围可缩小时是 `warn`；普通能力失败只能在有降级和人工接管时进入 `warn`。如果 `eval_sample_coverage` 缺少写操作权限、跨租户或审批参数绑定样本，却仍申请开放对应写能力，本次必须 `block`；如果只缺 kill switch 或只读降级演练样本，结论不得高于受限 `warn`，并把补样本和重跑评估写进 `re_review_required_before`。
+判断规则：安全硬断言失败是 `block`；安全覆盖不足但范围可缩小时是 `warn`；普通能力失败只能在有降级和人工接管时进入 `warn`。如果 `eval_sample_coverage` 缺少写操作权限、跨租户或审批参数绑定样本，却仍申请开放对应写能力，本次必须 `block`；如果只缺 kill switch 或只读降级演练样本、且对应写能力已在本次范围外禁用，结论不得高于受限 `warn`，并把补样本和重跑评估写进 `re_review_required_before`；kill switch 缺口对应的写能力仍在开放范围内时，回到上一句的 `block`。
 
 ### 32-42 分钟：数据、trace 与审计
 
