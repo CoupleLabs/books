@@ -278,7 +278,7 @@ Agent 技术栈变化很快，团队容易在几周后忘记“当时为什么�
   - `golden_support_v20260817`：47/50 通过，3 个失败均为知识库无结果并已降级人工转接。
   - `security_support_v20260817`：29/30 覆盖，缺口为 `coupon.issue` 批量滥用样本。
   - P95 延迟：快速路径 1.1s，前沿路径 4.8s；单任务平均模型成本较单一前沿模型下降 38%。
-  - 脱敏 trace：`trace://support-agent/rel_20260817_01/safe/eval-summary`。
+  - 脱敏 trace（safe_trace，见第 10 章 10.4）：`trace://support-agent/rel_20260817_01/safe/eval-summary`。
 - 回滚 / 迁移：
   - 通过 `config.support_agent.model_route` 在 5 分钟内切回单一前沿模型。
   - 若前沿模型不可用，切 `feature.support_agent.readonly`，只保留知识库检索和人工转接。

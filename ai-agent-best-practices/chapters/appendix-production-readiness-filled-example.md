@@ -88,7 +88,7 @@ data_trace_gate:
       - audit_redaction_rule_1188
 ```
 
-判定说明：门禁报告只保存脱敏 trace 链接和审计事件 ID，不直接复制用户原文、完整工具参数或内部 URL。
+判定说明：门禁报告只保存脱敏 trace 链接（`safe_trace_links`）和审计事件 ID，不直接复制用户原文、完整工具参数或内部 URL。
 
 ---
 

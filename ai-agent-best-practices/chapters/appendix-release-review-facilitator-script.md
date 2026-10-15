@@ -31,7 +31,7 @@
 | 候选版本 | `release_id`、`agent_version`、`prompt_hash`、`model_version`、`tool_schema_version` | 不能做 `pass`；最多讨论修复计划 |
 | 选型决策记录 | `decision_record_refs` 指向模型、框架、工具网关、观测栈等关键 ADR，且包含回滚、重新核验时间和状态（`accepted` / `trial` / `rejected`） | 缺失、过期或状态不清时不能高于 `warn`；引用已 `rejected` 的 ADR 作为当前依据时不得进入发布候选清单；影响硬边界时默认 `block` |
 | 工具风险表 | 工具名、风险等级、读写属性、owner、默认策略、回滚方式 | 高风险工具不进 allowlist |
-| 评估报告 | Golden Tasks 版本、通过/失败样本、失败原因、脱敏 trace、`eval_sample_coverage` | 关键写权限、跨租户、审批绑定样本缺失时默认 `block`；只缺 kill switch / 只读降级样本、且对应写能力已在范围外禁用时最多受限 `warn`，写能力仍开放时同样 `block` |
+| 评估报告 | Golden Tasks 版本、通过/失败样本、失败原因、脱敏 trace（safe_trace，见第 10 章 10.4）、`eval_sample_coverage` | 关键写权限、跨租户、审批绑定样本缺失时默认 `block`；只缺 kill switch / 只读降级样本、且对应写能力已在范围外禁用时最多受限 `warn`，写能力仍开放时同样 `block` |
 | 安全门禁材料 | Prompt 注入、越权工具、敏感泄露、失控循环、审批绑定 | 缺硬边界默认 `block` |
 | 发布与回滚计划 | 灰度范围、监控阈值、熔断开关（kill switch，见第 10 章 10.6.3）、回滚 owner、演练记录 | 不能开放写能力 |
 

@@ -114,7 +114,7 @@ agent_human_approval_total{decision="approved"}
 
 | 指标 | 计算方式 | 建议阈值 | 责任动作 |
 |------|----------|----------|----------|
-| 任务成功率 | `success / total`，按 agent、租户、任务类型分组 | 核心任务 30 分钟低于 95% 告警 | 暂停新版本灰度，抽样失败任务的脱敏执行 trace |
+| 任务成功率 | `success / total`，按 agent、租户、任务类型分组 | 核心任务 30 分钟低于 95% 告警 | 暂停新版本灰度，抽样失败任务的脱敏执行 trace（safe_trace，见第 10 章 10.4） |
 | 工具失败率 | `tool_error / tool_call`，区分超时、鉴权、参数错误 | 单工具 10 分钟高于 3% 告警 | 降级工具、检查 schema 和外部 API |
 | 人工接管率 | `human_takeover / total` | 较 7 日均值翻倍告警 | 分析意图识别、权限策略和高危分支 |
 | 高风险拦截率 | `blocked_high_risk / high_risk_attempt` | 任意突增或连续非零需复盘 | 进入只读模式，审计被拦截参数 |
