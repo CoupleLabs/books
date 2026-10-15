@@ -327,7 +327,7 @@ Agent 发布清单要同时覆盖代码、模型、Prompt、工具和数据。�
 逐步放量与事故熔断 runbook 演练
 ```
 
-这条链路有三个关键约束：第一，安全回归集失败不能被平均成功率抵消；第二，影子流量和早期灰度默认只开放只读工具，写能力要等高风险审批、审计和熔断开关都验证通过后再开放；第三，每次回滚或事故复盘后，都要把新增失败样本回填到第 8 章的评估集和第 10 章的安全门禁中。
+这条链路有三个关键约束：第一，安全回归集失败不能被平均成功率抵消；第二，影子流量和早期灰度默认只开放只读工具，写能力要等高风险审批、审计和熔断开关（kill switch，见第 10 章 10.6.3）都验证通过后再开放；第三，每次回滚或事故复盘后，都要把新增失败样本回填到第 8 章的评估集和第 10 章的安全门禁中。
 
 为了让第 9 章的发布报告能被第 10 章的安全门禁直接复用，发布流水线至少要输出同一组字段：`release_id`、`agent_version`、`prompt_hash`、`model_version`、`tool_schema_version`、`golden_tasks_version`、`security_suite_version`、`decision_record_refs`、`eval_sample_coverage`、`gate_decision`、`failed_case_ids`、`safe_trace_links` 和 `audit_event_ids`。普通灰度报告可以只展示摘要，但原始记录必须保留这些字段；否则门禁失败后只能靠聊天记录和截图复盘，无法追溯到底是 Prompt、模型、工具 schema、评估集还是第 3 章选型 ADR 的取舍放宽了边界。
 
