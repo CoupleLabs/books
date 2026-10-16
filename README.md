@@ -30,6 +30,7 @@
 | 技术卡片目录、计数、样本或本地链接 | `python3 scripts/verify_tech_cards.py --full-only` |
 | 技术卡片中的语言代码示例 | 加跑 `python3 scripts/verify_all_cards.py --language <language>` |
 | 个人成长书的外部引用 | `python3 scripts/verify_ai_personal_growth_refs.py` |
+| 个人成长书导出渲染试跑（需 pandoc） | `python3 scripts/export_ai_personal_growth_smoke.py` |
 | 卡片 verifier 实现 | 对应 `scripts/test_verify_*.py`；聚合回归与书稿检查用 `python3 scripts/verify_tech_cards.py` |
 | 引用日期校验或写作 CLI | 分别运行 `python3 scripts/test_verify_ai_personal_growth_refs.py`、`python3 scripts/test_book_writer.py` |
 
