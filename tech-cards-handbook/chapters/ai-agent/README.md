@@ -1,6 +1,6 @@
 # AI Agent 系统实践卡片
 
-本目录按“一张卡片一个 Markdown 文件”维护，共 94 张。文件名使用英文 `kebab-case`。
+本目录按“一张卡片一个 Markdown 文件”维护，共 95 张。文件名使用英文 `kebab-case`。
 
 每张卡片解决一个工程问题。先选择当前任务的入口，需要背景时再查看目录；书中示例流程不自动成为所在项目的执行规则。
 
@@ -71,6 +71,7 @@
 | 提交范围台账防止混入未知归属 | [commit-scope-ledger-prevents-mixed-ownership.md](commit-scope-ledger-prevents-mixed-ownership.md) |
 | 多会话控制台先建台账，不要让 Agent 会话互相抢方向 | [multi-session-control-plane-needs-ledger.md](multi-session-control-plane-needs-ledger.md) |
 | 其他 Agent Summary 边界先于提交范围 | [foreign-agent-summary-boundary.md](foreign-agent-summary-boundary.md) |
+| 并发写警告要用 diff 三态判定，不要中止或硬闯 | [concurrent-write-warning-needs-diff-adjudication.md](concurrent-write-warning-needs-diff-adjudication.md) |
 | Appendix template changes need neighbor sync | [appendix-template-changes-need-neighbor-sync.md](appendix-template-changes-need-neighbor-sync.md) |
 | 双向导航闭合发布资产，不要只从 README 单向指路 | [bidirectional-navigation-closes-release-assets.md](bidirectional-navigation-closes-release-assets.md) |
 | 阻断原因先做索引，不要继续扩模板 | [block-reason-index-precedes-template-sprawl.md](block-reason-index-precedes-template-sprawl.md) |
