@@ -2,7 +2,7 @@
 
 用途：当 agent 已经准备好外部发布文案、付费 offer 或公开案例，但当前会话没有明确授权时，用这页纸把“发什么、发到哪里、用哪个身份、谁能回复、面向谁、观察多久”压缩成一张可交接表。它配套 [`../chapters/ai-agent/external-publish-needs-authorization.md`](../chapters/ai-agent/external-publish-needs-authorization.md)，重点不是让 agent 更快外发，而是防止无人值守任务把本地草稿、落地页或 `mailto:` 误当成发布许可或需求证据。
 
-相关运行材料可参考 `makemoney/docs/offer-authorization-request-brief.md`、`docs/documents/trending/ai/single-channel-offer-publish-preflight.md` 和 `skills/skills/manual/business/single-channel-offer-publish/SKILL.md`。这里故意使用路径文本而不是书内链接，因为这些材料位于其他仓库，不属于本书链接校验范围。
+相关运行材料可参考 `makemoney/docs/offer-authorization-request-brief.md`、`docs/documents/trending/ai/single-channel-offer-publish-preflight.md` 和 `skills/skills/manual/growth/income-asset-validation/references/publish-offer.md`（原 `manual/business/single-channel-offer-publish` 独立技能已于 2026-10-15 合并进 income-asset-validation，旧路径仅存归档）。这里故意使用路径文本而不是书内链接，因为这些材料位于其他仓库，不属于本书链接校验范围。
 
 ## 30 秒入口判断
 
