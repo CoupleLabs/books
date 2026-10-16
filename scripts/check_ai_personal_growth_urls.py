@@ -100,11 +100,21 @@ def check_url(url: str, timeout: float) -> dict[str, object]:
 
     if status is None:
         detail = final or "connection error"
-        # TLS resets and timeouts usually say more about the local network /
-        # bot filtering than about the page; keep them inconclusive, not dead.
+        # TLS resets, dropped connections and timeouts usually say more about
+        # the local network path / bot filtering than about the page (e.g. a
+        # whole domain refusing our connection while the page is provably
+        # alive); keep them inconclusive, not dead.
         inconclusive = any(
             marker in detail
-            for marker in ("EOF occurred", "timed out", "ssl", "SSL", "handshake", "Connection reset")
+            for marker in (
+                "EOF occurred",
+                "timed out",
+                "ssl",
+                "SSL",
+                "handshake",
+                "Connection reset",
+                "Remote end closed",
+            )
         )
         kind = "soft" if inconclusive else "dead"
         return {"url": url, "kind": kind, "detail": f"{detail} (inconclusive)" if inconclusive else detail}
