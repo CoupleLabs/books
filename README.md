@@ -32,6 +32,7 @@
 | 个人成长书的外部引用 | `python3 scripts/verify_ai_personal_growth_refs.py` |
 | 个人成长书导出渲染试跑（需 pandoc） | `python3 scripts/export_ai_personal_growth_smoke.py` |
 | 个人成长书外链可用性巡检（联网，供人工事实核验排序） | `python3 scripts/check_ai_personal_growth_urls.py` |
+| Agent 实践书导出渲染试跑（需 pandoc） | `python3 scripts/export_ai_agent_best_practices_smoke.py` |
 | 卡片 verifier 实现 | 对应 `scripts/test_verify_*.py`；聚合回归与书稿检查用 `python3 scripts/verify_tech_cards.py` |
 | 引用日期校验或写作 CLI | 分别运行 `python3 scripts/test_verify_ai_personal_growth_refs.py`、`python3 scripts/test_book_writer.py` |
 
