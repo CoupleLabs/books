@@ -11,8 +11,9 @@ re-verify the flagged ones plus the factual claims themselves.
 Classification:
   ok    (2xx)                 reachable as-is
   redir (3xx -> final URL)    reachable; final target printed for review
-  soft  (403/429/503)         likely bot-blocked, not proof of death; manual
-  dead  (other 4xx/5xx/DNS/connection error)  needs replacement or archival
+  soft  (403/429/503/origin 5xx after one retry, connection-layer noise)  manual
+  dead  (stable 4xx like 404/410, DNS failure, refused connection after one retry)
+        needs replacement or archival
 
 Output goes to stdout only (review records stay out of the book tree).
 
@@ -30,6 +31,7 @@ import argparse
 import concurrent.futures
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from collections import Counter
@@ -38,6 +40,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BOOK_DIR = ROOT / "ai-personal-growth"
 CHAPTER_DIR = BOOK_DIR / "chapters"
+
+# Seconds to wait before the single dead-classification retry. Tests patch to 0.
+RETRY_DELAY_S = 1.0
 
 URL_RE = re.compile(r"https?://[^\s)>）]+")
 MARKDOWN_LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^)]+)\)")
@@ -79,24 +84,25 @@ def collect_urls() -> dict[str, list[str]]:
     return found
 
 
-def check_url(url: str, timeout: float) -> dict[str, object]:
-    def fetch(u: str, method: str) -> tuple[int | None, str | None]:
-        req = urllib.request.Request(u, method=method, headers={"User-Agent": USER_AGENT})
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return resp.status, resp.url
-        except urllib.error.HTTPError as exc:
-            # urllib follows 301/302/303/307 but not always 308; keep Location.
-            if 300 <= exc.code < 400 and exc.headers.get("Location"):
-                return exc.code, exc.headers["Location"]
-            return exc.code, None
-        except (urllib.error.URLError, TimeoutError, OSError) as exc:
-            return None, str(exc)
+def fetch(u: str, method: str, timeout: float) -> tuple[int | None, str | None]:
+    req = urllib.request.Request(u, method=method, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.status, resp.url
+    except urllib.error.HTTPError as exc:
+        # urllib follows 301/302/303/307 but not always 308; keep Location.
+        if 300 <= exc.code < 400 and exc.headers.get("Location"):
+            return exc.code, exc.headers["Location"]
+        return exc.code, None
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        return None, str(exc)
 
-    status, final = fetch(url, "HEAD")
+
+def check_url(url: str, timeout: float) -> dict[str, object]:
+    status, final = fetch(url, "HEAD", timeout)
     if status is None or status >= 400:
         # Some servers reject HEAD; retry with GET before declaring failure.
-        status, final = fetch(url, "GET")
+        status, final = fetch(url, "GET", timeout)
 
     if status is None:
         detail = final or "connection error"
@@ -116,8 +122,17 @@ def check_url(url: str, timeout: float) -> dict[str, object]:
                 "Remote end closed",
             )
         )
+        if not inconclusive:
+            # Connection-layer errors without an inconclusive marker (DNS
+            # failures, refused connections) can also be transient; retry once
+            # so a single dropped probe does not declare the page dead.
+            time.sleep(RETRY_DELAY_S)
+            status, final = fetch(url, "GET", timeout)
+            if status is not None and status < 400:
+                return {"url": url, "kind": "ok", "detail": f"retried -> ok ({detail})"}
+            detail = final or detail
         kind = "soft" if inconclusive else "dead"
-        return {"url": url, "kind": kind, "detail": f"{detail} (inconclusive)" if inconclusive else detail}
+        return {"url": url, "kind": kind, "detail": f"{detail} (inconclusive)"} if inconclusive else {"url": url, "kind": kind, "detail": detail}
     if 200 <= status < 300:
         same = not final or final.rstrip("/") == url.rstrip("/")
         return {"url": url, "kind": "ok", "detail": "" if same else f"-> {final}"}
@@ -125,6 +140,17 @@ def check_url(url: str, timeout: float) -> dict[str, object]:
         return {"url": url, "kind": "redir", "detail": f"{status} -> {final or '?'}"}
     if status in (401, 403, 429, 503):
         return {"url": url, "kind": "soft", "detail": f"HTTP {status} (likely bot-block)"}
+    if 500 <= status < 600:
+        # 5xx is the origin/CDN failing (this run: a transient Cloudflare 525
+        # on sloanreview.mit.edu flipped the whole report to "1 dead" and was
+        # gone minutes later). One retry, then downgrade to soft: the page's
+        # fate needs a human, not a link swap.
+        time.sleep(RETRY_DELAY_S)
+        status2, final2 = fetch(url, "GET", timeout)
+        if status2 is not None and status2 < 400:
+            return {"url": url, "kind": "ok", "detail": f"retried -> ok (HTTP {status})"}
+        detail = f"HTTP {status}" + (f", retry HTTP {status2}" if status2 is not None else ", retry failed")
+        return {"url": url, "kind": "soft", "detail": f"{detail} (origin error, manual)"}
     return {"url": url, "kind": "dead", "detail": f"HTTP {status}"}
 
 
