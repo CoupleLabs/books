@@ -1,6 +1,6 @@
 # AI Agent 系统实践卡片
 
-本目录按“一张卡片一个 Markdown 文件”维护，共 99 张。文件名使用英文 `kebab-case`。
+本目录按“一张卡片一个 Markdown 文件”维护，共 100 张。文件名使用英文 `kebab-case`。
 
 每张卡片解决一个工程问题。先选择当前任务的入口，需要背景时再查看目录；书中示例流程不自动成为所在项目的执行规则。
 
@@ -138,6 +138,7 @@
 | 格式 churn 先剥离，不要把语义改动埋进全章重排 | [format-churn-needs-semantic-split.md](format-churn-needs-semantic-split.md) |
 | 未推送提交是备份债，不要只盯工作区状态 | [unpushed-commits-are-backup-debt.md](unpushed-commits-are-backup-debt.md) |
 | 瞬时失败不判死，分类动作要有防抖 | [transient-failure-needs-debounce-before-dead.md](transient-failure-needs-debounce-before-dead.md) |
+| 守卫首轮发现项不等于缺陷，逐条核对上下文再定真假 | [findings-need-per-item-triage-before-fixing.md](findings-need-per-item-triage-before-fixing.md) |
 
 ## 维护与验证
 

@@ -1,6 +1,6 @@
 # AI Agent 工作流卡片 · 样本包
 
-> 选自《技术卡片随身宝典》AI Agent 系列（共 99 张）。10 张精选卡片提供背景，附录提供可复制输入。先按当前任务选择一段，不要求按顺序读完。
+> 选自《技术卡片随身宝典》AI Agent 系列（共 100 张）。10 张精选卡片提供背景，附录提供可复制输入。先按当前任务选择一段，不要求按顺序读完。
 > 短接力直接使用 [一页纸](ai-agent-dirty-workspace-one-pager.md)；需要完整 prompt 时跳到“附录：dirty workspace 心跳交接输入样例”；其他场景查 [样本索引](README.md)。
 > 审查报告和公开案例是两段入口：`Continue / Narrow / Stop` 只决定下一步审查或取证；要外发案例，必须另填 Source、Evidence shape、Public boundary、Next evidence needed 和 Reusable asset。
 > 示例中的路径、notebook、提交和跨项目切换都须按当前任务授权替换；书中流程不会自动扩大用户的任务范围。
@@ -494,7 +494,7 @@ notebook 提交：summaries `8c026a9` `Record Hermes heartbeat progress`（提�
 
 ## 关于完整版
 
-这 10 张精选卡片选自《技术卡片随身宝典》AI Agent 系列的 99 张卡片。
+这 10 张精选卡片选自《技术卡片随身宝典》AI Agent 系列的 100 张卡片。
 
 完整版覆盖：工具契约与证据、上下文预算与状态设计、反馈闭环、运行控制、无人值守默认动作、交接机制、dirty workspace 收尾、失败输出改计划、交付工程化检查、最终报告边界和助手操作系统分层等主题。
 

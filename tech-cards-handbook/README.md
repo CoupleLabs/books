@@ -6,7 +6,7 @@
 
 本书已按技术栈重组正式内容：`chapters/` 下每个技术栈一个目录，每张卡片一个 Markdown 文件。
 
-当前共 274 张正式卡片。
+当前共 275 张正式卡片。
 
 ## 目录结构
 
@@ -46,7 +46,7 @@ tech-cards-handbook/
 | React | `chapters/react/` | 54 张：状态、表单、异步数据、渲染与性能 |
 | Swift | `chapters/swift/` | 14 张：值语义、异步、集合与错误恢复 |
 | Flutter | `chapters/flutter/` | 14 张：布局、状态、生命周期与错误恢复 |
-| AI Agent | `chapters/ai-agent/` | 99 张：运行控制、验证与证据、所有权与交付、产品化阶梯；按场景入口查找 |
+| AI Agent | `chapters/ai-agent/` | 100 张：运行控制、验证与证据、所有权与交付、产品化阶梯；按场景入口查找 |
 | 样本索引 | `samples/README.md` | 可复制输入的场景入口：完整 dirty workspace 接力、短接力一页纸、失败吸收、proof 到 preflight 决策表、轻量 proof、全量 proof 基线、统一 preflight wrapper、命令梯、未验证项交接、验证失败交接、最终报告字段速查、AI 编程审查一页纸、案例发布阶梯、skill 复用判断、外部发布授权和 review note 发布门禁 |
 | 样本包 | [场景索引](samples/README.md) | 先选择当前任务需要的一份输入；完整背景和案例按需展开 |
 
