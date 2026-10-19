@@ -92,3 +92,5 @@ git rev-list --count '@{upstream}..HEAD'
 - 既无 @{upstream} 也无 origin/<branch> 的仓库是否走了 local-only 计数（≥10 通告）而不是静默跳过？
 - dirty 工作区是否单独一层通告（最老 mtime ≥2 天且 ≥20 文件），并且只 surface 不阻断？
 - 每加一层回退，是否同步配了对应回归用例，并把"还有下一层盲区"写进守卫设计预期？
+
+**关联**：[瞬时失败不判死，分类动作要有防抖](transient-failure-needs-debounce-before-dead.md)（同月的姊妹事件：这个盲区在"检查清单缺项"，那个在"检查项被瞬态噪音劫持"，修法同构——区分瞬态与稳态）；[守卫首轮发现项不等于缺陷，逐条核对上下文再定真假](findings-need-per-item-triage-before-fixing.md)（守卫脚本化后的首轮 findings 收敛纪律）。两个事件的完整合并复盘（公共结构表与四层盲区演进的完整叙事）见 docs 仓库 `docs/documents/trending/ai/long-running-agent-debounce-guards.md`；这里是跨仓库路径文本，不属于本书链接校验范围。

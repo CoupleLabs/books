@@ -51,3 +51,5 @@ python3 scripts/check_urls.py   # 0 dead —— 波动, 不是稳态
 - 瞬时恢复是否记 ok 并留 retried 痕迹？持续瞬时类失败是否降 soft 而不是 dead？
 - 404/410 是否保持一次判死？防抖分支是否有 mock fetch 的离线回归用例？
 - 巡检结果波动时，是否先做逐条 diff 找唯一变化项，再下结论？
+
+**关联**：[未推送提交是备份债，不要只盯工作区状态](unpushed-commits-are-backup-debt.md)（同月的姊妹事件：备份债守卫自己的四层盲区演进，与本文的误判 dead 同属"一次观测就行动"的反模式）。两个事件的完整合并复盘（公共结构表：盲区类型、假信号、防抖判据、稳态证据的逐项对照）见 docs 仓库 `docs/documents/trending/ai/long-running-agent-debounce-guards.md`；这里是跨仓库路径文本，不属于本书链接校验范围。
