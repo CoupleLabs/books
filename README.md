@@ -34,7 +34,9 @@
 | 个人成长书外链可用性巡检（联网，供人工事实核验排序） | `python3 scripts/check_ai_personal_growth_urls.py` |
 | 外链巡检分类逻辑（无网络回归） | `python3 scripts/test_check_ai_personal_growth_urls.py` |
 | Agent 实践书导出渲染试跑（需 pandoc） | `python3 scripts/export_ai_agent_best_practices_smoke.py` |
+| Agent 实践书发布格式/引用/术语一次检 | `python3 scripts/verify_ai_agent_best_practices.py` |
 | 卡片 verifier 实现 | 对应 `scripts/test_verify_*.py`；聚合回归与书稿检查用 `python3 scripts/verify_tech_cards.py` |
+| Agent 实践书发布检查实现 | `python3 scripts/test_verify_ai_agent_best_practices.py` |
 | 引用日期校验或写作 CLI | 分别运行 `python3 scripts/test_verify_ai_personal_growth_refs.py`、`python3 scripts/test_book_writer.py` |
 
 卡片检查覆盖本地链接路径、卡片计数和样本索引；不验证外链可达性或锚点。个人成长书检查引用格式与日期合法性，不证明来源内容仍然正确。写作 CLI 测试使用临时书稿和模拟进程，不调用付费模型。
