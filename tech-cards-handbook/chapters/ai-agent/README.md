@@ -1,6 +1,6 @@
 # AI Agent 系统实践卡片
 
-本目录按“一张卡片一个 Markdown 文件”维护，共 98 张。文件名使用英文 `kebab-case`。
+本目录按“一张卡片一个 Markdown 文件”维护，共 99 张。文件名使用英文 `kebab-case`。
 
 每张卡片解决一个工程问题。先选择当前任务的入口，需要背景时再查看目录；书中示例流程不自动成为所在项目的执行规则。
 
@@ -112,6 +112,7 @@
 | 外部发布先要授权，不要把草稿当成发布许可 | [external-publish-needs-authorization.md](external-publish-needs-authorization.md) |
 | 发布闸门先字段化，不要让 `--push` 读取散文结论 | [publish-gate-fields-before-push.md](publish-gate-fields-before-push.md) |
 | 已部署不等于公开 GO，不要把 production 状态写成发布许可 | [deployed-is-not-public-go.md](deployed-is-not-public-go.md) |
+| 绿色 dry-run 不等于名字可发布，服务器端校验要单独取证 | [green-dry-run-is-not-name-availability.md](green-dry-run-is-not-name-availability.md) |
 | 无真实链接时先验证需求，不要伪造发布入口 | [no-link-validation-before-launch.md](no-link-validation-before-launch.md) |
 | Authorization blocker switches to proof work | [authorization-blocker-switches-to-proof-work.md](authorization-blocker-switches-to-proof-work.md) |
 | 真实样例先于模板扩张，不要在无外部证据时继续堆产品表面 | [external-evidence-before-template-expansion.md](external-evidence-before-template-expansion.md) |
