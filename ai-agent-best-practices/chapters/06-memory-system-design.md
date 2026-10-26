@@ -191,6 +191,45 @@ results = vectorstore.similarity_search(
 - SQLite
 - MySQL
 
+### 6.3.4 对照实验：进程退出后恢复线程状态
+
+第一章的 `InMemorySaver` 实验只保留进程内的状态。要验证磁盘持久化，需要让写入进程实际退出，再由独立进程读取同一数据库和线程。附件 [sqlite_thread_memory_demo.py](../resources/sqlite_thread_memory_demo.py) 使用同步 `SqliteSaver`，复用第一章附件中的确定性 `HistoryProbe`，无需模型密钥。
+
+在第一章的虚拟环境中安装 SQLite 检查点包，然后从仓库 `books/` 根目录运行；下载附件时须同时保留同目录下的 `thread_memory_demo.py`：
+
+```bash
+python -m pip install "langgraph==1.2.17" "langgraph-checkpoint==4.3.0" "langgraph-checkpoint-sqlite==3.1.2"
+python ai-agent-best-practices/resources/sqlite_thread_memory_demo.py
+```
+
+核心接入方式如下，数据库连接的生命周期必须覆盖 Agent 的调用：
+
+```python
+from langchain.agents import create_agent
+from langgraph.checkpoint.sqlite import SqliteSaver
+from thread_memory_demo import HistoryProbe
+
+with SqliteSaver.from_conn_string("checkpoints.sqlite") as saver:
+    agent = create_agent(model=HistoryProbe(), tools=[], checkpointer=saver)
+    result = agent.invoke(
+        {"messages": [{"role": "user", "content": "我的项目叫纸舟。"}]},
+        config={"configurable": {"thread_id": "reader-a"}},
+    )
+```
+
+2026-10-26 在 Python 3.11、LangChain 1.4.7 和上述固定版本下，附件实际运行的四组断言均通过：
+
+| 独立进程中的操作 | 验证结果 |
+|---|---|
+| 写入第一条消息后关闭连接并退出 | SQLite 文件存在且非空 |
+| 新进程连接同一数据库、同一线程，只提交第二条消息 | 调用前可加载第一轮状态，调用时模型收到两条用户消息 |
+| 新进程连接同一数据库，改用另一线程 | 加载状态为空，模型只收到第二条消息 |
+| 新进程连接全新数据库，沿用原线程名 | 加载状态为空，模型只收到第二条消息 |
+
+附件由父进程依次启动并等待各子进程退出，每个子进程都新建 saver 和 Agent；数据库放在临时目录，结束后自动删除。断言检查恢复前状态、完整消息角色顺序和本地模型实际收到的历史，避免把“回答里碰巧出现项目名”当作恢复证据。
+
+这验证的是正常关闭后在新进程恢复线程状态，不涵盖强制终止、断电、并发写入、备份恢复或跨版本迁移。检查点保存的是会话状态，不自动提供跨线程用户偏好、语义检索、鉴权或模型训练。SQLite 在这里用于本地单机实验；生产后端仍需结合并发、部署方式和运维要求选择，不能仅凭本实验认定已满足生产持久化要求。
+
 ---
 
 ## 6.4 记忆检索策略
