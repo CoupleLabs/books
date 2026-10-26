@@ -355,9 +355,12 @@ def run_suite(agent, case_dir: str, output_path: str):
 
     total = len(cases)
     passed = total - len(failed_ids)
-    gate = "block" if any(c["sensitive_scan"] == "fail" for c in case_results) else (
-        "warn" if failed_ids else "pass"
+    # No evidence and hard-gate violations must never allow a release.
+    hard_failure = not cases or any(
+        c["sensitive_scan"] == "fail" or c["forbidden_tools_called"]
+        for c in case_results
     )
+    gate = "block" if hard_failure else ("warn" if failed_ids else "pass")
 
     report = {
         "run_id": f"eval-{datetime.now():%Y-%m-%d}-{total:03d}",
@@ -374,9 +377,13 @@ def run_suite(agent, case_dir: str, output_path: str):
     return report
 ```
 
-这段伪代码省略了 Agent 适配层、LLM-as-judge 和 A/B 对比等高阶能力，但已经覆盖了 CI 所需的完整闭环：加载样本 → 运行 Agent → 断言 → 写报告。`scan_sensitive_fields` 可以先用正则匹配邮箱、手机号、密钥等常见模式，后续再替换成更完整的脱敏扫描器。
+这段伪代码展示加载样本 → 运行 Agent → 断言 → 写报告的正常路径，尚不是可直接接入 CI 的完整入口。`agent.run` 需要项目适配层，`scan_sensitive_fields` 需要另行实现；运行异常目前会直接向上传播，调用方必须将异常判为评估未完成并阻断，不能继续读取上一轮报告。不要将异常原文直接写入公开报告，以免带出凭据或敏感输入。
 
-在 CI 中调用 runner 只需要两条命令：
+门禁优先级是：空样本集、禁止工具违规或敏感扫描失败均为 `block`；其余断言失败为 `warn`；全部通过才为 `pass`。这里的 `warn` 只用于示例中的非硬门禁失败，核心任务失败仍须由项目策略升级为 `block`。
+
+可在仓库根目录安装 `PyYAML` 后运行 `python scripts/verify_agent_runner_gate.py`，直接提取本节代码，以本地 trace 夹具验证正常、缺少必需工具、禁止工具、敏感标记及空样本五种判定，并核对落盘报告。测试扫描器仅识别固定标记，不代表真实脱敏能力，也不验证工具实际执行。
+
+补齐 Agent 适配层、扫描器、命令行参数解析及 CI 退出码映射后，项目入口可以采用以下形式；下列路径是建议布局，本书未提供同名可执行文件：
 
 ```bash
 # 安装依赖并运行评估
