@@ -16,8 +16,9 @@ renderer (pandoc) does with it. It is the scripted half of the book's
      - companion-resource hrefs in HTML resolve into the portable source tree.
 
 The reader bundle includes HTML, EPUB, reading instructions and companion
-sources. Chapter-to-chapter .md links are not rewritten or validated here;
-EPUB readers may not open external companion files. Use the extracted bundle.
+sources. Links to included chapter .md files are rewritten through the GFM
+AST after checking their unique heading targets. EPUB readers may not open
+external companion files. Use the extracted bundle.
 
 Output goes to a temporary directory by default (artifacts are build
 products, not review records, and stay out of the book tree). Use
@@ -33,6 +34,7 @@ Requires: pandoc on PATH.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import shutil
 import subprocess
@@ -90,7 +92,8 @@ def write_companion(out_dir: Path) -> None:
         "第四、五、六章的附件链接指向其中的原始文件。\n\n"
         "book.epub 为阅读副本，阅读器不一定允许访问包外附件；"
         "请从解压目录的 source/books/ 中打开或复制附件。"
-        "章节间 Markdown 链接尚未全部转换为合并书锚点。\n\n"
+        "已纳入合并书的章节 Markdown 链接转换为书内锚点；"
+        "此转换不覆盖未纳入书稿的文件或阅读器兼容性。\n\n"
         "耗时记录：source/books/ai-personal-growth/resources/workflow-time-comparison.md\n\n"
         "网关示例：在 source/books/ 下运行 "
         "`python3 ai-agent-best-practices/resources/tool_gateway_demo.py`，仅用 Python 标准库。\n\n"
@@ -122,6 +125,45 @@ def run_pandoc(args: list[str]) -> str:
     if proc.returncode != 0:
         die(f"pandoc failed ({' '.join(args[:3])}...): {proc.stderr.strip()[:400]}")
     return proc.stdout
+
+
+def rewrite_chapter_links(document: dict, chapter_ids: dict[str, list[str]]) -> int:
+    """Rewrite links to included chapters, rejecting missing/ambiguous anchors."""
+    ids: list[str] = []
+
+    def walk(node):
+        if isinstance(node, dict):
+            yield node
+            for value in node.values():
+                yield from walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                yield from walk(value)
+
+    for node in walk(document):
+        if node.get("t") == "Header":
+            ids.append(node["c"][1][0])
+    rewritten = 0
+    for node in walk(document):
+        if node.get("t") != "Link":
+            continue
+        target = node["c"][2][0]
+        parts = urlsplit(target)
+        if parts.scheme or parts.netloc or not parts.path.endswith(".md"):
+            continue
+        path = unquote(parts.path)
+        if path.startswith("./"):
+            path = path[2:]
+        if path not in chapter_ids:
+            continue  # companion/source links are delivered separately
+        if parts.query:
+            die(f"chapter link has unsupported query: {target}")
+        fragment = unquote(parts.fragment) or chapter_ids[path][0]
+        if fragment not in chapter_ids[path] or ids.count(fragment) != 1:
+            die(f"missing or ambiguous chapter anchor: {target}")
+        node["c"][2][0] = "#" + fragment
+        rewritten += 1
+    return rewritten
 
 
 def count_tables(html: str) -> int:
@@ -173,9 +215,15 @@ def main() -> None:
 
     failures: list[str] = []
 
+    chapter_ids: dict[str, list[str]] = {}
     # 1) per-chapter render + source-vs-render assertions
     for md in chapter_files:
         source = md.read_text(encoding="utf-8")
+        chapter_ast = json.loads(run_pandoc([str(md), "--from=gfm", "--to=json"]))
+        chapter_ids[md.name] = [
+            block["c"][1][0] for block in chapter_ast["blocks"]
+            if block.get("t") == "Header"
+        ]
         html_path = out_dir / (md.stem + ".html")
         run_pandoc(
             [
@@ -215,11 +263,16 @@ def main() -> None:
         "\n\n".join(companion_source(p) for p in chapter_files),
         encoding="utf-8",
     )
+    document = json.loads(run_pandoc([str(combined_md), "--from=gfm", "--to=json"]))
+    rewritten = rewrite_chapter_links(document, chapter_ids)
+    combined_ast = out_dir / "_combined.json"
+    combined_ast.write_text(json.dumps(document, ensure_ascii=False), encoding="utf-8")
+    print(f"chapter links rewritten: {rewritten}")
     book_html_path = out_dir / "book.html"
     run_pandoc(
         [
-            str(combined_md),
-            "--from=gfm",
+            str(combined_ast),
+            "--from=json",
             "--to=html5",
             "--standalone",
             "--toc",
@@ -230,8 +283,8 @@ def main() -> None:
     epub_path = out_dir / "book.epub"
     run_pandoc(
         [
-            str(combined_md),
-            "--from=gfm",
+            str(combined_ast),
+            "--from=json",
             "--to=epub",
             f"--metadata=title:{EPUB_TITLE}",
             f"--metadata=author:{EPUB_AUTHOR}",
