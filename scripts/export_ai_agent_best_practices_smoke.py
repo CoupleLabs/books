@@ -13,16 +13,15 @@ source.
   3. assert render-level invariants that Markdown-level checks cannot see:
      - table count in HTML equals pipe-table count in source;
      - code-block count in HTML equals fenced-block count in source;
-     - every file renders exactly one content <h1> (12 content files,
-       no stray document titles);
+     - every file renders exactly one content <h1> (13 content files,
+       no stray document titles), with unique titles in the combined book;
      - no local file-system paths (for example /Users/...) leak into output;
      - no unresolved relative .md links survive into the HTML.
 
 Book-specific notes (differences from the ai-personal-growth variant):
-  - every content file starts with the same book title `# AI Agent 最佳实践指南`
-    instead of per-chapter titles, so the combined book renders 12 identical
-    h1s. The per-file assertion is still "exactly one h1"; the combined
-    assertion accepts repeated titles rather than requiring unique ones.
+  - content files use chapter or appendix titles as their h1; the book
+    title is supplied as export metadata. Combined content h1s must be
+    unique so the top-level table of contents identifies each chapter.
   - the only URL in the book is a fictional attack sample
     (`https://evil.example` in ch10); there is no external-link inventory
     to check, so no availability scan applies.
@@ -213,11 +212,16 @@ def main() -> None:
         f"combined HTML <table> {count_tables(book_html)} != source delimiter rows {total_tables}",
         failures,
     )
-    # every file repeats the book title as its h1, so the combined book has
-    # 12 h1s for 13 files? No: 13 files -> 13 h1s. Count must equal file count.
+    # Each chapter and appendix contributes one distinct top-level title.
     check(
         count_h1(book_html) == len(chapter_files),
         f"combined HTML <h1> {count_h1(book_html)} != file count {len(chapter_files)}",
+        failures,
+    )
+    content_titles = re.findall(r'<h1\b[^>]*\bid="[^"]+"[^>]*>(.*?)</h1>', book_html, re.DOTALL)
+    check(
+        len(set(content_titles)) == len(chapter_files),
+        "combined HTML: chapter/appendix h1 titles must be unique",
         failures,
     )
 
