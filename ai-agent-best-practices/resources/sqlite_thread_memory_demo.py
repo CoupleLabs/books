@@ -7,6 +7,7 @@ Run from any directory; temporary databases are removed automatically.
 import argparse
 import json
 from pathlib import Path
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -37,6 +38,29 @@ def worker(database, thread_id, stage):
     print(json.dumps({"stage": stage, "inputs": inputs}, ensure_ascii=False))
 
 
+def readonly_worker(database, thread_id):
+    # URI mode=ro is deterministic even when OS permissions permit file writes.
+    connection = sqlite3.connect(
+        Path(database).resolve().as_uri() + "?mode=ro",
+        uri=True, check_same_thread=False,
+    )
+    try:
+        saver = SqliteSaver(connection)
+        agent = create_agent(model=HistoryProbe(), tools=[], checkpointer=saver)
+        config = {"configurable": {"thread_id": thread_id}}
+        check(agent.get_state(config).values, [FIRST])
+        try:
+            invoke(agent, SECOND, thread_id)
+        except sqlite3.OperationalError as error:
+            assert error.sqlite_errorcode == sqlite3.SQLITE_READONLY, repr(error)
+        else:
+            raise AssertionError("Read-only checkpoint write unexpectedly succeeded")
+        check(agent.get_state(config).values, [FIRST])
+    finally:
+        connection.close()
+    print(json.dumps({"stage": "readonly", "error": "SQLITE_READONLY"}))
+
+
 def run_worker(database, thread_id, stage):
     completed = subprocess.run(
         [sys.executable, str(Path(__file__).resolve()), "--worker",
@@ -51,13 +75,19 @@ def main():
     parser.add_argument("--worker", nargs=3, metavar=("DATABASE", "THREAD", "STAGE"))
     args = parser.parse_args()
     if args.worker:
-        worker(*args.worker)
+        database, thread_id, stage = args.worker
+        if stage == "readonly":
+            readonly_worker(database, thread_id)
+        else:
+            worker(database, thread_id, stage)
         return
     with tempfile.TemporaryDirectory(prefix="agent-sqlite-memory-") as directory:
         database = Path(directory) / "checkpoints.sqlite"
         assert run_worker(database, "reader-a", "write")["inputs"] == [FIRST]
         assert database.is_file() and database.stat().st_size > 0
         print("PASS: writer process saved history to a SQLite file and exited")
+        assert run_worker(database, "reader-a", "readonly")["error"] == "SQLITE_READONLY"
+        print("PASS: read-only connection loads history but rejects checkpoint writes; saved history unchanged")
         assert run_worker(database, "reader-a", "restore")["inputs"] == [FIRST, SECOND]
         print("PASS: new process + same database + same thread_id -> history restored")
         assert run_worker(database, "reader-b", "fresh")["inputs"] == [SECOND]
