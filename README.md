@@ -40,6 +40,7 @@
 | Agent 实践书第一章线程记忆对照（同上，无模型 API 请求） | `python ai-agent-best-practices/resources/thread_memory_demo.py` |
 | Agent 实践书第六章 SQLite 跨进程恢复（另需该节固定版本 SQLite 依赖，无模型 API 请求） | `python ai-agent-best-practices/resources/sqlite_thread_memory_demo.py` |
 | Agent 实践书第七章工具网关（Python >=3.10，仅标准库，无模型 API 请求） | `python3 ai-agent-best-practices/resources/tool_gateway_demo.py` |
+| Agent 实践书第八章搜索调用证据（需第一章固定版本依赖，无模型 API 请求） | `python scripts/verify_agent_search_evidence.py` |
 | Agent 实践书第十章审批绑定对照（Python >=3.10，仅标准库，无模型 API 请求） | `python3 ai-agent-best-practices/resources/approval_binding_demo.py` |
 | Agent 实践书发布格式/引用/术语一次检 | `python3 scripts/verify_ai_agent_best_practices.py` |
 | 卡片 verifier 实现 | 对应 `scripts/test_verify_*.py`；聚合回归与书稿检查用 `python3 scripts/verify_tech_cards.py` |

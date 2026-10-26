@@ -80,30 +80,55 @@ def test_task_classifier_schema():
 ```python
 from langchain.agents import create_agent
 from langchain.tools import tool
+from langchain_core.messages import AIMessage, ToolMessage
 
 
-@tool
-def fixed_search(query: str) -> str:
-    """返回固定搜索结果，用于测试。"""
-    return "今天是 2026-05-09。"
+FIXED_RESULT = "测试夹具日期是 2026-05-09，不代表运行当天日期。"
 
 
-def test_agent_uses_search_tool():
+def assert_search_evidence(result, executions):
+    messages = result["messages"]
+    # 本例只接受一轮、一次搜索；复杂 Agent 应另行定义允许的轨迹。
+    assert [m.type for m in messages] == ["human", "ai", "tool", "ai"]
+    request, response, final = messages[1:]
+    assert isinstance(request, AIMessage)
+    assert len(request.tool_calls) == 1
+    call = request.tool_calls[0]
+    assert call["name"] == "fixed_search"
+    assert isinstance(call["args"].get("query"), str)
+    assert call["args"]["query"].strip()
+    assert executions == [call["args"]["query"]]
+    assert isinstance(response, ToolMessage)
+    assert response.name == "fixed_search"
+    assert response.tool_call_id == call["id"]
+    assert response.content == FIXED_RESULT
+    assert isinstance(final, AIMessage) and not final.tool_calls
+    assert "2026-05-09" in final.content
+
+
+def test_agent_uses_search_tool(model="openai:gpt-5.4-mini"):
+    executions = []
+
+    @tool
+    def fixed_search(query: str) -> str:
+        """返回固定测试夹具日期，不提供真实当天日期。"""
+        executions.append(query)
+        return FIXED_RESULT
+
     agent = create_agent(
-        model="openai:gpt-5.4-mini",
+        model=model,
         tools=[fixed_search],
-        system_prompt="必须先调用工具，再回答日期问题。",
+        system_prompt="必须先调用工具，再回答测试夹具日期问题。",
     )
-
     result = agent.invoke({
-        "messages": [{"role": "user", "content": "今天日期是什么？"}]
+        "messages": [{"role": "user", "content": "测试夹具日期是什么？"}]
     })
-
-    final_text = result["messages"][-1].content
-    assert "2026-05-09" in final_text
+    assert_search_evidence(result, executions)
 ```
 
-这个测试仍依赖模型供应商，适合少量冒烟测试。日常 CI 中更推荐 mock 模型响应或使用框架提供的测试替身。
+默认模型配置仍依赖模型供应商；安装第一章固定版本依赖并配置 `OPENAI_API_KEY` 后，将代码保存为 `search_test.py`，用 `python -c 'from search_test import test_agent_uses_search_tool; test_agent_uses_search_tool()'` 显式执行。这属于少量在线冒烟测试，本书本次未调用真实模型验证其工具选择。
+
+日常 CI 可从 `books/` 运行 `python scripts/verify_agent_search_evidence.py`：脚本直接提取上面的书稿代码，传入确定性本地模型，实际运行 Agent 和固定工具，再传入只回答正确日期却不调用工具的模型，要求后者被断言拒绝。离线通过只证明循环接线与断言有效，不证明真实模型会选择工具。执行记录这里只覆盖本地固定函数；接入数据库、邮件等工具后，还需检查隔离测试后端的实际状态或回执，不能把 `ToolMessage` 单独视为外部副作用成功的证据。不要用 `python -O` 运行这些依赖 `assert` 的示例。
 
 ### 8.3.2 权限和人工审批测试
 
