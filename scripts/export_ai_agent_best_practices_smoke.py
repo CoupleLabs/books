@@ -16,7 +16,8 @@ source.
      - every file renders exactly one content <h1> (13 content files,
        no stray document titles), with unique titles in the combined book;
      - no local file-system paths (for example /Users/...) leak into output;
-     - no unresolved relative .md links survive into the HTML.
+     - no unresolved relative .md links survive into the HTML;
+     - HTML/EPUB TOC chapter labels and order match, and all TOC targets exist.
 
 Book-specific notes (differences from the ai-personal-growth variant):
   - content files use chapter or appendix titles as their h1; the book
@@ -40,7 +41,11 @@ Requires: pandoc on PATH.
 from __future__ import annotations
 
 import argparse
+from html.parser import HTMLParser
+import posixpath
 import re
+from urllib.parse import unquote, urlsplit
+import zipfile
 import shutil
 import subprocess
 import sys
@@ -93,6 +98,109 @@ def count_h1(html: str) -> int:
 def check(condition: bool, msg: str, failures: list[str]) -> None:
     if not condition:
         failures.append(msg)
+
+
+class NavigationParser(HTMLParser):
+    """Read pandoc HTML and XHTML without depending on generated anchor spelling."""
+
+    def __init__(self, source: str) -> None:
+        super().__init__()
+        self.ids: list[str] = []
+        self.headings: dict[str, str] = {}
+        self.links: list[tuple[str, str, int]] = []
+        self.nav_depth = 0
+        self.sections: list[str] = []
+        self.list_depth = 0
+        self.capture: tuple[str, str, int] | None = None
+        self.text: list[str] = []
+        self.feed(source)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attr = {key: value or "" for key, value in attrs}
+        if attr.get("id"):
+            self.ids.append(attr["id"])
+        if tag == "nav":
+            if self.nav_depth or attr.get("role") == "doc-toc":
+                self.nav_depth += 1
+        if self.nav_depth and tag in ("ul", "ol"):
+            self.list_depth += 1
+        if tag == "section":
+            self.sections.append(attr.get("id", ""))
+        heading_id = attr.get("id") or (self.sections[-1] if self.sections else "")
+        if tag == "h1" and heading_id and "title" not in attr.get("class", "").split():
+            self.capture = ("heading", heading_id, 0)
+            self.text = []
+        elif self.nav_depth and tag == "a":
+            self.capture = ("link", attr.get("href", ""), self.list_depth)
+            self.text = []
+
+    def handle_data(self, data: str) -> None:
+        if self.capture:
+            self.text.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if self.capture and tag == ("h1" if self.capture[0] == "heading" else "a"):
+            kind, target, depth = self.capture
+            text = " ".join("".join(self.text).split())
+            if kind == "heading":
+                self.headings[target] = text
+            else:
+                self.links.append((target, text, depth))
+            self.capture = None
+        if tag == "section" and self.sections:
+            self.sections.pop()
+        if self.nav_depth and tag in ("ul", "ol"):
+            self.list_depth -= 1
+        if self.nav_depth and tag == "nav":
+            self.nav_depth -= 1
+
+
+def check_navigation(book_html: str, epub_path: Path, failures: list[str]) -> tuple[int, int]:
+    html = NavigationParser(book_html)
+    check(len(html.ids) == len(set(html.ids)), "HTML: duplicate ids", failures)
+    html_top = [(unquote(urlsplit(href).fragment), text)
+                for href, text, depth in html.links if depth == 1]
+    check(html_top == list(html.headings.items()),
+          "HTML: top-level TOC must match chapter headings in order and text", failures)
+    for href, _, _ in html.links:
+        target = urlsplit(href)
+        check(not target.scheme and not target.netloc and not target.path
+              and bool(target.fragment) and unquote(target.fragment) in html.ids,
+              f"HTML: unresolved TOC link {href}", failures)
+
+    with zipfile.ZipFile(epub_path) as archive:
+        nav_files = [name for name in archive.namelist() if name.endswith("/nav.xhtml")]
+        check(len(nav_files) == 1, "EPUB: expected one nav.xhtml", failures)
+        if len(nav_files) != 1:
+            return len(html.links), 0
+        nav_file = nav_files[0]
+        nav = NavigationParser(archive.read(nav_file).decode("utf-8"))
+        documents: dict[str, NavigationParser] = {}
+        top_titles: list[str] = []
+        top_targets: list[tuple[str, str]] = []
+        for href, text, depth in nav.links:
+            target = urlsplit(href)
+            member = posixpath.normpath(posixpath.join(posixpath.dirname(nav_file), unquote(target.path)))
+            fragment = unquote(target.fragment)
+            if target.scheme or target.netloc or member not in archive.namelist():
+                failures.append(f"EPUB: unresolved TOC document {href}")
+                continue
+            if member not in documents:
+                documents[member] = NavigationParser(archive.read(member).decode("utf-8"))
+                ids = documents[member].ids
+                check(len(ids) == len(set(ids)), f"EPUB: duplicate ids in {member}", failures)
+            document = documents[member]
+            check(bool(fragment) and fragment in document.ids,
+                  f"EPUB: unresolved TOC anchor {href}", failures)
+            if depth == 1:
+                top_titles.append(text)
+                top_targets.append((member, fragment))
+                check(document.headings.get(fragment) == text,
+                      f"EPUB: TOC text does not match chapter heading {href}", failures)
+        check(top_titles == list(html.headings.values()),
+              "EPUB: top-level TOC must match HTML chapters in order and text", failures)
+        check(len(top_targets) == len(set(top_targets)), "EPUB: repeated chapter TOC target", failures)
+    return len(html.links), len(nav.links)
 
 
 def main() -> None:
@@ -247,6 +355,8 @@ def main() -> None:
     if not epub_path.exists() or epub_path.stat().st_size < 10_000:
         failures.append(f"book.epub missing or suspiciously small: {epub_path.stat().st_size if epub_path.exists() else 0} bytes")
 
+    html_nav_count, epub_nav_count = check_navigation(book_html, epub_path, failures)
+    print(f"TOC links resolved: HTML {html_nav_count} / EPUB {epub_nav_count}")
     print(f"content files rendered: {len(chapter_files)}")
     print(f"combined <h1> {count_h1(book_html)} / <table> {count_tables(book_html)} / <pre> {count_pre(book_html)}")
     print(f"epub: {epub_path.stat().st_size} bytes")
