@@ -232,6 +232,27 @@ print(result["messages"][-1].content)
 
 **无密钥时验证框架流程**：在本仓库 `books/` 根目录、使用上述依赖环境运行 `python scripts/verify_agent_intro_example.py`。脚本提取本节 Python 代码，仅将模型参数替换为确定性的本地测试模型，实际执行 LangChain 的 Agent 与搜索工具，并断言消息顺序为用户输入 → 模型工具调用 → 工具结果 → 模型回答。它不读取 API 密钥、不请求模型服务，也不证明在线模型可用或一定会选择该工具。
 
+### 1.4.1 对照实验：第二次调用能看到什么？
+
+要检验“记住”是否来自框架传入历史，可以使用确定性的本地模型：它只把实际收到的用户消息按顺序拼接，不猜测项目名，也不调用模型服务。读者附件 [thread_memory_demo.py](../resources/thread_memory_demo.py) 使用本节相同的依赖，在仓库 `books/` 根目录运行：
+
+```bash
+python ai-agent-best-practices/resources/thread_memory_demo.py
+```
+
+实验先输入“我的项目叫纸舟。”，再单独输入“我的项目叫什么？”，每次只提交一条新消息。2026-10-26 在上述 Python 3.11 环境实际运行，四组断言全部通过：
+
+| 配置 | 第二次调用时模型收到的用户消息 |
+|---|---|
+| 不配置 checkpointer，即使保留第一次的返回值 | 只有第二条问题 |
+| 同一个 `InMemorySaver`、同一个 `thread_id` | 第一条项目名和第二条问题 |
+| 同一个 `InMemorySaver`、不同 `thread_id` | 只有第二条问题 |
+| 换成全新的 `InMemorySaver`，沿用原 `thread_id` | 只有第二条问题 |
+
+附件使用 `create_agent(model=HistoryProbe(), tools=[], checkpointer=saver)` 接入检查点，通过 `config={"configurable": {"thread_id": "reader-a"}}` 指定线程。断言同时检查返回消息的角色顺序、用户消息内容和本地模型实际收到的输入，而不只检查最终回答是否包含“纸舟”。
+
+这个实验验证了历史消息怎样传到下一次调用，不证明真实模型一定正确使用历史，也不涉及模型训练或跨线程长期记忆。`InMemorySaver` 只在当前对象所在进程中保存状态；新建 saver 的对照说明相同线程名本身不能恢复旧对象的数据，但不等同于实际进程重启测试。需要重启后恢复时，应按第 6 章配置持久化后端并另做恢复验证。线程标识还需要应用侧鉴权，不能把不同 `thread_id` 的消息隔离当成访问控制验证。
+
 ---
 
 ## 1.5 本章小结

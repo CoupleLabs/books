@@ -37,6 +37,7 @@
 | Agent 实践书导出渲染试跑（需 pandoc） | `python3 scripts/export_ai_agent_best_practices_smoke.py` |
 | Agent 实践书导出目录检查实现（无 pandoc 回归） | `python3 scripts/test_agent_export_navigation.py` |
 | Agent 实践书第一章工具循环（需安装该节固定版本依赖，无模型 API 请求） | `python scripts/verify_agent_intro_example.py` |
+| Agent 实践书第一章线程记忆对照（同上，无模型 API 请求） | `python ai-agent-best-practices/resources/thread_memory_demo.py` |
 | Agent 实践书发布格式/引用/术语一次检 | `python3 scripts/verify_ai_agent_best_practices.py` |
 | 卡片 verifier 实现 | 对应 `scripts/test_verify_*.py`；聚合回归与书稿检查用 `python3 scripts/verify_tech_cards.py` |
 | Agent 实践书发布检查实现 | `python3 scripts/test_verify_ai_agent_best_practices.py` |
