@@ -144,7 +144,21 @@ Agent 的能力来自“能调用工具”，风险也来自“能调用工具�
 
 ## 1.4 第一个简单的 Agent（代码示例）
 
-让我们用 LangChain v1 风格构建一个最简单的 Agent。当前官方推荐使用 `create_agent` 作为高层入口，它底层运行在 LangGraph 之上，适合从最小示例起步。
+让我们用 LangChain v1 的 `create_agent` 高层入口构建一个最简单的 Agent，它底层运行在 LangGraph 之上。
+
+**准备环境**：使用 Python 3.10 或以上版本，在自己的练习目录中创建虚拟环境。下面的激活命令适用于 macOS/Linux；Windows PowerShell 使用 `.venv\Scripts\Activate.ps1`。
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install "langchain==1.4.7" "langchain-openai==1.7.2"
+```
+
+这两个版本于 2026-10-26 在 Python 3.11 环境中完成安装和离线工具循环验证。固定版本便于复现此示例；升级依赖后应重新验证。`langchain-openai` 是调用 OpenAI 模型所需的集成包。
+
+通过本地环境变量或秘密管理器配置 `OPENAI_API_KEY`，不要把真实密钥写入代码、书稿或 Git。在线运行会调用付费模型；请确认账号有对应模型的访问权限和可用额度。示例中的模型标识可以换成账号可用且支持工具调用的 OpenAI 模型。
+
+将下面代码保存为 `agent_intro.py`，在同一终端运行 `python agent_intro.py`。其中搜索工具返回固定的模拟内容，只演示工具调用流程，不提供当天新闻。
 
 ```python
 from langchain.agents import create_agent
@@ -186,14 +200,17 @@ print(result["messages"][-1].content)
 
 这个示例里的工具描述遵循第 7 章 7.3.1 的标准：不只写"工具做什么"，还要写"什么时候用"和"输入是什么格式"，因为模型只能依据这段描述决定是否调用工具。第 7 章 7.3.2 会展开结构化的工具接口设计，7.4 会加上风险等级、权限、脱敏和回滚等安全元数据——入门示例可以省略，生产工具不能。
 
-**输出示例**：
+**模拟工具内容的回答示意（非本次在线实测输出）**：模型实际措辞和是否遵循三条要点可能不同。要验证流程，应检查返回的 `result["messages"]` 中是否出现 `search_ai_news` 对应的工具调用和工具结果；仅看到三条新闻不足以证明工具已执行。
+
 ```text
-今天有三件值得关注的 AI 新闻：
+以下三条是模拟搜索内容，不代表今天的真实新闻：
 
 1. 主流模型持续增强结构化工具调用能力，说明 Agent 正在从“聊天”走向“执行任务”。
 2. 开源 Agent 框架正在强化记忆和状态管理，开发者可以更方便地保存用户偏好、任务状态和历史经验。
 3. 企业上线 Agent 前更重视权限、审计和安全评估，避免工具调用带来越权和数据泄露风险。
 ```
+
+**无密钥时验证框架流程**：在本仓库 `books/` 根目录、使用上述依赖环境运行 `python scripts/verify_agent_intro_example.py`。脚本提取本节 Python 代码，仅将模型参数替换为确定性的本地测试模型，实际执行 LangChain 的 Agent 与搜索工具，并断言消息顺序为用户输入 → 模型工具调用 → 工具结果 → 模型回答。它不读取 API 密钥、不请求模型服务，也不证明在线模型可用或一定会选择该工具。
 
 ---
 
