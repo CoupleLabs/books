@@ -43,6 +43,7 @@
 | Agent 实践书第八章搜索调用证据（需第一章固定版本依赖，无模型 API 请求） | `python scripts/verify_agent_search_evidence.py` |
 | Agent 实践书第八章 Runner 门禁（需 PyYAML，本地 trace 夹具，无模型 API 请求） | `python3 scripts/verify_agent_runner_gate.py` |
 | Agent 实践书第九章存活/就绪 HTTP 对照（Python >=3.10，仅标准库，无外部依赖请求） | `python3 ai-agent-best-practices/resources/health_probe_demo.py` |
+| Agent 实践书第九章告警规则（需 PyYAML 与 Prometheus promtool，合成 counter，无外部服务请求） | `python3 scripts/verify_agent_alert_rules.py --promtool /path/to/promtool` |
 | Agent 实践书第十章审批绑定对照（Python >=3.10，仅标准库，无模型 API 请求） | `python3 ai-agent-best-practices/resources/approval_binding_demo.py` |
 | Agent 实践书发布格式/引用/术语一次检 | `python3 scripts/verify_ai_agent_best_practices.py` |
 | 卡片 verifier 实现 | 对应 `scripts/test_verify_*.py`；聚合回归与书稿检查用 `python3 scripts/verify_tech_cards.py` |

@@ -116,12 +116,15 @@ python3 ai-agent-best-practices/resources/health_probe_demo.py
 示例指标：
 
 ```text
-agent_task_success_total{agent="support", status="success"}
-agent_task_duration_seconds_bucket{agent="support"}
-agent_tool_call_total{tool="crm_update", result="blocked"}
+agent_task_total{agent="support", task_type="answer", status="success"}
+agent_task_total{agent="support", task_type="answer", status="failed"}
+agent_task_duration_seconds_bucket{agent="support", le="1"}
+agent_tool_call_total{agent="support", tool="crm_update", risk="high", result="blocked"}
 agent_model_tokens_total{model="frontier", direction="input"}
 agent_human_approval_total{decision="approved"}
 ```
+
+以上是指标名称与标签示意，不是完整的 exposition 输出。`agent_task_total` 只在任务首次进入终态时计数一次，`status` 在本例中限定为 `success` 或 `failed`；取消或超时若属于失败，也须在应用中统一映射到 `failed`。排队、运行中、重试尝试和工具调用不能混入任务终态分母。若业务另设取消等终态，须同时修改分子、分母与看板定义。所有 worker 应初始化两种状态序列，即使其计数为零；缺失序列是埋点缺口，不能自动解释为零失败。工具计数则按网关记录的每次调用决策计数，包含 `blocked`；风险标签来自服务端策略。
 
 ### 9.4.2 Agent 特有监控
 
@@ -161,7 +164,14 @@ groups:
   - name: agent_alerts
     rules:
       - alert: AgentTaskFailureRateHigh
-        expr: rate(agent_task_failed_total[10m]) / rate(agent_task_total[10m]) > 0.05
+        expr: |
+          (
+            sum by (agent, task_type) (rate(agent_task_total{status="failed"}[30m]))
+            /
+            sum by (agent, task_type) (rate(agent_task_total{status=~"success|failed"}[30m]))
+          ) > 0.05
+          and on (agent, task_type)
+          sum by (agent, task_type) (increase(agent_task_total{status=~"success|failed"}[30m])) >= 100
         for: 10m
         labels:
           severity: warning
@@ -169,13 +179,23 @@ groups:
           summary: "Agent 任务失败率超过 5%"
 
       - alert: HighRiskToolBlockedSpike
-        expr: increase(agent_tool_call_blocked_total{risk="high"}[15m]) > 20
+        expr: sum by (agent, tool) (increase(agent_tool_call_total{risk="high", result="blocked"}[15m])) > 20
         for: 5m
         labels:
           severity: critical
         annotations:
           summary: "高风险工具拦截数量异常升高"
 ```
+
+本例任务规则以最近 30 分钟内已完成任务为分母，按 `agent`、`task_type` 跨实例先汇总再相除；先对每条 counter 求 `rate`，再汇总，以保留各实例重置的处理。失败率超过 5% 且窗口内至少完成 100 个任务后，条件还须持续 10 分钟才进入 firing。100 是教学样本门槛，应按业务流量校准；零流量或低样本量不触发此规则，不代表服务正常，需另外监控无流量、埋点缺失与队列积压。高风险规则按 `agent`、`tool` 汇总 15 分钟内拦截数量，并要求条件持续 5 分钟；它检测绝对数量，不是拦截率或统计意义上的突增。标签中没有任务 ID、原始输入或租户明文；如需租户分组，先评估基数与访问边界。
+
+可用 Prometheus 自带的 `promtool` 和 PyYAML 直接验证书稿中的规则。在 `books/` 下运行：
+
+```bash
+python3 scripts/verify_agent_alert_rules.py --promtool /path/to/promtool
+```
+
+脚本设计为提取本节 YAML，运行 `check rules` 和 `test rules`，以合成 counter 覆盖高失败率、跨实例正常汇总、低样本量、零流量及高风险拦截五组场景，并检查持续期尚未满足时不触发。当前附件尚未通过真实 `promtool` 执行验收：本次环境没有该工具，下载发行包超时；YAML 解析通过不能代替 PromQL 验证。取得工具后应先运行此命令，再将规则接入项目。脚本不连接生产 Prometheus，也不验证应用埋点、抓取配置、通知渠道或自动止损接线。
 
 告警不应该只通知人，还应该触发自动止损：
 
