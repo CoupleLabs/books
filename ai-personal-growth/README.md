@@ -34,10 +34,16 @@
 - 外部参考资料已使用 Markdown 链接和访问日期。逐次审校历史保留在 Git 中。
 - 附录 A.19 已新增“近期报告索引”，按时间追加关键报告并标注访问日期与口径引用位置；旧资料源保留原访问日期，新增资料源不替换；分类句已收紧为“趋势 / 事实与来源 / 治理”，并明确 Microsoft Work Trend Index 偏趋势、Stanford HAI AI Index 偏事实与来源、NIST AI RMF 偏治理。
 - 2026-10-15：附录 A.21 检查表 13 行已全部完成一轮系统性走查——发布格式（表格列数、代码块、裸 URL、访问日期、绝对路径、反引号）、第 10 章与附录重复模板与孤儿附录节可达性、术语一致（提示词/智能体/RAG/代码审查/白名单等中英双写统一）、核心主张（全书无“万能/全自动”正面表述）、读者动作（第 1–10 章均有 30 分钟内可完成的行动清单）、篇幅节奏（无连续长清单）。第二轮审校的格式与一致性维度收束；剩余发布前事项为人工事实核验、整书通读和导出渲染试跑，不属于脚本可验证范围。
-- 2026-10-16：导出渲染试跑已具备脚本侧工具并完成首次全绿试跑——`python3 scripts/export_ai_personal_growth_smoke.py` 用 pandoc 逐章渲染并合并为 HTML/EPUB，对账源码与渲染产物（12 个内容 h1、108 张表格、155 个代码块一致），并检查路径泄漏与未解析相对链接；渲染产物输出到临时目录，不入库。该脚本证明源码可完整渲染且结构计数一致，不替代人工视觉抽查（版式、目录跳转、阅读器兼容仍需人工确认）。
+- 2026-10-16：导出渲染试跑已具备脚本侧工具并完成首次全绿试跑——`python3 scripts/export_ai_personal_growth_smoke.py` 用 pandoc 逐章渲染并合并为 HTML/EPUB，对账源码与渲染产物（12 个内容 h1、108 张表格、155 个代码块一致），并检查路径泄漏（相对链接检查的历史缺陷及当前边界见下方阅读包说明）；渲染产物输出到临时目录，不入库。该脚本证明源码可完整渲染且结构计数一致，不替代人工视觉抽查（版式、目录跳转、阅读器兼容仍需人工确认）。
 - 2026-10-16：外链可用性巡检已具备脚本侧工具并完成多轮基线——`python3 scripts/check_ai_personal_growth_urls.py` 抓取参考块内 57 个外链并按 ok / redirected / soft / dead 分类。多轮稳定结论：约 36–38 ok、1 个 308 重定向（OWASP LLM Top 10 去尾斜杠规范跳转，目标可达，链接保留）、约 19–20 soft（openai.com / weforum.org / mckinsey.com / anthropic.com / unesco.org 等返回 403、TLS 重置或超时，属机器人拦截与本机网络环境，不判死）、0 dead。ok/soft 边界存在 ±2 以内的网络抖动（TLS 与超时类错误一律归 inconclusive 不判死；曾有一轮 unesco.org 两条被误判 dead，经搜索引擎侧证据确认页面存活后已把该连接层错误归入 inconclusive）。巡检结果为人工事实核验提供“从哪些链接查起”的清单，不证明页面内容仍支撑正文口径。
 - 2026-10-18：dead 分类加防抖——单次 5xx（实测 sloanreview.mit.edu 一次 Cloudflare 525 把整份报告翻成 "1 dead"，几分钟后消失）或无 inconclusive 标记的连接层错误，先重试一次，恢复则记 ok（detail 标 retried），持续 5xx 降级为 soft（origin error, manual），不再单次判 dead；404/410 与重试后仍失败的 DNS/拒连仍判 dead。分类回归测试见 `scripts/test_check_ai_personal_growth_urls.py`（11 用例，无网络）。
 - 2026-10-19：发布就绪检查收口为单入口命令 `python3 scripts/verify_release_readiness.py`（可加 `--book growth` 只跑本书）：一次串联引用格式校验回归、书稿引用检查与 pandoc 导出渲染 smoke（缺 pandoc 时 fail closed），`--online` 附带外链巡检（advisory，不阻断）。首跑本书三步全绿。脚本可验证项之外的人工事项不变：事实核验、整书通读、视觉抽查。
+
+## 阅读包与附件
+
+在 `books/` 下运行 `python3 scripts/export_ai_personal_growth_smoke.py --output <输出目录>`，生成 `reader-bundle.zip`。完整解压后打开 `book.html`，保留同目录的 `source/`：第四、五章耗时记录与第六章网关示例链接均指向包内源码，脚本解析实际 HTML `href` 并验证目标文件存在。包内 `READING.md` 给出附件位置和网关运行命令，章节原稿保留原相对目录结构。
+
+EPUB 是阅读副本，阅读器不一定允许访问外部源码；附件请从完整解压包中打开。章节间 Markdown 链接尚未全部改成合并书锚点，本轮只验证附件路径，不承诺整书链接或阅读器兼容。旧实现用 Markdown 链接正则检查 HTML，实际未能检测遗留的相对 `href`；上方历史能力说明已收窄，不能将此前 smoke 通过视为链接全部有效。
 
 ## 按任务阅读
 

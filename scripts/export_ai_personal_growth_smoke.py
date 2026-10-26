@@ -13,7 +13,11 @@ renderer (pandoc) does with it. It is the scripted half of the book's
      - code-block count in HTML equals fenced-block count in source;
      - exactly one <h1> per chapter and 12 in the combined book;
      - no local file-system paths (for example /Users/...) leak into output;
-     - no unresolved relative .md links survive into the HTML.
+     - companion-resource hrefs in HTML resolve into the portable source tree.
+
+The reader bundle includes HTML, EPUB, reading instructions and companion
+sources. Chapter-to-chapter .md links are not rewritten or validated here;
+EPUB readers may not open external companion files. Use the extracted bundle.
 
 Output goes to a temporary directory by default (artifacts are build
 products, not review records, and stay out of the book tree). Use
@@ -34,7 +38,66 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
+from zipfile import ZipFile, ZIP_DEFLATED
+
+
+class ResourceLinks(HTMLParser):
+    """Collect rendered companion-resource links, not Markdown-looking text."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.links: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        href = dict(attrs).get("href", "") or ""
+        if tag == "a" and not urlsplit(href).scheme and "resources/" in href:
+            self.links.append(href)
+
+
+def companion_source(md: Path) -> str:
+    """Point resource links into the portable source tree beside book.html."""
+    source = md.read_text(encoding="utf-8")
+
+    def replace(match: re.Match[str]) -> str:
+        target = match.group(1)
+        if urlsplit(target).scheme or "resources/" not in target:
+            return match.group(0)
+        resolved = (md.parent / unquote(urlsplit(target).path)).resolve()
+        relative = resolved.relative_to(BOOK_DIR.parent.resolve())
+        if not resolved.is_file():
+            die(f"missing companion resource: {relative}")
+        return "](source/books/" + relative.as_posix() + ")"
+
+    return MD_LINK_RE.sub(replace, source)
+
+
+def write_companion(out_dir: Path) -> None:
+    source_root = out_dir / "source" / "books"
+    growth = source_root / BOOK_DIR.name
+    for directory in ("chapters", "resources"):
+        shutil.copytree(BOOK_DIR / directory, growth / directory, dirs_exist_ok=True)
+    shutil.copy2(BOOK_DIR / "README.md", growth / "README.md")
+    gateway = Path("ai-agent-best-practices/resources/tool_gateway_demo.py")
+    destination = source_root / gateway
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(BOOK_DIR.parent / gateway, destination)
+    (out_dir / "READING.md").write_text(
+        "# 阅读与附件\n\n"
+        "解压整个压缩包后打开 book.html；保留旁边的 source/ 目录，"
+        "第四、五、六章的附件链接指向其中的原始文件。\n\n"
+        "book.epub 为阅读副本，阅读器不一定允许访问包外附件；"
+        "请从解压目录的 source/books/ 中打开或复制附件。"
+        "章节间 Markdown 链接尚未全部转换为合并书锚点。\n\n"
+        "耗时记录：source/books/ai-personal-growth/resources/workflow-time-comparison.md\n\n"
+        "网关示例：在 source/books/ 下运行 "
+        "`python3 ai-agent-best-practices/resources/tool_gateway_demo.py`，仅用 Python 标准库。\n\n"
+        "source/ 中保留章节原稿与相对目录结构；这是本地阅读包，"
+        "不代表完成事实核验、阅读器兼容检查或正式发布。\n",
+        encoding="utf-8",
+    )
 
 BOOK_DIR = Path(__file__).resolve().parent.parent / "ai-personal-growth"
 CHAPTER_GLOB = "[0-9]*.md"
@@ -149,7 +212,7 @@ def main() -> None:
     # 2) combined book -> single HTML + EPUB
     combined_md = out_dir / "_combined.md"
     combined_md.write_text(
-        "\n\n".join(p.read_text(encoding="utf-8") for p in chapter_files),
+        "\n\n".join(companion_source(p) for p in chapter_files),
         encoding="utf-8",
     )
     book_html_path = out_dir / "book.html"
@@ -208,11 +271,24 @@ def main() -> None:
         failures,
     )
 
-    # unresolved relative .md links in combined HTML
-    for link in MD_LINK_RE.findall(book_html):
-        if link.endswith(".md") and not link.startswith(("http://", "https://", "#")):
-            failures.append(f"combined HTML: unresolved relative link {link}")
-            break
+    # Companion links are checked as HTML hrefs; Markdown regexes cannot
+    # validate rendered anchors. Other chapter links remain outside this check.
+    write_companion(out_dir)
+    resource_links = ResourceLinks()
+    resource_links.feed(book_html)
+    for link in resource_links.links:
+        check(
+            (out_dir / unquote(urlsplit(link).path)).is_file(),
+            f"combined HTML: missing companion resource {link}",
+            failures,
+        )
+
+    bundle = out_dir / "reader-bundle.zip"
+    with ZipFile(bundle, "w", ZIP_DEFLATED) as archive:
+        for path in [book_html_path, epub_path, out_dir / "READING.md", *sorted((out_dir / "source").rglob("*"))]:
+            if path.is_file():
+                archive.write(path, path.relative_to(out_dir).as_posix())
+    print(f"companion links checked: {len(resource_links.links)}; bundle: {bundle.name}")
 
     if not epub_path.exists() or epub_path.stat().st_size < 10_000:
         failures.append(f"book.epub missing or suspiciously small: {epub_path.stat().st_size if epub_path.exists() else 0} bytes")
