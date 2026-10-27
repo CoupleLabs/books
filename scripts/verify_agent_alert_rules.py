@@ -41,7 +41,8 @@ def main():
                      "exp_annotations": {"summary": "Agent 任务失败率超过 5%"}}] if fires else []
         checks = [{"eval_time": "40m", "alertname": task_alert, "exp_alerts": expected}]
         if early:
-            checks.append({"eval_time": "5m", "alertname": task_alert, "exp_alerts": []})
+            # At 15m the volume/ratio conditions hold, but not for 10m yet.
+            checks.append({"eval_time": "15m", "alertname": task_alert, "exp_alerts": []})
         checks.append({"eval_time": "40m", "alertname": tool_alert, "exp_alerts": []})
         tests.append({"name": label, "interval": "1m", "input_series": inputs, "alert_rule_test": checks})
 
@@ -52,7 +53,7 @@ def main():
     tests.append({"name": "high risk blocked across workers", "interval": "1m",
                   "input_series": [series(f'agent_tool_call_total{{agent="support",tool="crm_update",risk="high",result="blocked",instance="{i}"}}', 1) for i in ("a", "b")],
                   "alert_rule_test": [
-                      {"eval_time": "5m", "alertname": tool_alert, "exp_alerts": []},
+                      {"eval_time": "13m", "alertname": tool_alert, "exp_alerts": []},
                       {"eval_time": "40m", "alertname": tool_alert, "exp_alerts": [
                           {"exp_labels": {"agent": "support", "tool": "crm_update", "severity": "critical"},
                            "exp_annotations": {"summary": "高风险工具拦截数量异常升高"}}]}]})
