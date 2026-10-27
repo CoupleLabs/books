@@ -28,7 +28,7 @@
 |---|---|
 | 普通文案 | 审读修改段落，运行 `git diff --check -- <paths>` |
 | 两本书任一本的发布决定前事实基线 | `python3 scripts/verify_release_readiness.py`（单入口：自测回归 + 书稿检查 + 导出渲染 smoke；加 `--online` 附带个人成长书外链巡检） |
-| 技术卡片目录、计数、样本或本地链接 | `python3 scripts/verify_tech_cards.py --full-only` |
+| 技术卡片目录、计数、样本、本地链接或 AI Agent 卡片结构 | `python3 scripts/verify_tech_cards.py --full-only` |
 | 技术卡片中的语言代码示例 | 加跑 `python3 scripts/verify_all_cards.py --language <language>` |
 | 个人成长书的外部引用 | `python3 scripts/verify_ai_personal_growth_refs.py` |
 | 个人成长书导出渲染试跑（需 pandoc） | `python3 scripts/export_ai_personal_growth_smoke.py` |

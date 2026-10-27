@@ -89,8 +89,8 @@
 python3 scripts/verify_tech_cards.py --full-only
 ```
 
-它运行全量本地链接、卡片计数和样本索引三项检查。链接检查忽略外链、锚点与 fenced code block，只证明目标文件路径存在；不验证引用内容正确性。纯文案修改审读对应段落并做 `git diff --check -- <paths>` 即可。
+它运行全量本地链接、卡片计数、样本索引和 AI Agent 卡片结构四项检查。链接检查忽略外链、锚点与 fenced code block，只证明目标文件路径存在；不验证引用内容正确性。纯文案修改审读对应段落并做 `git diff --check -- <paths>` 即可。
 
-修改 verifier 时加跑对应 `scripts/test_verify_*.py`；默认 `python3 scripts/verify_tech_cards.py` 包含链接、卡片计数、样本索引的三组回归及上述三项检查。修改 wrapper 时还需 `python3 scripts/test_verify_tech_cards.py`。语言代码示例另跑对应语言 verifier。
+修改 verifier 时加跑对应 `scripts/test_verify_*.py`；默认 `python3 scripts/verify_tech_cards.py` 包含链接、卡片计数、样本索引、AI Agent 卡片结构的四组回归及上述四项检查。修改 wrapper 时还需 `python3 scripts/test_verify_tech_cards.py`。语言代码示例另跑对应语言 verifier。
 
 新增或删除卡片时同步书籍 README、技术栈表和该技术栈 README 的计数；使用同一次统计，避免入口之间漂移。

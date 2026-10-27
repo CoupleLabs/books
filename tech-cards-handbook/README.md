@@ -73,7 +73,7 @@ tech-cards-handbook/
 
 ## 卡片标准
 
-索引、样本或本地链接变更后运行 `python3 scripts/verify_tech_cards.py --full-only`，检查链接路径、卡片计数和样本索引。代码示例改动加跑 `python3 scripts/verify_all_cards.py --language <language>`；AI Agent 工作流卡片只做相关文档检查。verifier 自身改动再运行对应回归测试；完整的三组回归和三组书稿检查用 `python3 scripts/verify_tech_cards.py`，wrapper 自身改动还需 `python3 scripts/test_verify_tech_cards.py`。检查范围与格式要求见 [技术栈索引](chapters/README.md)。
+索引、样本或本地链接变更后运行 `python3 scripts/verify_tech_cards.py --full-only`，检查链接路径、卡片计数、样本索引和 AI Agent 卡片五节结构。代码示例改动加跑 `python3 scripts/verify_all_cards.py --language <language>`。verifier 自身改动再运行对应回归测试；完整的四组回归和四组书稿检查用 `python3 scripts/verify_tech_cards.py`，wrapper 自身改动还需 `python3 scripts/test_verify_tech_cards.py`。检查范围与格式要求见 [技术栈索引](chapters/README.md)。
 
 每张正式卡片必须包含：
 
