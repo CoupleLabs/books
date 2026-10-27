@@ -89,7 +89,7 @@ def write_companion(out_dir: Path) -> None:
     (out_dir / "READING.md").write_text(
         "# 阅读与附件\n\n"
         "解压整个压缩包后打开 book.html；保留旁边的 source/ 目录，"
-        "第四、五、六章的附件链接指向其中的原始文件。\n\n"
+        "第三至六章的附件链接指向其中的原始文件。\n\n"
         "book.epub 为阅读副本，阅读器不一定允许访问包外附件；"
         "请从解压目录的 source/books/ 中打开或复制附件。"
         "已纳入合并书的章节 Markdown 链接转换为书内锚点；"
