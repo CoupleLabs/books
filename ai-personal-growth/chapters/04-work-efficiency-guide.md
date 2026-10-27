@@ -413,6 +413,51 @@ python3 ai-personal-growth/resources/pagination_debug_demo.py --implementation f
 
 **关键**：AI 擅长整理结构，但业务背景、对外承诺和维护责任必须由人补。交付前把“不确定、缺资料、需要维护者确认”的内容单独列出来，并抽查 API 名称、参数、错误码、示例输出和版本限制，避免文档把猜测写成事实。一次合格的文档改进记录还要保留资料来源、你的先行判断、原文问题位置、AI 建议、采纳 / 拒绝理由和人工确认项；第 10 章 Day 11 与附录 A.4 使用同一组证据字段。
 
+#### 用同一份分页代码核对 API 文档
+
+复用上一节的[分页附件](../resources/pagination_debug_demo.py)，为 `fixed_page_count(total, page_size)` 写一段调用说明。只读这个附件即可确认下面的契约；这是自编教学示例，不是线上 API 或模型实测记录。`broken_page_count` 仅用于展示缺陷，不应被文档推荐为正常调用入口。
+
+| 项目 | 可写入文档的说明 | 核对位置 |
+|---|---|---|
+| 参数 | `total` 是非负整数，`page_size` 是正整数；两者均拒绝布尔值，不自动转换字符串或小数 | `validate` 的类型与范围检查 |
+| 返回值 | 返回整数页数；空数据为 0，整除时不额外加页，有余数才加一页 | `fixed_page_count` 的 `divmod` 和返回表达式 |
+| 异常 | 不符合参数约定时抛出 `ValueError`；这是 Python 异常，没有 HTTP 状态码 | `validate` 的两个 `raise` |
+| 调用边界 | 只计算页数，不查询数据，也不返回某页记录或执行网络请求 | 函数体；不要由函数名推导额外能力 |
+
+下面的代码块既是调用示例，也是对文档中结果和错误说明的核对。在 `books/` 下运行 Python 3，将代码保存到该目录执行或粘贴进解释器；若只下载了附件，把 `module_path` 改为附件的实际位置。
+
+```python
+import importlib.util
+from pathlib import Path
+
+module_path = Path("ai-personal-growth/resources/pagination_debug_demo.py")
+spec = importlib.util.spec_from_file_location("pagination_demo", module_path)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+page_count = module.fixed_page_count
+
+for args, expected in [((0, 10), 0), ((20, 10), 2), ((21, 10), 3)]:
+    actual = page_count(*args)
+    assert type(actual) is int and actual == expected
+    print(f"{args} -> {actual}")
+
+for args, expected_message in [
+    ((True, 10), "total must be a non-negative integer"),
+    ((1, 0), "page_size must be a positive integer"),
+]:
+    try:
+        page_count(*args)
+    except ValueError as error:
+        assert str(error) == expected_message
+        print(f"{args} -> ValueError: {error}")
+    else:
+        raise AssertionError(f"expected ValueError for {args}")
+```
+
+预期前三行的页数分别为 0、2、3，后两行分别报告上述 `ValueError` 消息。先保留自己的参数与结果判断，再让 AI 起草调用说明，逐项与函数体和这段运行输出对照；如果 AI 写成“空数据返回 1”“布尔值自动转整数”或“返回 HTTP 400”，应依据代码拒绝这些建议。异常消息属于本附件的当前实现，迁移到其他库时需要重新确认。
+
+这轮核对支持本例的调用说明，不支持性能、线程安全、线上兼容性或“所有输入均正确”等承诺。实际产品的空页展示规则、稳定接口范围和维护责任仍由维护者确认；这里没有配置模型调用，也没有测量文档生成是否节省时间。
+
 ---
 
 ### 模板 5：学习新技术工作流
