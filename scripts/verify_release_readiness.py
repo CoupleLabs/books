@@ -53,6 +53,10 @@ GROWTH_REGRESSION: list[tuple[str, list[str]]] = [
         "growth creative project tool regression",
         [sys.executable, str(SCRIPT_DIR / "test_growth_creative_tool.py")],
     ),
+    (
+        "growth knowledge-base search tool regression",
+        [sys.executable, str(SCRIPT_DIR / "test_growth_kb_search_tool.py")],
+    ),
 ]
 GROWTH_CHECKS: list[tuple[str, list[str]]] = [
     (
