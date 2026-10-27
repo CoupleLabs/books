@@ -537,9 +537,69 @@ creative-assets/
 
 多模态能力越强，越要守住三条红线：不要在无授权时模仿具体在世个人的声音、肖像或独特风格；不要把 AI 生成内容伪装成真实事件、采访、截图或数据；不要把参考素材做成近似复制。美国版权局关于 AI 与版权的讨论反复强调人类作者贡献的重要性，C2PA 等内容来源标准也说明，未来创作可信度会越来越依赖可追溯记录。对个人创作者来说，至少保留三类证据：创意简报、关键提示词、人工修改记录。
 
-程序员的额外优势是可以把流程产品化：把短视频流水线写成 `creative_pipeline.md` 模板，或做成一个 CLI，例如 `creative new video-agent-intro --type short-video --risk-check copyright,claims,privacy`。当流程被工具化后，AI 不只是帮你做一个作品，而是在升级一套可复用的生产系统。
+程序员的额外优势是可以把流程产品化：把短视频流水线写成 `creative_pipeline.md` 模板，或做成一个 CLI，例如 `creative new video-agent-intro --type short-video --risk-check copyright,claims,privacy`。当流程被工具化后，AI 不只是帮你做一个作品，而是在升级一套可复用的生产系统。本书提供[创意项目工具](../resources/creative.py)，就用这条命令行，下面一节给出它的运行方式。
 
 这条流水线和本章行动清单共用同一条证据链：创意简报 → 方向评分 → 最小原型 → 人工审查 → 复盘资产。上表 7 个检查点不是额外流程，而是这条证据链在多模态场景下的展开。无论你做的是短视频、技术文章还是产品原型，每一轮都应留下可复查的中间产物，而不是只保留最终输出。
+
+### 用创意项目工具把证据链落成文件
+
+上一段的 `creative new ...` 不是假设的命令。本书附带[创意项目工具](../resources/creative.py)，只需 Python 3 标准库，不调用模型、不联网。在 `books/` 下运行：
+
+```bash
+python3 ai-personal-growth/resources/creative.py new video-agent-intro \
+  --type short-video --risk-check copyright,claims,privacy \
+  --output ./creative-out
+```
+
+它会创建一个项目目录，里面有五份文件：创意简报（9 个必填字段）、方向评分表（最多 3 个方向、只能选 1 个）、人工修改记录、风险检查记录和 `project.json`。填完之后运行同一工具的 `check` 子命令：
+
+```bash
+python3 ai-personal-growth/resources/creative.py check ./creative-out/video-agent-intro
+```
+
+`check` 只做一件事：确认你声称的证据真的存在。它会拒绝这些情况：
+
+| 情况 | 判定 | 为什么 |
+|---|---|---|
+| 简报字段留空或写“待定” | 拒绝 | 占位值不是约束 |
+| 目标用户写“所有人” | 拒绝 | 没有受众的简报无法验收 |
+| 方向超过 3 个，或方向编号重复 | 拒绝 | 对应 5.7 的 WIP 限制与 5.9 的方向上限 |
+| 没有选出方向，或选了列表里没有的编号 | 拒绝 | “选了”必须可核对 |
+| 适用条件、最大风险、保留或淘汰理由缺一项 | 拒绝 | 对应 5.4 的证据链，不接受只留最终输出 |
+| 风险结论为空或写了表外的风险项 | 拒绝 | 风险项必须与 `--risk-check` 登记的一致 |
+| 风险结论是“阻断” | 拒绝 | 先处理该风险，或在人工修改记录里写明降级理由后改为“需处理” |
+| 风险结论是“需处理” | 通过但给出提示 | 提醒你确认处理或降级理由后再发布 |
+
+工具不替你判断作品好不好、方向该选哪个、能不能发布；它只把你已经写下的东西核对一遍，把没写下的挡住。
+
+下面是一次真实运行的输出。空项目被拒绝的 28 条提示说明它检查的正是上面这些点：
+
+```text
+$ python3 ai-personal-growth/resources/creative.py check ./creative-out/video-agent-intro
+creative project check FAILED:
+  - creative-brief.md 字段“目标用户”为空
+  - creative-brief.md 字段“成功标准”为空
+  - direction-scorecard.md 方向 1 缺少“适用条件”
+  - direction-scorecard.md 方向 1 的评分必须是 1-5 的整数：''
+  - direction-scorecard.md 选中方向必须是编号：'__'
+  - risk-review.md 风险项 copyright 没有结论
+brief fields filled: 0/9
+directions: 3 (max 3)
+risk checks registered: 3; reviewed: 3
+```
+
+填完必填项后，同一目录会通过，并保留未处理的“需处理”提示：
+
+```text
+$ python3 ai-personal-growth/resources/creative.py check ./creative-out/video-agent-intro
+brief fields filled: 9/9
+directions: 3 (max 3)
+risk checks registered: 3; reviewed: 3
+WARN: 风险项 claims 结论为需处理，确认处理或降级理由后再发布
+creative project check ok
+```
+
+这次运行验证的是文件格式和检查规则，不是创作效果。它不证明你的作品有价值，也不代替 5.6 的六项发布前检查和 5.12 的外部反馈；`check` 通过只说明这份记录自洽完整。要验证工具本身的行为，运行 `python3 scripts/test_growth_creative_tool.py`，它用一次性临时目录覆盖上述全部拒绝与通过分支，不需要网络或模型。
 
 ---
 

@@ -49,6 +49,10 @@ GROWTH_REGRESSION: list[tuple[str, list[str]]] = [
         "growth link sweep classifier regression",
         [sys.executable, str(SCRIPT_DIR / "test_check_ai_personal_growth_urls.py")],
     ),
+    (
+        "growth creative project tool regression",
+        [sys.executable, str(SCRIPT_DIR / "test_growth_creative_tool.py")],
+    ),
 ]
 GROWTH_CHECKS: list[tuple[str, list[str]]] = [
     (
