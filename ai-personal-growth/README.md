@@ -41,7 +41,7 @@
 
 ## 阅读包与附件
 
-在 `books/` 下运行 `python3 scripts/export_ai_personal_growth_smoke.py --output <输出目录>`，生成 `reader-bundle.zip`。完整解压后打开 `book.html`，保留同目录的 `source/`：第三章独立作答与复测页、材料与答案页，第四章分页 Bug 排查示例、第四和第五章耗时记录，第六章网关示例与知识库检索附件，第七章试点定价附件、第八章 PR 验收卡附件以及第九章红线阻断记录附件链接均指向包内源码，脚本解析实际 HTML `href` 并验证目标文件存在。包内 `READING.md` 给出附件位置和网关运行命令，章节原稿保留原相对目录结构。第七章试点定价附件、第八章 PR 验收卡附件与第九章红线记录附件可在包内 `source/books/` 下直接运行 `python3 ai-personal-growth/resources/pilot_pricing.py new demo --output ./demo`、`python3 ai-personal-growth/resources/pr_acceptance.py new demo --output ./demo`、`python3 ai-personal-growth/resources/redline_record.py new demo --output ./demo`。
+在 `books/` 下运行 `python3 scripts/export_ai_personal_growth_smoke.py --output <输出目录>`，生成 `reader-bundle.zip`。完整解压后打开 `book.html`，保留同目录的 `source/`：第三章独立作答与复测页、材料与答案页，第四章分页 Bug 排查示例、第四和第五章耗时记录，第六章网关示例与知识库检索附件，第七章试点定价附件、第八章 PR 验收卡附件、第九章红线阻断记录附件以及第十章下一轮成果卡附件链接均指向包内源码，脚本解析实际 HTML `href` 并验证目标文件存在。包内 `READING.md` 给出附件位置和网关运行命令，章节原稿保留原相对目录结构。第七章试点定价附件、第八章 PR 验收卡附件、第九章红线记录附件与第十章成果卡附件可在包内 `source/books/` 下直接运行 `python3 ai-personal-growth/resources/pilot_pricing.py new demo --output ./demo`、`python3 ai-personal-growth/resources/pr_acceptance.py new demo --output ./demo`、`python3 ai-personal-growth/resources/redline_record.py new demo --output ./demo`、`python3 ai-personal-growth/resources/deliverable_card.py new demo --output ./demo`。
 
 EPUB 是阅读副本，阅读器不一定允许访问外部源码；附件请从完整解压包中打开。已纳入合并书的章节 Markdown 链接按 pandoc GFM AST 转成书内锚点，转换前检查目标标题存在且在合并书中唯一；回归命令为 `python3 scripts/test_growth_chapter_links.py`。这不覆盖未纳入书稿的文件，也不承诺整书链接或阅读器兼容。旧实现用 Markdown 链接正则检查 HTML，实际未能检测遗留的相对 `href`；上方历史能力说明已收窄，不能将此前 smoke 通过视为链接全部有效。
 
