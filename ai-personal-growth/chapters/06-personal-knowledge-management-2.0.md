@@ -27,7 +27,7 @@
 
 > **当我遇到一个真实问题时，能不能快速调动过去的阅读、经验、项目和思考，形成一个可执行的答案。**
 
-这也是为什么 NotebookLM、Obsidian、Notion AI、Readwise、Tana、Mem 以及本地 RAG 方案会频繁出现在知识管理讨论里。它们背后的共同方向不是“笔记软件变聪明了”，而是知识管理正在从静态文件夹，变成可对话、可检索、可组合的工作系统。
+这也是为什么 NotebookLM（2026 年 7 月起更名为 Gemini Notebook）、Obsidian、Notion AI、Readwise、Tana、Mem 以及本地 RAG 方案会频繁出现在知识管理讨论里。它们背后的共同方向不是“笔记软件变聪明了”，而是知识管理正在从静态文件夹，变成可对话、可检索、可组合的工作系统。
 
 但要注意：AI 不会自动让你的知识库变好。一个混乱的资料堆，加上 AI，只会变成一个更会胡说的资料堆。真正有效的知识管理 2.0，仍然需要人来设计结构、判断价值、建立连接、定期复盘。
 
@@ -147,7 +147,7 @@ L5 输出资产层：文章、方案、模板、代码、演讲稿、书籍章�
 - 团队分享
 ```
 
-NotebookLM 的价值就在这里很明显：它可以基于你上传的来源回答问题、生成摘要、生成 Audio Overview 或 Mind Map。它适合处理一组明确资料，比如一批论文、一个课程资料包、一个产品调研文件夹。
+NotebookLM（现名 Gemini Notebook）的价值就在这里很明显：它可以基于你上传的来源回答问题、生成摘要、生成 Audio Overview 或 Mind Map。它适合处理一组明确资料，比如一批论文、一个课程资料包、一个产品调研文件夹。
 
 但摘要不是理解。很多人用 AI 摘要后就以为自己学会了，其实只是把“长的没读”变成了“短的没消化”。
 
@@ -332,7 +332,7 @@ NotebookLM 适合资料包研究，但不适合作为长期主知识库，因为
 - 对比几份报告
 - 基于固定资料问答
 
-NotebookLM 的优势是“基于来源工作”：它更强调围绕你上传的资料进行问答、摘要和生成。Google 官方对 NotebookLM 的定位是 AI research tool & thinking partner，并提供 Audio Overview、Mind Maps 等功能。它适合做“资料包研究”，但不应该成为你唯一的长期知识库。
+NotebookLM（现名 Gemini Notebook）的优势是“基于来源工作”：它更强调围绕你上传的资料进行问答、摘要和生成。Google 官方对其的定位是 AI research tool & thinking partner；2026 年 7 月 16 日 Google 宣布将 NotebookLM 更名为 Gemini Notebook（同一产品，原有 notebook 全部保留），官方域名迁移到 notebook.google，并新增在 notebook 内直接运行代码（面向 AI Pro 用户逐步推出）、笔记跨 Gemini 应用与 Google Search 同步等能力；Audio Overview 仍提供 Deep Dive、Brief、Critique、Debate 等多种格式，Mind Maps 等原有功能保留。它适合做“资料包研究”，但不应该成为你唯一的长期知识库。
 
 推荐用法：
 
@@ -864,15 +864,15 @@ AI 调用到的资料：
 
 ## 参考与延伸阅读
 
-- [Google NotebookLM](https://notebooklm.google/)：AI Research Tool & Thinking Partner，支持基于来源的问答、Audio Overview、Mind Maps 等能力。（访问日期：2026-07-23）
-- [Obsidian](https://obsidian.md/)：本地优先的 Markdown 笔记工具，适合长期个人知识库和 Git 管理。（访问日期：2026-07-23）
-- [Andrej Karpathy 的 LLM Wiki 思路](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)：用 LLM 辅助维护自更新知识库，把原始材料编译成可链接、可复用的知识网络。（访问日期：2026-07-23）
+- [Google Gemini Notebook（原 NotebookLM）](https://notebook.google/)：AI Research Tool & Thinking Partner。Google 于 2026-07-16 宣布 NotebookLM 更名为 Gemini Notebook（同一产品，原有 notebook 保留），域名迁移至 notebook.google；支持基于来源的问答、Audio Overview（Deep Dive/Brief/Critique/Debate 等格式）、Mind Maps、notebook 内运行代码等能力。（访问日期：2026-10-28）
+- [Obsidian](https://obsidian.md/)：本地优先的 Markdown 笔记工具，适合长期个人知识库和 Git 管理。（访问日期：2026-10-28）
+- [Andrej Karpathy 的 LLM Wiki 思路](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)：用 LLM 辅助维护自更新知识库：核心不是查询时检索（RAG），而是让 LLM 增量构建并持续维护一个持久的、互相链接的 Markdown wiki——新资料进来时更新实体页、修订主题摘要、标记新旧矛盾；分 raw sources / wiki / schema（CLAUDE.md、AGENTS.md 这类约定文档）三层，配 index.md（内容目录）与 log.md（追加式时间线）导航，定期做 lint 健康检查；作者把它比作"Obsidian 是 IDE，LLM 是程序员，wiki 是代码库"。（访问日期：2026-10-28）
 - Retrieval-Augmented Generation（RAG）：将检索与生成结合，用于让 AI 基于外部资料回答问题；个人知识库可在结构稳定后逐步引入。
-- [LlamaIndex, *Agentic strategies*](https://docs.llamaindex.ai/en/stable/optimizing/agentic_strategies/agentic_strategies/)：说明可以在既有 RAG 工作流之上加入 Agent 决策能力，用于自动选择检索、工具和后续动作。（访问日期：2026-07-23）
-- [Ragas, *Available Metrics*](https://docs.ragas.io/en/v0.2.5/concepts/metrics/available_metrics/)：提供 RAG 应用评测指标，可用于理解回答相关性、忠实度、上下文召回等质量维度。（访问日期：2026-07-23）
-- [*SoK: Agentic Retrieval-Augmented Generation (RAG): Taxonomy, Architectures, Evaluation, and Research Directions*（2026）](https://arxiv.org/abs/2603.07379)：梳理 Agentic RAG 的分类、架构、评测与研究方向。（访问日期：2026-07-23）
-- [Microsoft Work Trend Index 2026, *Agents, human agency, and the opportunity for every organization*](https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization)：讨论 AI Agent、工作流与人类能动性。（访问日期：2026-07-23）
-- [McKinsey, *The State of Organizations 2026*](https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights/the-state-of-organizations)：强调组织在 AI 能力建设、工作重塑和生产力提升方面的挑战。（访问日期：2026-07-23）
+- [LlamaIndex, *Agentic strategies*](https://docs.llamaindex.ai/en/stable/optimizing/agentic_strategies/agentic_strategies/)：说明可以在既有 RAG 工作流之上加入 Agent 决策能力，用于自动选择检索、工具和后续动作。（访问日期：2026-10-28）
+- [Ragas, *Available Metrics*](https://docs.ragas.io/en/v0.2.5/concepts/metrics/available_metrics/)：提供 RAG 应用评测指标，可用于理解回答相关性、忠实度、上下文召回等质量维度。（访问日期：2026-10-28）
+- [*SoK: Agentic Retrieval-Augmented Generation (RAG): Taxonomy, Architectures, Evaluation, and Research Directions*（2026）](https://arxiv.org/abs/2603.07379)：梳理 Agentic RAG 的分类、架构、评测与研究方向——LLM 自主协调多步推理、动态记忆管理与迭代检索策略的 agentic 架构，并指出快速工业落地与系统性研究之间的差距。（访问日期：2026-10-28）
+- [Microsoft Work Trend Index 2026, *Agents, human agency, and the opportunity for every organization*](https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization)：讨论 AI Agent、工作流与人类能动性；官方导语为"当 AI 与 agent 承担执行，人自身的能动性随之扩展，问题在于组织是否准备好承接它"。（访问日期：2026-10-28）
+- [McKinsey, *The State of Organizations 2026*](https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights/the-state-of-organizations)：该系列第二版（2026 年 2 月发布），基于对 15 个国家、16 个行业 1 万余名高管的调查；指出持续绩效与价值创造已取代短期韧性成为领导力首要议题，技术/AI、经济不确定性与劳动力变化三大构造性力量重塑组织。（访问日期：2026-10-28；本条直连被网络拦截，经官方报告 PDF 与官方 webinar 页的公开摘录核验）
 - RAG 评测与可观测性实践：关注召回率、忠实度、引用准确性、时效性、权限控制和端到端任务成功率；个人知识库也应该建立轻量评测表，而不是只看 AI 回答是否流畅。
 - AI 数据隐私与权限分层：个人知识库应区分 public / internal / private / sensitive，避免把密钥、客户资料、未公开商业信息和私人日志直接交给不受控的云端 AI。
 

@@ -679,7 +679,7 @@ AI 时代确实给程序员带来了更多副业机会，但机会不等于捷�
 ## 参考与延伸阅读
 
 - [Indie Hackers](https://www.indiehackers.com/)：独立开发者和 Micro SaaS 案例社区，适合观察真实产品、收入模式和失败复盘。（访问日期：2026-07-23）
-- [Google NotebookLM](https://notebooklm.google/)、ChatGPT Projects、Claude Projects：可用于资料研究、访谈整理、竞品分析和内容草稿，但不应替代真实用户验证。（访问日期：2026-07-23）
+- [Google Gemini Notebook（原 NotebookLM，2026-07 更名）](https://notebook.google/)、ChatGPT Projects、Claude Projects：可用于资料研究、访谈整理、竞品分析和内容草稿，但不应替代真实用户验证。（访问日期：2026-10-28）
 - [Stripe Atlas / Stripe Payments](https://stripe.com/atlas)：了解公司设立、创业基础设施、订阅和跨境经营的基础流程。（访问日期：2026-07-23）
 - [Paddle](https://www.paddle.com/) / [Lemon Squeezy](https://www.lemonsqueezy.com/)：了解独立产品收款、税务处理、订阅和全球销售相关方案；具体选择要按所在地区、客户类型和合规要求确认。（访问日期：2026-07-23）
 - [YC Startup Library](https://www.ycombinator.com/library)：虽然面向创业公司，但其中关于用户访谈、MVP、定价和分发的原则同样适合副业项目。（访问日期：2026-07-23）
