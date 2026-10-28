@@ -8,7 +8,7 @@
 
 - 麦肯锡 2025 年全球 AI 调查显示，企业使用 AI 已经从“试试看”进入“重构工作流”的阶段，真正拉开差距的不是有没有接入模型，而是有没有围绕 AI 重新设计流程。
 - Stanford AI Index 2025 报告指出，越来越多研究确认 AI 能提升生产力，并且在不少任务上会缩小新手与熟手之间的技能差距。
-- GitHub Octoverse 2025 显示，AI 正在深刻改变开发者生态：新开发者更早接触 AI 编程工具，TypeScript 等面向现代应用开发的语言因为 AI 与前端生态的推动继续增长。
+- GitHub Octoverse 2025 显示，AI 正在深刻改变开发者生态：过去一年有超过 3600 万名新开发者加入 GitHub（平均每秒超过 1 位），其中约 80% 在注册第一周内就使用了 Copilot；2025 年 8 月，TypeScript 首次超过 Python 和 JavaScript 成为 GitHub 上最常用的语言，报告称之为十多年来最显著的语言格局变化，并认为类型化语言的上升与 AI 辅助编码对可靠性的要求直接相关。
 
 这不是一场遥远的未来——这就是你的现在。真正的问题不再是“AI 会不会进入你的工作”，而是“你准备用 AI 重构哪一部分工作”。
 
@@ -312,6 +312,7 @@ AI 时代最危险的不是你不会某个工具，而是你不知道自己的�
 - Anthropic, *2026 Agentic Coding Trends Report*：关于 Agentic Coding、软件工程角色变化与人类编排能力的趋势报告。[链接](https://resources.anthropic.com/2026-agentic-coding-trends-report)（访问日期：2026-07-23）
 - Deloitte, *2026 Global Software Industry Outlook*：关于软件行业、AI-first 产品和 Agentic AI 对行业竞争的影响。[链接](https://www.deloitte.com/us/en/insights/industry/technology/technology-media-telecom-outlooks/software-industry-outlook.html)（访问日期：2026-07-23）
 - World Economic Forum, *Future of Jobs Report 2025*：关于 AI、数字技能和劳动力转型的宏观趋势。[链接](https://www.weforum.org/publications/the-future-of-jobs-report-2025/)（访问日期：2026-07-23）
+- GitHub, *Octoverse 2025*：关于新开发者增长、Copilot 早期采用和 TypeScript 成为最常用语言的年度生态报告。[链接](https://octoverse.github.com/)（访问日期：2026-10-27）
 - Stanford HAI, *AI Index Report 2026*：关于 AI 能力、采用率、经济影响和社会影响的年度数据报告。[链接](https://hai.stanford.edu/ai-index)（访问日期：2026-07-23）
 
 ---
