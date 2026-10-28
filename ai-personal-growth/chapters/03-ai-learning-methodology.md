@@ -187,10 +187,11 @@ def countdown(n):
 - **选用前先确认访问条件：** 本次查阅的个人学习者订阅说明要求订阅者年满 18 岁、居住在美国且有美国账单地址；未成年人需由家长或监护人开通。学校或学区接入是另一条路径，教师工具的访问资格也不能直接当作学生辅导资格。地区、价格和接入规则可能调整，请以官方当前说明为准。
 - **为什么值得评估：** 它把课程内容和引导式对话放在同一学习流程中。若具备访问资格，可先选一道已核对答案的题，记录自己的初次解法、工具给的提示，再独立做一道同类题；用这份作答记录判断它是否适合自己，不以产品宣传或使用规模代替学习效果证据。
 
-#### 2. **Gemini Notebook（原 NotebookLM，2026-07 更名）/ AI 笔记系统**
-- **核心卖点：** 把资料库变成可提问、可总结、可对照的学习空间
-- **特色功能：** 基于你上传的材料回答问题、生成摘要、整理大纲、辅助复盘
-- **适用场景：** 读书、论文、课程、访谈资料和项目文档学习
+#### 2. **Gemini Notebook（原 NotebookLM，2026-07 更名）/ AI 研究与笔记工具**
+- **核心定位：** 官方定位为“AI 研究工具与思考伙伴”：基于你上传的来源回答问题、生成摘要、整理思路，回答附带行内引用。它被设计为优先依据来源作答，来源之外的问题不保证有答案；引用和摘要仍需对照原文核对，不能把“有引用”直接当成“已正确”。
+- **官方支持页列出的能力与边界：** 来源支持 PDF、Word、Markdown、ePub、Google 文档、幻灯片、表格、音频、图片、网页和公开 YouTube 视频等；单个来源最多 50 万词或 200MB，免费用户每个笔记本最多 50 个来源。用量按计算资源计配额，每 5 小时刷新直至周上限，订阅可获得更高额度；各笔记本相互独立，不能跨笔记本引用资料。额度与功能可能调整，以官方当前说明为准。
+- **学习场景中的角色：** 读书、论文、课程、访谈资料和项目文档的“可提问资料库”。先让它就某一节生成摘要和问题，自己闭卷作答后再对照来源订正；音频概览、思维导图等输出只作为复习入口，不代替主动回忆。
+- **读者试用动作：** 选一份你已经读过的材料建立笔记本，请它针对其中一节生成摘要和 5 个问题；先对照原文核对摘要是否有编造或遗漏，再闭卷作答并评分。保存这份核对记录，作为判断它是否适合你的证据；生成速度和功能数量不作为学习效果的证据。
 
 #### 3. **Quizlet：Study Guides 与 AI 学习工具**
 - **核心用途：** 把自己的课程材料转成可核对的学习提纲和抽认卡，减少手工整理。
@@ -519,6 +520,8 @@ AI 的角色: 诊断 / 解释 / 出题 / 批改 / 追问 / 项目拆解 / 复盘
 ## 参考与延伸阅读
 
 - Quizlet：[AI-Powered Study Tools](https://quizlet.com/features/ai-study-tools)、[Studying with Study Guides](https://help.quizlet.com/hc/en-us/articles/18312306436365-Studying-with-Study-Guides)、[Studying on Quizlet](https://help.quizlet.com/hc/en-us/articles/360030841732-Studying-on-Quizlet)。用于核对 3.3 的材料输入、Study Guides 与 Practice Tests 功能区分及订阅/有限免费访问说明。本次直连返回 403，依据为搜索引擎返回的官方页面摘录，未读取完整正文或登录实测；实际输入限制、额度与处理时间仍需在产品中确认。（访问日期：2026-10-26）
+
+- Gemini Notebook（原 NotebookLM）：[官方主页](https://notebook.google/)、[Learn about Gemini Notebook](https://support.google.com/gemininotebook/answer/16164461)、[Add or discover new sources](https://support.google.com/gemininotebook/answer/16215270)、[Manage your usage limits](https://support.google.com/gemininotebook/answer/17670842)。用于核对 3.3 条目 2 的产品定位（AI 研究工具与思考伙伴、行内引用）、来源类型与上限（50 万词/200MB/免费 50 来源）、配额口径（按计算资源计、每 5 小时刷新）；配额与功能可能调整，订阅档位额度差异见用量说明页。产品已于 2026-07 更名，旧域名 notebooklm.google 仍可访问。（访问日期：2026-10-28）
 
 - Khan Academy：[Khanmigo for learners](https://www.khanmigo.ai/learners)。功能说明与 FAQ 用于核对 3.3 的课程辅导、写作和编程反馈，以及个人学习者、家长和学校接入条件；产品说明不作为学习效果或市场部署排名的证据。（访问日期：2026-10-26）
 
