@@ -708,7 +708,7 @@ AI 参与环节：
 
 - [Microsoft Work Trend Index](https://www.microsoft.com/en-us/worklab/work-trend-index/)：观察 AI 在组织协作、知识工作和 Agent 应用中的趋势。（访问日期：2026-07-23）
 - [Deloitte《State of AI in the Enterprise》](https://www.deloitte.com/us/en/what-we-do/capabilities/applied-artificial-intelligence/content/state-of-generative-ai-in-enterprise.html)：观察企业从试点到规模化采用时遇到的组织和治理问题。（访问日期：2026-07-23）
-- [McKinsey AI 与组织研究](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)：观察 AI 价值创造、组织重构、信任与治理成熟度。（访问日期：2026-07-23）
+- [McKinsey《The State of AI》年度调查](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)：观察 AI 价值创造、组织重构、信任与治理成熟度（当前页面为最新年度版，历年版可从页内 Previous research 进入）。（访问日期：2026-10-28）
 - [Stanford HAI AI Index](https://hai.stanford.edu/ai-index) / [Stanford SALT Lab Future of Work](https://futureofwork.saltlab.stanford.edu/)：观察 AI 指标、工作任务基准和 Agent 对真实职业任务的影响。（访问日期：2026-07-23）
 - [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) / [Generative AI Profile](https://airc.nist.gov/technical-reports/)：建立风险识别、治理、测量和管理框架。（访问日期：2026-07-23）
 - [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) / [Gen AI Security Project](https://genai.owasp.org/)：跟踪提示注入、敏感信息泄露、过度代理、工具误用等安全风险。（访问日期：2026-07-23）

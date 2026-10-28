@@ -4,9 +4,9 @@
 
 ## 4.1 效率真相：差距不在“有没有用 AI”，而在“工作流有没有重构”
 
-过去两年，AI 工具已经从“尝鲜工具”变成了很多程序员的日常基础设施。McKinsey 的 2025 年 AI 调查强调：企业并不缺 AI 投入，真正稀缺的是把 AI 嵌入流程、重构组织工作方式的能力。Stanford AI Index 2025 也指出，越来越多研究显示 AI 能提升生产力，并且在不少任务上缩小技能差距。
+过去两年，AI 工具已经从“尝鲜工具”变成了很多程序员的日常基础设施。McKinsey 的 2025 年 AI 调查（105 个国家/地区、1993 家机构）显示：88% 的企业已在至少一个业务职能常态化使用 AI（上一轮为 78%），62% 至少在试验 AI Agent，但仅约三分之一开始规模化落地——企业并不缺 AI 投入，真正稀缺的是把 AI 嵌入流程、重构组织工作方式的能力，高绩效企业对工作流做根本性重构的比例约为其他企业的三倍。Stanford AI Index 2025 也指出，越来越多研究显示 AI 能提升生产力，并且在不少任务上缩小技能差距。
 
-对程序员来说，这个变化尤其明显。GitHub Octoverse 2025 提到，AI、Agent 和类型化语言正在推动软件开发生态发生十年来最大的变化之一；很多新开发者几乎是一开始就带着 Copilot、Cursor、Claude Code 这类工具进入编程世界。
+对程序员来说，这个变化尤其明显。GitHub Octoverse 2025 提到，AI、Agent 和类型化语言正在推动软件开发生态发生十年来最显著的语言版图变化之一（TypeScript 已在 2025 年超越 JavaScript 和 Python 成为第一大语言）；很多新开发者几乎是一开始就带着 Copilot、Cursor、Claude Code 这类工具进入编程世界。
 
 但这里有一个误区：
 
@@ -25,8 +25,8 @@
 2026 年的一个重要变化是：AI 效率不再只是“我个人会不会用提示词”，而是进入了更系统的阶段。
 
 - Microsoft 2026 Work Trend Index 以 Microsoft 365 匿名生产力信号和 10 个国家约 2 万名使用 AI 的员工调查为基础，强调了 **Agents、human agency（人的主导权）与组织机会**。这说明 AI 已经从“帮我写一段话”进入“参与工作流、影响团队协作”的阶段。
-- HBR 2026 年关于高水平 AI 用户的研究指出，优秀用户的差异不在于“问得更多”，而在于能清晰定义问题、引导模型推理、批判性评估输出，并把 AI 用在合适的工作情境里。
-- Stanford SALT Lab 2026 年围绕 Future of Work with AI Agents / JobBench 的工作，把真实职业任务、可委托程度和人的参与层级纳入研究，提醒我们：不是所有任务都应该自动化，关键是判断哪些任务适合交给 Agent，哪些必须保留人工判断。
+- HBR 2026 年关于高水平 AI 用户的研究（与 KPMG 合作，8 个月内观察 2500 名员工的 LLM 真实使用）指出，优秀用户的差异不在于“问得更多”，而在于：对 AI 的用法更进取（ambitious）、把它当作推理伙伴而非问答机器、委托任务时给出清晰目标、把 AI 当通用认知工具而不仅是效率工具。
+- Stanford SALT Lab 的 Future of Work with AI Agents 项目（WORKBank：1500 名工人、104 个职业、844 项职业任务）把真实职业任务、可委托程度和人的参与层级纳入研究，并据工人意愿与 AI 能力把任务划入绿区/红区/研发机会区/低优先区四类——例如 46.1% 的任务上工人对 Agent 自动化持积极态度，41% 的 Y Combinator 公司-任务映射却集中在低优先区与红区。这提醒我们：不是所有任务都应该自动化，关键是判断哪些任务适合交给 Agent，哪些必须保留人工判断。
 
 这些资料的共同价值，不是给出一个永远有效的工具榜单，而是把讨论从“谁的模型更强”拉回到“人在什么环节保留判断、Agent 在什么边界内执行、结果如何被验证”。读本章时，也请把下面所有模板都当成工作流设计方法，而不是某个品牌工具的购买建议。
 
@@ -227,7 +227,7 @@ Multi-Agent 适合：
 
 ### 2026 补充：把 Agent 当“可授权同事”，而不是“更聪明的聊天框”
 
-2026 年关于工作场景 AI 的讨论有一个明显转向：重点不再只是“模型能不能回答”，而是“Agent 能不能在真实流程里安全执行”。Microsoft 2026 Work Trend Index 把 Agent 与 human agency 放在一起讨论，核心启发是：越是自动化执行，越需要清晰的人类授权、边界和反馈机制。Stanford HAI 对 2026 年 AI 趋势的预测也提醒：生产力提升往往先出现在编程、客服、流程处理等目标明确、反馈可验证的场景，而不是自动平均覆盖所有岗位。
+2026 年关于工作场景 AI 的讨论有一个明显转向：重点不再只是“模型能不能回答”，而是“Agent 能不能在真实流程里安全执行”。Microsoft 2026 Work Trend Index 把 Agent 与 human agency 放在一起讨论，核心启发是：越是自动化执行，越需要清晰的人类授权、边界和反馈机制。Stanford HAI 对 2026 年 AI 趋势的预测（James Landay）也提醒：不少企业会发现 AI 尚未带来普遍的生产力提升，收益先出现在编程、客服这类目标明确、反馈可验证的特定领域，而不是自动平均覆盖所有岗位。
 
 对个人工作者来说，这意味着你需要把 Agent 分成三种授权级别：
 
@@ -678,11 +678,11 @@ AI 工具更新极快，但你的工作流不能每天被新工具打断。建�
 
 ## 4.10 本章参考与延伸阅读
 
-- McKinsey, [*The State of AI: Global Survey 2025*](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)：强调企业从试点走向规模化时，流程重构和组织治理比单点工具采用更关键。（访问日期：2026-07-23）
-- Microsoft WorkLab, [*2026 Work Trend Index: Agents, Human Agency, and the Opportunity for Every Organization*](https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization)：关注 Agent、人的主导权和组织 AI 落地。（访问日期：2026-07-23）
-- Stanford HAI, [*Stanford AI Experts Predict What Will Happen in 2026*](https://hai.stanford.edu/news/stanford-ai-experts-predict-what-will-happen-in-2026)：提醒企业 AI 生产力提升往往集中在编程、特定流程等可验证场景，而不是所有岗位自动普遍跃迁。（访问日期：2026-07-23）
-- Harvard Business Review, [*What the Best AI Users Do Differently—and How to Level Up All of Your Employees*](https://hbr.org/2026/03/what-the-best-ai-users-do-differently-and-how-to-level-up-all-of-your-employees)：强调高水平 AI 使用者在问题框定、推理引导、批判性评估上的差异。（访问日期：2026-07-23）
-- Stanford SALT Lab, [*Future of Work with AI Agents / JobBench / WORKBank*](https://futureofwork.saltlab.stanford.edu/)：从真实职业任务和人的参与层级研究 AI Agent 的可委托边界。（访问日期：2026-07-23）
+- McKinsey, [*The State of AI in 2025: Agents, Innovation, and Transformation*](https://www.mckinsey.com.cn/2025%E9%BA%A6%E8%82%AF%E9%94%A1ai%E5%BA%94%E7%94%A8%E7%8E%B0%E7%8A%B6%E8%B0%83%E7%A0%94%EF%BC%9A%E4%BB%856%E4%BC%81%E4%B8%9A%E6%88%90%E4%B8%BA%E9%AB%98%E7%BB%A9%E6%95%88%E8%B5%A2%E5%AE%B6%EF%BC%8C)（官方中文发布页）：105 个国家/地区、1993 家机构的全球调查：88% 企业至少在一个职能常态化使用 AI（上年 78%）、62% 至少在试验 AI Agent、仅约三分之一开始规模化，高绩效企业工作流根本性重构比例约为其他企业三倍。（访问日期：2026-10-28）
+- Microsoft WorkLab, [*2026 Work Trend Index: Agents, Human Agency, and the Opportunity for Every Organization*](https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization)：以 10 国约 2 万名 AI 用户调查为基础，讨论 Agent、人的主导权和组织 AI 落地。（访问日期：2026-10-27）
+- Stanford HAI, [*Stanford AI Experts Predict What Will Happen in 2026*](https://hai.stanford.edu/news/stanford-ai-experts-predict-what-will-happen-in-2026)：Landay 预测：更多企业会报告 AI 尚未带来普遍生产力提升，收益集中在编程、客服等特定领域；还会听到大量失败的 AI 项目。（访问日期：2026-10-28）
+- Harvard Business Review, [*What the Best AI Users Do Differently—and How to Level Up All of Your Employees*](https://hbr.org/2026/03/what-the-best-ai-users-do-differently-and-how-to-level-up-all-of-your-employees)：与 KPMG 合作、8 个月观察 2500 名员工 LLM 使用的研究：高水平用户对 AI 用法更进取、把它当推理伙伴、委托时给清晰目标、当作通用认知工具。（访问日期：2026-10-28，正文付费墙，依据官方摘要）
+- Stanford SALT Lab, [*Future of Work with AI Agents / JobBench / WORKBank*](https://futureofwork.saltlab.stanford.edu/)：1500 名工人、104 个职业、844 项任务的审计数据库与四区分类（绿区/红区/研发机会/低优先），研究 AI Agent 的可委托边界与人的参与层级。（访问日期：2026-10-28）
 - [GitHub Octoverse](https://octoverse.github.com/)：观察 AI 编程工具在开发者生态中的采用趋势。（访问日期：2026-07-23）
 - Stanford HAI, [*AI Index Report 2026*](https://hai.stanford.edu/ai-index)：跟踪模型能力、Agentic systems、技术性能与产业采用趋势。（访问日期：2026-07-23）
 
