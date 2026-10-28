@@ -563,7 +563,7 @@ python3 ai-personal-growth/resources/creative.py check ./creative-out/video-agen
 |---|---|---|
 | 简报字段留空或写“待定” | 拒绝 | 占位值不是约束 |
 | 目标用户写“所有人” | 拒绝 | 没有受众的简报无法验收 |
-| 方向超过 3 个，或方向编号重复 | 拒绝 | 对应 5.7 的 WIP 限制与 5.9 的方向上限 |
+| 方向超过 3 个，或方向编号重复 | 拒绝 | 对应 5.6 的方向上限与 5.7 的 WIP 限制 |
 | 没有选出方向，或选了列表里没有的编号 | 拒绝 | “选了”必须可核对 |
 | 适用条件、最大风险、保留或淘汰理由缺一项 | 拒绝 | 对应 5.4 的证据链，不接受只留最终输出 |
 | 风险结论为空或写了表外的风险项 | 拒绝 | 风险项必须与 `--risk-check` 登记的一致 |
@@ -572,7 +572,7 @@ python3 ai-personal-growth/resources/creative.py check ./creative-out/video-agen
 
 工具不替你判断作品好不好、方向该选哪个、能不能发布；它只把你已经写下的东西核对一遍，把没写下的挡住。
 
-下面是一次真实运行的输出。空项目被拒绝的 28 条提示说明它检查的正是上面这些点：
+下面是一次真实运行输出的摘录（完整输出共 28 条提示：九个简报字段、三个方向各自的适用条件/最大风险/理由/评分、选中方向和三项风险结论与依据各算一条）。空项目被拒绝的 28 条提示说明它检查的正是上面这些点：
 
 ```text
 $ python3 ai-personal-growth/resources/creative.py check ./creative-out/video-agent-intro
