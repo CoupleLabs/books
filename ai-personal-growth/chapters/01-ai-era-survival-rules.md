@@ -6,8 +6,8 @@
 
 先看几个已经发生的事实：
 
-- 麦肯锡 2025 年全球 AI 调查显示，企业使用 AI 已经从“试试看”进入“重构工作流”的阶段，真正拉开差距的不是有没有接入模型，而是有没有围绕 AI 重新设计流程。
-- Stanford AI Index 2025 报告指出，越来越多研究确认 AI 能提升生产力，并且在不少任务上会缩小新手与熟手之间的技能差距。
+- 麦肯锡 2025 年全球 AI 调查（覆盖 105 个国家/地区的 1993 家机构）显示：88% 的企业已在至少一个业务职能中常态化使用 AI（上一轮调查为 78%），但只有约三分之一开始推进规模化落地；真正拉开差距的不是有没有接入模型，而是有没有围绕 AI 重新设计流程——高绩效企业对具体工作流做根本性重构的比例，是其他企业的三倍。
+- Stanford AI Index 2025 报告指出，越来越多研究确认 AI 能提升生产力，并且在多数情况下会缩小新手与熟手之间的技能差距；同期企业侧采用也在加速——78% 的受访组织在 2024 年使用了 AI（2023 年为 55%）。
 - GitHub Octoverse 2025 显示，AI 正在深刻改变开发者生态：过去一年有超过 3600 万名新开发者加入 GitHub（平均每秒超过 1 位），其中约 80% 在注册第一周内就使用了 Copilot；2025 年 8 月，TypeScript 首次超过 Python 和 JavaScript 成为 GitHub 上最常用的语言，报告称之为十多年来最显著的语言格局变化，并认为类型化语言的上升与 AI 辅助编码对可靠性的要求直接相关。
 
 这不是一场遥远的未来——这就是你的现在。真正的问题不再是“AI 会不会进入你的工作”，而是“你准备用 AI 重构哪一部分工作”。
@@ -313,6 +313,8 @@ AI 时代最危险的不是你不会某个工具，而是你不知道自己的�
 - Deloitte, *2026 Global Software Industry Outlook*：关于软件行业、AI-first 产品和 Agentic AI 对行业竞争的影响。[链接](https://www.deloitte.com/us/en/insights/industry/technology/technology-media-telecom-outlooks/software-industry-outlook.html)（访问日期：2026-07-23）
 - World Economic Forum, *Future of Jobs Report 2025*：关于 AI、数字技能和劳动力转型的宏观趋势。[链接](https://www.weforum.org/publications/the-future-of-jobs-report-2025/)（访问日期：2026-07-23）
 - GitHub, *Octoverse 2025*：关于新开发者增长、Copilot 早期采用和 TypeScript 成为最常用语言的年度生态报告。[链接](https://octoverse.github.com/)（访问日期：2026-10-27）
+- McKinsey, *2025 AI 应用现状调研*（The State of AI in 2025）：88% 企业至少在一个职能常态化使用 AI、仅约三分之一规模化落地、高绩效企业工作流重构比例为其他企业三倍的全球调查（105 个国家/地区、1993 家机构）。[链接](https://www.mckinsey.com.cn/2025%E9%BA%A6%E8%82%AF%E9%94%A1ai%E5%BA%94%E7%94%A8%E7%8E%B0%E7%8A%B6%E8%B0%83%E7%A0%94%EF%BC%9A%E4%BB%856%E4%BC%81%E4%B8%9A%E6%88%90%E4%B8%BA%E9%AB%98%E7%BB%A9%E6%95%88%E8%B5%A2%E5%AE%B6%EF%BC%8C)（访问日期：2026-10-27）
+- Stanford HAI, *AI Index Report 2025*：企业 AI 使用率（78%，上年 55%）与“AI 提升生产力、多数情况下缩小技能差距”研究结论的年度数据报告。[链接](https://hai.stanford.edu/ai-index/2025-ai-index-report)（访问日期：2026-10-27）
 - Stanford HAI, *AI Index Report 2026*：关于 AI 能力、采用率、经济影响和社会影响的年度数据报告。[链接](https://hai.stanford.edu/ai-index)（访问日期：2026-07-23）
 
 ---
