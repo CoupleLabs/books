@@ -137,6 +137,31 @@ class RedlineRecordTests(unittest.TestCase):
         errors, _ = tool.check_project(directory)
         self.assertEqual(errors, [])
 
+    def test_check_rejects_madeup_category_mixed_with_declared(self):
+        # 9.10/A.18/模板三处口径均为"不要自造类别"：混入自造类别必须整条拒绝，
+        # 不能因为含一个合法类别就放行。
+        directory = self.created()
+        fill_valid_record(directory)
+        record = directory / tool.RECORD_FILE
+        text = record.read_text(encoding="utf-8").replace(
+            "- 触发红线：隐私 / 权限", "- 触发红线：隐私 / 玄学风险"
+        )
+        record.write_text(text, encoding="utf-8")
+        errors, _ = tool.check_project(directory)
+        self.assertTrue(any("触发红线" in e and "七类" in e for e in errors))
+
+    def test_check_accepts_annotated_category(self):
+        # 允许"隐私（客户数据）"这类带括注的写法：单项只要包含七类之一即可。
+        directory = self.created()
+        fill_valid_record(directory)
+        record = directory / tool.RECORD_FILE
+        text = record.read_text(encoding="utf-8").replace(
+            "- 触发红线：隐私 / 权限", "- 触发红线：隐私（客户数据） / 生产安全"
+        )
+        record.write_text(text, encoding="utf-8")
+        errors, _ = tool.check_project(directory)
+        self.assertEqual(errors, [])
+
     def test_check_rejects_watch_and_wait_next_command(self):
         directory = self.created()
         fill_valid_record(directory)

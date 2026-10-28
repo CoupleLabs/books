@@ -13,7 +13,10 @@ artefact, so this attachment supplies one.
 9.10/A.18 template. `check` refuses a record that is missing fields, still
 on placeholders, or whose 触发红线 line does not carry one of the seven
 declared categories verbatim (事实 / 隐私 / 权限 / 版权 / 高影响决策 /
-生产安全 / 能力外包). It warns when 已暴露材料 was left at the bare
+生产安全 / 能力外包) in every slash-separated entry: mixing a made-up
+category into an otherwise valid line (e.g. 隐私 / 玄学风险) is rejected
+just like a fully undeclared line, matching the template's "不要自造类别".
+It warns when 已暴露材料 was left at the bare
 "无敏感信息" default instead of naming what was actually checked.
 
 Fail-closed by design: a fresh record fails with every field named, exactly
@@ -159,8 +162,12 @@ def check_record(text: str) -> tuple[list[str], list[str]]:
 
     redline = values.get(REDLINE_FIELD, "")
     if redline and redline.lower() not in PLACEHOLDERS:
-        matched = [c for c in REDLINE_CATEGORIES if c in redline]
-        if not matched:
+        # 模板口径是"按实际勾写，可多写，不要自造类别"：按"/"拆成单项后，
+        # 每一项都必须落到七类之一（允许"隐私（客户数据）"这类带括注的写法），
+        # 混入任何自造类别（如"隐私 / 玄学风险"）都整条拒绝。
+        entries = [e.strip() for e in redline.split("/")]
+        bad = [e for e in entries if e and not any(c in e for c in REDLINE_CATEGORIES)]
+        if bad or not entries:
             errors.append(
                 f"{RECORD_FILE} 触发红线必须从七类中勾写（{' / '.join(REDLINE_CATEGORIES)}）：{redline!r}"
             )
