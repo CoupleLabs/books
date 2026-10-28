@@ -65,6 +65,10 @@ GROWTH_REGRESSION: list[tuple[str, list[str]]] = [
         "growth PR acceptance tool regression",
         [sys.executable, str(SCRIPT_DIR / "test_growth_pr_acceptance_tool.py")],
     ),
+    (
+        "growth red-line record tool regression",
+        [sys.executable, str(SCRIPT_DIR / "test_growth_redline_record_tool.py")],
+    ),
 ]
 GROWTH_CHECKS: list[tuple[str, list[str]]] = [
     (
