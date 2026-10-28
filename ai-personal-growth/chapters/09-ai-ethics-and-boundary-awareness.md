@@ -558,11 +558,11 @@ AI 不可以做：编造事实、越权访问、直接发布、直接影响他�
 ## 参考与延伸阅读
 
 - European Commission, [*Timeline for the Implementation of the EU AI Act*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act)：欧盟官方实施时间线，说明 AI Act 分阶段适用：多数规则 2026-08-02 生效并启动执法，Annex III 高风险规则 2027-12 适用，完整滚动实施至 2028-08-02（含 Digital Omnibus on AI 修正）。（访问日期：2026-10-28）
-- European Commission, [*AI Act / Regulatory framework for AI*](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)：欧盟对风险分级、透明度义务和高风险系统义务的官方说明。（访问日期：2026-07-23）
+- European Commission, [*AI Act / Regulatory framework for AI*](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)：欧盟对 AI Act 的官方政策页：四级风险分级（不可接受/高/透明度/最小），九项禁止实践（第 9 项 AI 裸体化应用随 AI Omnibus 于 2026-12 生效），高风险系统义务自 2027-12-02 起适用，透明度规则 2026-08 生效。（访问日期：2026-10-28）
 - NIST, [*Artificial Intelligence Risk Management Framework (AI RMF 1.0)*](https://www.nist.gov/itl/ai-risk-management-framework)：Govern、Map、Measure、Manage 四个核心功能，用于系统性管理 AI 风险；官方页面注明 AI RMF 1.0 正随白宫 AI 行动计划修订中。（访问日期：2026-10-28）
 - NIST AI Resource Center, [*Generative AI Profile / NIST AI 600-1*](https://airc.nist.gov/technical-reports/)：针对生成式 AI 的风险画像，关注幻觉、数据隐私、知识产权、信息安全、第三方集成等风险。（访问日期：2026-10-28）
 - OWASP, [*Top 10 for Large Language Model Applications*](https://owasp.org/projects/top-10-for-large-language-model-applications)：大模型应用安全风险清单，包括提示词注入、敏感信息泄露、供应链风险、不当输出处理、过度代理能力等；项目页面已规范化至 owasp.org/projects/ 路径（原 www-project 路径 308 永久重定向）。（访问日期：2026-10-28）
 - OWASP Gen AI Security Project, [*LLM Top 10*](https://genai.owasp.org/llm-top-10/)：持续更新的大模型风险与缓解建议入口，现以 LLMRisks 条目库形式维护 2025 版清单；2026 版已于 2026-08-03 发布，映射 NIST、MITRE ATLAS、CWE 与 OWASP Agentic Top 10。（访问日期：2026-10-28）
-- Harvard University, [*Generative AI Guidelines*](https://huit.harvard.edu/ai/guidelines)：围绕信息安全、数据隐私、合规、版权和学术诚信制定的生成式 AI 使用指引，可作为组织规则设计参考。（访问日期：2026-07-23）
+- Harvard University, [*Generative AI Guidelines*](https://huit.harvard.edu/ai/guidelines)：围绕信息安全、数据隐私、合规、版权和学术诚信制定的生成式 AI 使用指引；核心实操规则包括：机密数据（Level 2 及以上）不得输入公开生成式 AI 工具、发布含 AI 生成内容的材料前须人工复核、AI 会议助手默认不得用于会议（除经审批并具合同保护的工具），可作为组织规则设计参考。（访问日期：2026-10-28）
 
 本章引用的行业研究与安全框架，多数也收录在附录 A.19 的公开资料源清单里，适合每月集中更新一次。
