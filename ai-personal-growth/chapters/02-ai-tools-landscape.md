@@ -20,7 +20,7 @@
 
 2026 年的 AI 工具出现了三个明显变化:
 
-1. **从单次问答走向 Agent 执行**:GitHub Copilot coding agent、Claude Code 等工具已经不只是补全代码,而是可以理解仓库、修改多文件、运行测试、提交变更。Microsoft 2026 Work Trend Index 也把"Agent 与人的协作"作为 AI 工作变化的核心主题。
+1. **从单次问答走向 Agent 执行**:GitHub Copilot coding agent、Claude Code 等工具已经不只是补全代码,而是可以理解仓库、修改多文件、运行测试、提交变更。Microsoft 2026 Work Trend Index(基于 10 国 20,000 名 AI 用户的调查)也把"Agent 与人的协作"作为 AI 工作变化的核心主题:Microsoft 365 中的活跃 Agent 数量一年内增长 15 倍,在大型企业中达到 18 倍。
 2. **从单模态走向多模态生产**:Sora 2、Google Veo 3/3.1、Runway、Kling 等视频模型让文字、图片、视频、音频和剪辑流程越来越接近一个整体系统。工具选择不再只是"生成一张图",而是"完成一条可发布内容"。
 3. **从工具能力走向组织工作流**:真正值钱的不是你收藏了多少工具,而是你能否把模型、搜索、文档、代码、自动化、权限和验证串成稳定流程。
 
@@ -349,13 +349,13 @@ Agent 工具和普通聊天工具最大的区别是:它不只给建议,还可能
 
 ## 参考与延伸阅读
 
-- [Microsoft WorkLab：2026 Work Trend Index Annual Report, *Agents, human agency, and the opportunity for every organization*（2026-05-05）](https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization)（访问日期：2026-07-23）
-- [Google Cloud：*AI agent trends 2026 report*](https://cloud.google.com/resources/content/ai-agent-trends-2026)（访问日期：2026-07-23）
-- [GitHub Blog：*What's new with GitHub Copilot coding agent*](https://github.blog/ai-and-ml/github-copilot/whats-new-with-github-copilot-coding-agent/)（包含模型选择、自审查、安全扫描、自定义 Agent、CLI handoff 等能力说明）（访问日期：2026-07-23）
+- [Microsoft WorkLab：2026 Work Trend Index Annual Report, *Agents, human agency, and the opportunity for every organization*（2026-05-05）](https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization)（访问日期：2026-10-27）
+- [Google Cloud：*AI agent trends 2026 report*](https://cloud.google.com/resources/content/ai-agent-trends-2026)（访问日期：2026-10-27）
+- [GitHub Blog：*What's new with GitHub Copilot coding agent*](https://github.blog/ai-and-ml/github-copilot/whats-new-with-github-copilot-coding-agent/)（包含模型选择、自审查、安全扫描、自定义 Agent、CLI handoff 等能力说明）（访问日期：2026-10-27）
 - [GitHub Changelog：*Configure Copilot coding agent's validation tools*（2026-03-18）](https://github.blog/changelog/2026-03-18-configure-copilot-coding-agents-validation-tools/)（说明自动运行测试、linter、安全与质量工具）（访问日期：2026-07-23）
 - [Anthropic Docs：*Claude Code overview*](https://docs.anthropic.com/en/docs/claude-code/overview)（访问日期：2026-07-23）
 - [OpenAI：*Sora 2 is here*（2026）](https://openai.com/index/sora-2/)（视频与音频生成模型更新）（访问日期：2026-07-23）
-- [Google DeepMind：*Veo*](https://deepmind.google/models/veo/)（Veo 3/3.1 视频生成、原生音频与扩展控制）（访问日期：2026-07-23）
+- [Google DeepMind：*Veo*](https://deepmind.google/models/veo/)（Veo 3/3.1 视频生成、原生音频与扩展控制）（访问日期：2026-10-27）
 
 ---
 
