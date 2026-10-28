@@ -90,7 +90,7 @@ AI 会压低很多执行型技能的价格，但会放大那些负责“选问�
 - **岗位被重塑的速度快于岗位消失的速度**：BCG Henderson Institute 基于 1.65 亿个美国岗位的微观建模估算，未来两三年内 50%–55% 的岗位会被 AI 重塑（任务结构大变、岗位保留），而面临整体替代的岗位在更长周期内约为 10%–15%。对个人来说，重点不是守住旧任务，而是主动迁移到更高价值的任务层。
 - **AI-first development 正在进入软件行业主航道**：Deloitte 2026 全球软件行业展望判断，2026 年 AI Agent 采用与转向 AI-first 产品会加剧竞争、重塑运营——主要玩家从"给产品加 AI 功能"走向"AI-first 工程与产品设计"。程序员的竞争维度会从"我会不会写代码"扩展为"我能不能设计、验证、维护一套由 AI 参与的交付链路"。
 - **Agent 使用快于治理成熟**：Deloitte 2026 年 4 月 multicountry 调查显示，仅 21% 的企业表示已有成熟的治理机制来管理 agentic AI 风险——Agent 采用快于护栏建设是普遍状态。个人职业优势不只是效率高，还包括知道什么时候不能自动化、什么时候必须审批、什么时候需要回滚。
-- **复合型技能继续升值**：世界经济论坛 Future of Jobs Report 2025 把 AI 与大数据、网络与网络安全、技术素养列为到 2030 年增长最快的技能前三名（报告口径为技能需求净增长），分析思维、创造性思维、韧性、领导力和社会影响力同样位居增长前十。技术能力越容易被工具放大，人类的判断、协作和责任越重要。
+- **复合型技能继续升值**：世界经济论坛 Future of Jobs Report 2025（调查 1,000 余名雇主、覆盖 55 个经济体 22 个产业簇、合计代表 1,400 万名员工）把 AI 与大数据、网络与网络安全、技术素养列为到 2030 年增长最快的技能前三名，创造性思维、韧性/灵活性/敏捷、好奇心与终身学习同样在增长名单前列；分析思维则仍是 2025 年雇主最看重的核心技能（七成雇主视为必备），其后是韧性与领导力和社会影响力。报告同时估算，2025–2030 年结构性岗位变革相当于今日岗位总量的 22%：新增约 1.7 亿个岗位、消失约 9,200 万个，净增约 7,800 万。技术能力越容易被工具放大，人类的判断、协作和责任越重要。
 
 因此，2026 年以后更实用的职业定位，不是“我是前端/后端/测试/产品/运营”，而是下面这种表达：
 
@@ -401,7 +401,7 @@ AI 时代的职业规划，不是寻找一个永远安全的岗位，而是建�
 - BCG Henderson Institute：[AI Will Reshape More Jobs Than It Replaces](https://www.bcg.com/publications/2026/ai-will-reshape-more-jobs-than-it-replaces)：基于约 1.65 亿个美国岗位的微观建模，估算未来两三年内 50%–55% 的岗位会被 AI 重塑（岗位保留但任务结构大变），更长周期内面临整体替代的约为 10%–15%。本轮官网正文被 bot-block，数字经官网索引摘录（Key Takeaways 原文）、BCG 官方社交媒体帖与 CBS 新闻采访三方交叉确认。（访问日期：2026-10-27）
 - Deloitte：[2026 Global Software Industry Outlook](https://www.deloitte.com/us/en/insights/industry/technology/technology-media-telecom-outlooks/software-industry-outlook.html)：判断 2026 年 AI Agent 采用与转向 AI-first 产品会加剧软件行业竞争、重塑运营。（访问日期：2026-10-27）
 - Deloitte：[2026 State of AI in the Enterprise / Agentic AI guardrails](https://www.deloitte.com/us/en/insights/topics/emerging-technologies/ai-agents-scaling-faster.html)：multicountry 调查显示仅 21% 的企业已有成熟治理机制管理 agentic AI 风险——Agent 采用快于护栏建设。（访问日期：2026-10-27）
-- [World Economic Forum Future of Jobs Report 2025](https://www.weforum.org/publications/the-future-of-jobs-report-2025/)：用于对照宏观岗位变化、技能需求和再培训方向。（访问日期：2026-07-23）
+- [World Economic Forum Future of Jobs Report 2025](https://www.weforum.org/publications/the-future-of-jobs-report-2025/)：基于 1,000 余名全球雇主的年度调查（2025-01-07 发布）。到 2030 年增长最快技能前三为 AI 与大数据、网络与网络安全、技术素养；结构性变革新增约 1.7 亿岗位、消失约 9,200 万、净增约 7,800 万；86% 雇主预期 AI 与信息处理技术将变革其业务。用于对照宏观岗位变化、技能需求和再培训方向。（访问日期：2026-10-28）
 - [Stanford AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report)：追踪 AI 技术、产业、政策和人才数据的年度基准。（访问日期：2026-07-23）
 
 **下一章预告**：第九章「AI 伦理与边界意识」——我们会讨论在使用 AI 的过程中，哪些事可以做，哪些事必须谨慎，如何避免效率提升背后的隐性风险。

@@ -685,7 +685,7 @@ AI 时代确实给程序员带来了更多副业机会，但机会不等于捷�
 - [YC Startup Library](https://www.ycombinator.com/library)：虽然面向创业公司，但其中关于用户访谈、MVP、定价和分发的原则同样适合副业项目。（访问日期：2026-10-28）
 - [Courtland Allen 的 Indie Hackers 访谈](https://www.indiehackers.com/interviews)：适合学习独立开发者如何从小问题、小产品、小收入开始积累。（访问日期：2026-07-23）
 - Deloitte, [*The State of AI in the Enterprise 2026*](https://www.deloitte.com/us/en/what-we-do/capabilities/applied-artificial-intelligence/content/state-of-generative-ai-in-enterprise.html)：Deloitte AI Institute 出品，2026 年版报告跟踪 2025 全年的 AI 投资、采用与业务影响；用于观察企业 AI 采用从试点走向规模化的趋势，以及“AI 项目进入生产环境”对自动化服务的影响。（访问日期：2026-10-28）
-- World Economic Forum, [*AI at Work: From Productivity Hacks to Organizational Transformation*](https://www.weforum.org/stories/2026/01/ai-at-work-insights/)（2026）：用于理解 AI 提效正在从个人技巧转向流程、治理、激励和组织设计。（访问日期：2026-07-23）
+- World Economic Forum, [*AI at Work: From Productivity Hacks to Organizational Transformation*](https://www.weforum.org/stories/2026/01/ai-at-work-insights/)（2026-01-15）：汇总 20 余家领先科技企业实践，判断 AI 效益只在重设计工作流时兑现（引用 MIT 研究：95% 停留在孤立实验的生成式 AI 项目没有正 ROI），中级岗位压力可能大于初级，信任与治理决定能否规模化。用于理解 AI 提效正在从个人技巧转向流程、治理、激励和组织设计。（访问日期：2026-10-28）
 - Anthropic, [*2026 Agentic Coding Trends Report*](https://resources.anthropic.com/2026-agentic-coding-trends-report)：开篇判断"软件开发正从写代码转向编排写代码的 Agent"；梳理八大趋势（工程角色变化、多 Agent 协同、人机协作模式、向工程团队之外扩展等），附 Rakuten、CRED、TELUS、Zapier 案例；用于理解 Agentic Coding 对程序员、原型开发、内部工具和小团队自动化服务的影响。（访问日期：2026-10-28）
 - Stanford SALT Lab, [*Future of Work with AI Agents / JobBench*](https://futureofwork.saltlab.stanford.edu/)：用于观察真实职业任务中哪些工作适合委派给 AI Agent，哪些仍需要人类监督。（访问日期：2026-07-23）
 
