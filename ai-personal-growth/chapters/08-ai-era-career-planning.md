@@ -18,7 +18,7 @@
 
 因为 AI 更常见的影响方式，不是立刻替代整个岗位，而是改变岗位内部的任务结构。一个岗位通常由很多任务组成：沟通、调研、分析、写作、设计、编码、决策、复盘、汇报。AI 不一定直接替代整个岗位，但会快速改变其中一部分任务的成本和门槛。
 
-近期公开报告也在提示类似方向：Stack Overflow 2025 开发者调查显示，51% 的职业开发者每天使用 AI 工具，但对其输出准确性持不信任态度的人（46%）多于信任的人（33%），最大的单项困扰是“AI 的方案几乎对但不完全对”（66%）——使用普遍与保持谨慎并存；GitHub Octoverse 2025 把 AI、Agent 和类型化语言列为开发生态变化的重要因素；Microsoft 2026 Work Trend Index 讨论了 Agent 进入组织流程后，人如何重新分配判断、协调和执行；BCG 2026 的就业分析则强调，许多岗位更可能被 AI 重塑，而不是简单消失。
+近期公开报告也在提示类似方向：Stack Overflow 2025 开发者调查显示，51% 的职业开发者每天使用 AI 工具，但对其输出准确性持不信任态度的人（46%）多于信任的人（33%），最大的单项困扰是“AI 的方案几乎对但不完全对”（66%）——使用普遍与保持谨慎并存；GitHub Octoverse 2025 把 AI、Agent 和类型化语言列为开发生态变化的重要因素；Microsoft 2026 Work Trend Index 讨论了 Agent 进入组织流程后，人如何重新分配判断、协调和执行；BCG Henderson Institute 的就业分析则估算，未来两三年内 50%–55% 的美国岗位会被 AI 重塑而非整岗消失——许多岗位更可能被改变任务结构，而不是简单消失。
 
 这些资料共同指向一个更稳妥的判断：AI 会改变工作的颗粒度、速度和协作方式，但职业价值仍然取决于你能否把工具用于真实问题，并对结果负责。
 
@@ -87,9 +87,9 @@ AI 会压低很多执行型技能的价格，但会放大那些负责“选问�
 
 从近期公开资料看，有几个趋势值得纳入职业规划：
 
-- **岗位被重塑的速度快于岗位消失的速度**：BCG 2026 的就业分析强调，未来两三年内大量岗位会被 AI 改变任务结构，而不是简单被整岗替代。对个人来说，重点不是守住旧任务，而是主动迁移到更高价值的任务层。
-- **AI-first development 正在进入软件行业主航道**：Deloitte 2026 软件行业展望把 AI-first development models 和 agentic AI 列为重要主题。程序员的竞争维度会从“我会不会写代码”扩展为“我能不能设计、验证、维护一套由 AI 参与的交付链路”。
-- **Agent 使用快于治理成熟**：Deloitte 2026 State of AI in the Enterprise 相关研究提到，AI Agent 的采用正在快于企业护栏建设。个人职业优势不只是效率高，还包括知道什么时候不能自动化、什么时候必须审批、什么时候需要回滚。
+- **岗位被重塑的速度快于岗位消失的速度**：BCG Henderson Institute 基于 1.65 亿个美国岗位的微观建模估算，未来两三年内 50%–55% 的岗位会被 AI 重塑（任务结构大变、岗位保留），而面临整体替代的岗位在更长周期内约为 10%–15%。对个人来说，重点不是守住旧任务，而是主动迁移到更高价值的任务层。
+- **AI-first development 正在进入软件行业主航道**：Deloitte 2026 全球软件行业展望判断，2026 年 AI Agent 采用与转向 AI-first 产品会加剧竞争、重塑运营——主要玩家从"给产品加 AI 功能"走向"AI-first 工程与产品设计"。程序员的竞争维度会从"我会不会写代码"扩展为"我能不能设计、验证、维护一套由 AI 参与的交付链路"。
+- **Agent 使用快于治理成熟**：Deloitte 2026 年 4 月 multicountry 调查显示，仅 21% 的企业表示已有成熟的治理机制来管理 agentic AI 风险——Agent 采用快于护栏建设是普遍状态。个人职业优势不只是效率高，还包括知道什么时候不能自动化、什么时候必须审批、什么时候需要回滚。
 - **复合型技能继续升值**：世界经济论坛 Future of Jobs Report 2025 把 AI 与大数据、网络与网络安全、技术素养列为到 2030 年增长最快的技能前三名（报告口径为技能需求净增长），分析思维、创造性思维、韧性、领导力和社会影响力同样位居增长前十。技术能力越容易被工具放大，人类的判断、协作和责任越重要。
 
 因此，2026 年以后更实用的职业定位，不是“我是前端/后端/测试/产品/运营”，而是下面这种表达：
@@ -398,9 +398,9 @@ AI 时代的职业规划，不是寻找一个永远安全的岗位，而是建�
 - [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025)：观察开发者技能结构、工具使用和职业流动趋势。（访问日期：2026-10-27）
 - [GitHub Octoverse 2025](https://octoverse.github.com/)：从开源协作、AI 编码和开发者生态角度观察技术能力迁移。（访问日期：2026-10-27）
 - [Microsoft 2026 Work Trend Index](https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization)：关注 Agent、组织协作和人类能动性对职业规划的影响。（访问日期：2026-07-23）
-- BCG：[AI Will Reshape More Jobs Than It Replaces](https://www.bcg.com/publications/2026/ai-will-reshape-more-jobs-than-it-replaces)：用于理解岗位重塑、任务拆分和技能再配置的趋势。（访问日期：2026-07-23）
-- Deloitte：[2026 Global Software Industry Outlook](https://www.deloitte.com/us/en/insights/industry/technology/technology-media-telecom-outlooks/software-industry-outlook.html)：观察软件行业商业模式、人才结构和平台化变化。（访问日期：2026-07-23）
-- Deloitte：[2026 State of AI in the Enterprise / Agentic AI guardrails](https://www.deloitte.com/us/en/insights/topics/emerging-technologies/ai-agents-scaling-faster.html)：理解企业采用 Agentic AI 时对治理、风险和责任边界的新要求。（访问日期：2026-07-23）
+- BCG Henderson Institute：[AI Will Reshape More Jobs Than It Replaces](https://www.bcg.com/publications/2026/ai-will-reshape-more-jobs-than-it-replaces)：基于约 1.65 亿个美国岗位的微观建模，估算未来两三年内 50%–55% 的岗位会被 AI 重塑（岗位保留但任务结构大变），更长周期内面临整体替代的约为 10%–15%。本轮官网正文被 bot-block，数字经官网索引摘录（Key Takeaways 原文）、BCG 官方社交媒体帖与 CBS 新闻采访三方交叉确认。（访问日期：2026-10-27）
+- Deloitte：[2026 Global Software Industry Outlook](https://www.deloitte.com/us/en/insights/industry/technology/technology-media-telecom-outlooks/software-industry-outlook.html)：判断 2026 年 AI Agent 采用与转向 AI-first 产品会加剧软件行业竞争、重塑运营。（访问日期：2026-10-27）
+- Deloitte：[2026 State of AI in the Enterprise / Agentic AI guardrails](https://www.deloitte.com/us/en/insights/topics/emerging-technologies/ai-agents-scaling-faster.html)：multicountry 调查显示仅 21% 的企业已有成熟治理机制管理 agentic AI 风险——Agent 采用快于护栏建设。（访问日期：2026-10-27）
 - [World Economic Forum Future of Jobs Report 2025](https://www.weforum.org/publications/the-future-of-jobs-report-2025/)：用于对照宏观岗位变化、技能需求和再培训方向。（访问日期：2026-07-23）
 - [Stanford AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report)：追踪 AI 技术、产业、政策和人才数据的年度基准。（访问日期：2026-07-23）
 
