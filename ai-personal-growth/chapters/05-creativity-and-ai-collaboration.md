@@ -10,7 +10,7 @@
 
 但真正工作一段时间后，你会发现一个尴尬事实：**AI 很容易生成“看起来不错”的东西，却不一定生成“真正有价值”的东西。**
 
-2026 年关于 AI 与创造力的研究给出了一个更准确的结论：AI 可以显著扩大创意探索空间，但效果高度依赖人的引导、判断和反思。斯坦福 2026 年关于生成式 AI 与艺术家协作的报道强调，研究方向已经从“让 AI 独立创作”转向“让 AI 更精确地增强人类创作沟通与控制”。ScienceDaily 2026 年 3 月报道的一项实验也指出，当人们看到 AI 生成的设计建议时，往往会花更多时间投入任务，产出更好的设计，并感到更参与其中。哈佛商业评论 2026 年关于 AI 与员工创造力的文章则提醒：AI 对创造力的提升并不均匀，关键变量之一是人是否具备元认知能力——也就是能不能观察、评估和调整自己的思考过程。
+2026 年关于 AI 与创造力的研究给出了一个更准确的结论：AI 可以显著扩大创意探索空间，但效果高度依赖人的引导、判断和反思。斯坦福 2026 年关于生成式 AI 与艺术家协作的报道强调，研究方向已经从“让 AI 独立创作”转向“让 AI 更精确地增强人类创作沟通与控制”——这项工作由计算机科学、认知心理学与教育学学者联合推进，并获得 Stanford HAI 的 Hoffman-Yee 研究资助，目标是让人与 AI 就视觉创作建立共享的概念基础。ScienceDaily 2026 年 3 月报道的斯旺西大学实验（800 余名参与者设计虚拟汽车，论文发表于 *ACM Transactions on Interactive Intelligent Systems*）指出，当人们看到 AI 生成的设计建议时，往往会花更多时间投入任务，产出更好的设计，并感到更参与其中。哈佛商业评论 2026 年关于 AI 与员工创造力的文章则提醒：AI 对创造力的提升并不均匀，关键变量之一是人是否具备元认知能力——也就是能不能观察、评估和调整自己的思考过程。
 
 这三个结论合在一起，就是本章的核心：
 
@@ -726,12 +726,12 @@ AI 会让创作门槛降低，但会让优秀作品的标准提高。未来属�
 
 ## 参考资料与延伸阅读
 
-- [Microsoft WorkLab, *2026 Work Trend Index: Agents, Human Agency, and the Opportunity for Every Organization*](https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization)（访问日期：2026-07-23）：其中提到 AI 正在承担更多执行任务，人类角色更集中于判断、质量控制和系统设计。
-- [Stanford HAI, *AI Index Report 2026*](https://hai.stanford.edu/ai-index)（访问日期：2026-07-23）：关注生成式 AI 的快速普及、真实任务能力与安全评估趋势。
-- [Stanford Report, *Stanford scholars train AI to better augment human creativity*（2026-03-10）](https://news.stanford.edu/stories/2026/03/generative-ai-creative-collaboration-visual-artists)（访问日期：2026-07-23）：研究方向强调增强人类创作控制与沟通，而非简单替代艺术家。
-- [ScienceDaily, *Scientists discover AI can make humans more creative*（2026-03-15）](https://www.sciencedaily.com/releases/2026/03/260315004355.htm)（访问日期：2026-07-23）：报道 AI 设计建议对创意任务参与度和结果质量的影响。
-- [Harvard Business Review, *Why AI Boosts Creativity for Some Employees but Not Others*（2026-01-06）](https://hbr.org/2026/01/why-ai-boosts-creativity-for-some-employees-but-not-others)（访问日期：2026-07-23）：强调元认知与组织支持会影响 AI 对创造力的增益。
-- [U.S. Copyright Office, *Copyright and Artificial Intelligence*](https://www.copyright.gov/ai/)（访问日期：2026-07-23）：其版权可保护性讨论强调人类作者贡献仍是关键，完全自动生成内容的权利归属存在不确定性。
-- [C2PA（Coalition for Content Provenance and Authenticity）](https://c2pa.org/)（访问日期：2026-07-23）：用于记录数字内容的来源、编辑历史与 AI 生成/修改信息，是多模态创作可信披露的重要基础设施。
+- [Microsoft WorkLab, *2026 Work Trend Index: Agents, Human Agency, and the Opportunity for Every Organization*](https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization)（访问日期：2026-10-28）：2026-05-05 发布；提出“新的能动性方程”——AI 与 Agent 承担越多执行，人类获得越多 directing 工作、做判断与拥有结果的空间；正文概括与官方导语一致。
+- [Stanford HAI, *AI Index Report 2026*](https://hai.stanford.edu/ai-index)（访问日期：2026-10-28）：2026 年版主题为“AI 能力与治理准备度之间的差距正在拉大”——技术能力、投资与普及持续加速，而治理、评估与理解的框架落后；官网导语原文确认。
+- [Stanford Report, *Stanford scholars train AI to better augment human creativity*（2026-03-10）](https://news.stanford.edu/stories/2026/03/generative-ai-creative-collaboration-visual-artists)（访问日期：2026-10-28）：计算机科学、认知心理学与教育学学者联合，获 HAI Hoffman-Yee 研究资助；正文转述与官方页面摘要一致（正文直连被 403 拦截，经搜索索引回放的官方摘要核验）。
+- [ScienceDaily, *Scientists discover AI can make humans more creative*（2026-03-15）](https://www.sciencedaily.com/releases/2026/03/260315004355.htm)（访问日期：2026-10-28）：斯旺西大学研究，800 余名参与者设计虚拟汽车；AI 生成的设计画廊引发更深投入、更长探索与更好结果。原始论文：Walton et al., *From Metrics to Meaning: Time to Rethink Evaluation in Human–AI Collaborative Design*, ACM TiiS 16(1), 2026, DOI 10.1145/3773292。
+- [Harvard Business Review, *Why AI Boosts Creativity for Some Employees but Not Others*（2026-01-06）](https://hbr.org/2026/01/why-ai-boosts-creativity-for-some-employees-but-not-others)（访问日期：2026-10-28）：正文付费墙；依据官方页面摘要：AI 主要提升元认知能力（计划、监控、精炼思考）强的员工的创造力，此类员工策略性地用 AI 扩展知识、释放认知容量、打破定势；建议配套元认知训练。
+- [U.S. Copyright Office, *Copyright and Artificial Intelligence*](https://www.copyright.gov/ai/)（访问日期：2026-10-28）：官方报告分三部分——Part 1 数字复制品（2024-07-31）、Part 2 生成式 AI 产出的可版权性（2025-01-29）、Part 3 生成式 AI 训练（2025-05-09 预发布版）；其版权可保护性讨论强调人类作者贡献仍是关键，完全自动生成内容的权利归属存在不确定性。
+- [C2PA（Coalition for Content Provenance and Authenticity）](https://c2pa.org/)（访问日期：2026-10-28）：提供开放技术标准 Content Credentials，供发布者、创作者与消费者确立数字内容的来源与编辑历史——如“数字内容的营养成分表”；是多模态创作可信披露的重要基础设施。
 
 > **下一章预告**：当 AI 帮我们生成越来越多内容、代码和想法时，最容易失控的是知识管理。第六章我们将进入“个人知识管理 2.0”：如何用 AI 把信息流变成可复用的知识系统。
