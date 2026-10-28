@@ -38,6 +38,7 @@
 - 2026-10-16：外链可用性巡检已具备脚本侧工具并完成多轮基线——`python3 scripts/check_ai_personal_growth_urls.py` 抓取参考块内 57 个外链并按 ok / redirected / soft / dead 分类。多轮稳定结论：约 36–38 ok、1 个 308 重定向（OWASP LLM Top 10 去尾斜杠规范跳转，目标可达，链接保留）、约 19–20 soft（openai.com / weforum.org / mckinsey.com / anthropic.com / unesco.org 等返回 403、TLS 重置或超时，属机器人拦截与本机网络环境，不判死）、0 dead。ok/soft 边界存在 ±2 以内的网络抖动（TLS 与超时类错误一律归 inconclusive 不判死；曾有一轮 unesco.org 两条被误判 dead，经搜索引擎侧证据确认页面存活后已把该连接层错误归入 inconclusive）。巡检结果为人工事实核验提供“从哪些链接查起”的清单，不证明页面内容仍支撑正文口径。
 - 2026-10-18：dead 分类加防抖——单次 5xx（实测 sloanreview.mit.edu 一次 Cloudflare 525 把整份报告翻成 "1 dead"，几分钟后消失）或无 inconclusive 标记的连接层错误，先重试一次，恢复则记 ok（detail 标 retried），持续 5xx 降级为 soft（origin error, manual），不再单次判 dead；404/410 与重试后仍失败的 DNS/拒连仍判 dead。分类回归测试见 `scripts/test_check_ai_personal_growth_urls.py`（11 用例，无网络）。
 - 2026-10-19：发布就绪检查收口为单入口命令 `python3 scripts/verify_release_readiness.py`（可加 `--book growth` 只跑本书）：一次串联引用格式校验回归、书稿引用检查与 pandoc 导出渲染 smoke（缺 pandoc 时 fail closed），`--online` 附带外链巡检（advisory，不阻断）。首跑本书三步全绿。脚本可验证项之外的人工事项不变：事实核验、整书通读、视觉抽查。
+- 2026-10-28：OWASP LLM Top 10 项目页改用官方规范路径 `owasp.org/projects/top-10-for-large-language-model-applications`（原 www-project 路径 308 永久重定向，本轮已同步 ch09/ch10/appendix 三处引用并去尾斜杠），巡检 redirected 归零：47 ok / 0 redirected / 17 soft / 0 dead。同轮 ch09 事实核验修正 EU AI Act 完整实施口径（Digital Omnibus 修正后至 2028-08-02，原写 2027）、补记 OWASP LLM Top 10 2026 版（2026-08-03 发布）与 NIST AI RMF 1.0 修订中状态。
 
 ## 阅读包与附件
 

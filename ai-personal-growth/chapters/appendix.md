@@ -711,7 +711,7 @@ AI 参与环节：
 - [McKinsey《The State of AI》年度调查](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)：观察 AI 价值创造、组织重构、信任与治理成熟度（当前页面为最新年度版，历年版可从页内 Previous research 进入）。（访问日期：2026-10-28）
 - [Stanford HAI AI Index](https://hai.stanford.edu/ai-index) / [Stanford SALT Lab Future of Work](https://futureofwork.saltlab.stanford.edu/)：观察 AI 指标、工作任务基准和 Agent 对真实职业任务的影响。（访问日期：2026-07-23）
 - [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) / [Generative AI Profile](https://airc.nist.gov/technical-reports/)：建立风险识别、治理、测量和管理框架。（访问日期：2026-07-23）
-- [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) / [Gen AI Security Project](https://genai.owasp.org/)：跟踪提示注入、敏感信息泄露、过度代理、工具误用等安全风险。（访问日期：2026-07-23）
+- [OWASP Top 10 for LLM Applications](https://owasp.org/projects/top-10-for-large-language-model-applications) / [Gen AI Security Project](https://genai.owasp.org/)：跟踪提示注入、敏感信息泄露、过度代理、工具误用等安全风险（2026 版已于 2026-08 发布）。（访问日期：2026-10-28）
 - [C2PA 与内容来源标准](https://c2pa.org/)：关注 AI 生成内容的来源标识、媒体真实性和版权协作。（访问日期：2026-07-23）
 
 下面是按时间排序的“近期发布的关键报告”，用来补充趋势 / 事实与来源 / 治理的最新口径；每次新读到一份值得长期记住的报告就追加一行，旧的报告保留以反映时间顺序，不替换原有访问日期。三条新建条目按用途分类：Microsoft 2026 Work Trend Index 偏“趋势 / 组织”,Stanford HAI AI Index 偏“事实与来源 / 指标”,NIST AI RMF 偏“治理 / 红线”;如果未来追加新报告，也要按这条维度标明它补的是趋势 / 技能 / 事实 / 治理 中的哪一格，避免再次退化成“随手丢链接”。

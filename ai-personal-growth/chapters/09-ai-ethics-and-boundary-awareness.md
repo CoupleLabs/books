@@ -42,7 +42,7 @@ AI 的风险不是因为它“邪恶”，而是因为它具备几个特点：
 
 几个公开趋势值得关注：
 
-1. **欧盟 AI Act 已经成为全球 AI 治理的重要参照**。该法案采用风险分级思路：不可接受风险、高风险、有限风险、低风险。公开资料显示，高风险 AI 的主要义务会在 2026 年前后陆续适用，透明度义务也成为重要要求。
+1. **欧盟 AI Act 已经成为全球 AI 治理的重要参照**。该法案采用风险分级思路：不可接受风险、高风险、有限风险、低风险。公开资料显示，多数规则自 2026 年 8 月起适用并启动执法，高风险系统义务在 2026—2028 年间分批到位，透明度义务也成为重要要求。
 2. **NIST AI Risk Management Framework（AI RMF）提供了组织管理 AI 风险的通用框架**。它把 AI 风险管理拆成四个核心功能：Govern（治理）、Map（识别场景和风险）、Measure（评估和度量）、Manage（管理和处置）。NIST 后续的生成式 AI Profile 进一步强调了幻觉、隐私、知识产权、信息安全、第三方集成等风险。
 3. **OWASP Top 10 for LLM Applications 已经把大模型应用安全问题具体化**。例如提示词注入、敏感信息泄露、供应链风险、不当输出处理、过度代理能力等，都已经不是理论问题，而是工程实践中会遇到的问题。
 4. **越来越多组织开始要求 AI 使用政策**。高校、企业、律所、咨询公司和软件团队都在制定类似规则：什么信息可以输入，什么工具可以用，什么场景必须披露，什么输出必须人工复核。
@@ -59,9 +59,9 @@ AI 的风险不是因为它“邪恶”，而是因为它具备几个特点：
 
 | 事实点 | 2026 年写作时的可用表述 | 写作注意 |
 |---|---|---|
-| EU AI Act | 欧盟 AI Act 采取分阶段适用路径。欧盟官方时间线显示，AI 素养等一般条款已先行适用，透明度规则和大量高风险系统义务在 2026 年前后成为重点，完整滚动实施延续到 2027 年。 | 不要笼统写成“2026 年全部生效”。更准确的说法是“分阶段适用、2026 年是关键合规节点”。 |
+| EU AI Act | 欧盟 AI Act 采取分阶段适用路径。按 Digital Omnibus on AI 修正后的官方时间线，AI 素养等一般条款 2025 年 2 月先行适用，GPAI 规则 2025 年 8 月适用，多数规则 2026 年 8 月 2 日生效并启动执法，Annex III 高风险规则 2027 年 12 月适用，完整滚动实施至 2028 年 8 月 2 日。 | 不要笼统写成“2026 年全部生效”。更准确的说法是“分阶段适用、2026 年是关键合规节点、完整实施延伸到 2028 年”。 |
 | NIST AI RMF / Generative AI Profile | NIST AI RMF 1.0 的核心功能是 Govern、Map、Measure、Manage；生成式 AI Profile 进一步把幻觉、数据隐私、知识产权、信息安全、第三方组件、内容来源等风险具体化。 | NIST 框架是风险管理指南，不是法律强制要求；适合转化为个人和团队的检查清单。 |
-| OWASP Top 10 for LLM Applications | OWASP 2025 版把提示词注入、敏感信息泄露、供应链、数据和模型投毒、不当输出处理、过度代理能力等列为大模型应用安全重点。 | 对程序员要转译成工程动作：输入/输出隔离、最小权限、工具白名单、日志、人工确认。 |
+| OWASP Top 10 for LLM Applications | OWASP 2025 版把提示词注入、敏感信息泄露、供应链、数据和模型投毒、不当输出处理、过度代理能力等列为大模型应用安全重点；2026 版（2026-08 发布）更新了排序并扩展威胁覆盖，映射 NIST、MITRE ATLAS、CWE 与 OWASP Agentic Top 10。 | 对程序员要转译成工程动作：输入/输出隔离、最小权限、工具白名单、日志、人工确认。 |
 
 这些信息的共同指向是：AI 使用正在从“个人技巧”升级为“可治理的系统能力”。第 4 章谈效率飞轮，第 6 章谈个人知识库，第 8 章谈职业路线，本章则补上“刹车系统”：没有边界的效率，越快越危险。
 
@@ -557,12 +557,12 @@ AI 不可以做：编造事实、越权访问、直接发布、直接影响他�
 
 ## 参考与延伸阅读
 
-- European Commission, [*Timeline for the Implementation of the EU AI Act*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act)：欧盟官方实施时间线，说明 AI Act 分阶段适用，完整滚动实施至 2027 年。（访问日期：2026-07-23）
+- European Commission, [*Timeline for the Implementation of the EU AI Act*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act)：欧盟官方实施时间线，说明 AI Act 分阶段适用：多数规则 2026-08-02 生效并启动执法，Annex III 高风险规则 2027-12 适用，完整滚动实施至 2028-08-02（含 Digital Omnibus on AI 修正）。（访问日期：2026-10-28）
 - European Commission, [*AI Act / Regulatory framework for AI*](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)：欧盟对风险分级、透明度义务和高风险系统义务的官方说明。（访问日期：2026-07-23）
-- NIST, [*Artificial Intelligence Risk Management Framework (AI RMF 1.0)*](https://www.nist.gov/itl/ai-risk-management-framework)：Govern、Map、Measure、Manage 四个核心功能，用于系统性管理 AI 风险。（访问日期：2026-07-23）
-- NIST AI Resource Center, [*Generative AI Profile / NIST AI 600-1*](https://airc.nist.gov/technical-reports/)：针对生成式 AI 的风险画像，关注幻觉、数据隐私、知识产权、信息安全、第三方集成等风险。（访问日期：2026-07-23）
-- OWASP, [*Top 10 for Large Language Model Applications*](https://owasp.org/www-project-top-10-for-large-language-model-applications/)：大模型应用安全风险清单，包括提示词注入、敏感信息泄露、供应链风险、不当输出处理、过度代理能力等。（访问日期：2026-07-23）
-- OWASP Gen AI Security Project, [*LLM Top 10*](https://genai.owasp.org/llm-top-10/)：持续更新的大模型风险与缓解建议入口。（访问日期：2026-07-23）
+- NIST, [*Artificial Intelligence Risk Management Framework (AI RMF 1.0)*](https://www.nist.gov/itl/ai-risk-management-framework)：Govern、Map、Measure、Manage 四个核心功能，用于系统性管理 AI 风险；官方页面注明 AI RMF 1.0 正随白宫 AI 行动计划修订中。（访问日期：2026-10-28）
+- NIST AI Resource Center, [*Generative AI Profile / NIST AI 600-1*](https://airc.nist.gov/technical-reports/)：针对生成式 AI 的风险画像，关注幻觉、数据隐私、知识产权、信息安全、第三方集成等风险。（访问日期：2026-10-28）
+- OWASP, [*Top 10 for Large Language Model Applications*](https://owasp.org/projects/top-10-for-large-language-model-applications)：大模型应用安全风险清单，包括提示词注入、敏感信息泄露、供应链风险、不当输出处理、过度代理能力等；项目页面已规范化至 owasp.org/projects/ 路径（原 www-project 路径 308 永久重定向）。（访问日期：2026-10-28）
+- OWASP Gen AI Security Project, [*LLM Top 10*](https://genai.owasp.org/llm-top-10/)：持续更新的大模型风险与缓解建议入口，现以 LLMRisks 条目库形式维护 2025 版清单；2026 版已于 2026-08-03 发布，映射 NIST、MITRE ATLAS、CWE 与 OWASP Agentic Top 10。（访问日期：2026-10-28）
 - Harvard University, [*Generative AI Guidelines*](https://huit.harvard.edu/ai/guidelines)：围绕信息安全、数据隐私、合规、版权和学术诚信制定的生成式 AI 使用指引，可作为组织规则设计参考。（访问日期：2026-07-23）
 
 本章引用的行业研究与安全框架，多数也收录在附录 A.19 的公开资料源清单里，适合每月集中更新一次。
