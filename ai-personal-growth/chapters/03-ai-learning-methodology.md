@@ -240,6 +240,8 @@ OpenAI 的 ChatGPT Study Mode、Khan Academy 的 Khanmigo，以及越来越多�
 
 这个小改变会显著提升学习质量。因为你不是把 AI 当搜索引擎，而是在训练自己的“问题分解—尝试—反馈—修正”回路。
 
+这个方向不只是产品宣传，已有效果可核对的随机对照试验。斯坦福 NSSA 2026 年 2 月的研究简报汇总了两项 K-12 数学辅导实验：Google 与 Eedi Labs 的 LearnLM（AI 生成回答、真人导师监督放行）在 165 名 13-15 岁学生中，监督导师以较小修改批准了 76.4% 的 AI 回答；与 AI 互动过的学生在后续更难主题上的成功率（66%）高于纯真人辅导组（61%）和静态提示组（56%）。斯坦福团队的 Tutor CoPilot（给真人导师实时建议回复）在 1000 名小学生中让掌握率提高约 4 个百分点，对低评分、经验少的导师提升最大（最高 9 个百分点）。需要注意边界：这些是有人类监督嵌入的辅导场景、对象是中小学生，不能直接推出“AI 单独辅导成人同样有效”；但它们共同支持本节的方向判断——引导式、有反馈设计的 AI 比直接给答案的静态提示效果更好。
+
 ### 变化二：个性化学习不只是“推荐课程”，而是动态调节难度
 
 过去很多学习平台也说自己“个性化”，但多数只是根据兴趣推荐内容。AI 时代更有价值的个性化，是根据你的回答质量动态调整学习路径：
@@ -324,7 +326,7 @@ AI 在这里的角色不是“帮你包装成果”，而是帮你把项目拆�
 
 ### 变化五：学习数据和隐私边界必须进入默认流程
 
-教育和学习场景经常涉及论文、作业、成绩、简历、公司资料、儿童信息、课堂录音等敏感数据。UNESCO 等机构关于生成式 AI 教育使用的建议，反复强调年龄适配、隐私保护、透明使用和人类监督。
+教育和学习场景经常涉及论文、作业、成绩、简历、公司资料、儿童信息、课堂录音等敏感数据。UNESCO《生成式 AI 教育与研究应用指南》把这一关切落成了具体政策建议：把数据隐私保护列为监管要求、为与生成式 AI 平台的独立对话设置年龄下限，并以“人类主导、年龄适配”为伦理验证和教学设计的原则。个人用户虽不直接受这些监管约束，但它们划出了同类边界。
 
 个人使用 AI 学习时，至少遵守四条边界：
 
@@ -524,10 +526,10 @@ AI 的角色: 诊断 / 解释 / 出题 / 批改 / 追问 / 项目拆解 / 复盘
 
 - OpenAI：[Introducing Study Mode / Study mode in ChatGPT](https://openai.com/index/chatgpt-study-mode/)。重点关注“分步引导而非直接给答案”的产品设计方向。（访问日期：2026-07-23）
 - OpenAI：[New tools for understanding AI and learning outcomes](https://openai.com/index/understanding-ai-and-learning-outcomes/)。可用于理解 AI 教育效果评估从“使用次数”走向“学习结果测量”的趋势。（访问日期：2026-07-23）
-- UNESCO：[Guidance for generative AI in education and research](https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research)。适合核对教育场景中的隐私、透明、人类监督和年龄适配原则。（访问日期：2026-07-23）
-- UNESCO：[Artificial intelligence in education](https://www.unesco.org/en/digital-education/artificial-intelligence)。用于理解 AI 教育治理、包容性和伦理使用框架。（访问日期：2026-07-23）
-- Brookings：[What the research shows about generative AI in tutoring](https://www.brookings.edu/articles/what-the-research-shows-about-generative-ai-in-tutoring/)。可作为判断 AI 辅导有效性与局限的研究综述入口。（访问日期：2026-07-23）
-- Stanford NSSA：[Two Emerging Strategies for Using AI in Tutoring](https://nssa.stanford.edu/news/research-notes-two-emerging-strategies-using-ai-tutoring)。关注 AI 嵌入真人辅导场景时的学习效果与策略。（访问日期：2026-07-23）
+- UNESCO：[Guidance for generative AI in education and research](https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research)。适合核对教育场景中的隐私、透明、人类监督和年龄适配原则；官方摘要明确列出“数据隐私保护入监管、设年龄下限、人类主导且年龄适配”等政策步骤，页面更新至 2026-01。（访问日期：2026-10-28）
+- UNESCO：[Artificial intelligence in education](https://www.unesco.org/en/digital-education/artificial-intelligence)。用于理解 AI 教育治理、包容性和伦理使用框架；门户页含《北京共识》、政策制定者指南与《人工智能伦理建议》等治理工具入口。（访问日期：2026-10-28）
+- Brookings：[What the research shows about generative AI in tutoring](https://www.brookings.edu/articles/what-the-research-shows-about-generative-ai-in-tutoring/)。可作为判断 AI 辅导有效性与局限的研究综述入口。本站网络直连被拦，正文主张未依赖其具体数字。（访问日期：2026-07-23，未重读）
+- Stanford NSSA：[Two Emerging Strategies for Using AI in Tutoring](https://nssa.stanford.edu/news/research-notes-two-emerging-strategies-using-ai-tutoring)。2026-02 研究简报，两项 K-12 数学辅导随机对照试验：LearnLM 76.4% 监督批准率、66%/61%/56% 后续主题成功率对比；Tutor CoPilot +4pp 掌握率（低评导师最高 +9pp）。3.4 变化一的实验证据出处。（访问日期：2026-10-28）
 
 ---
 
