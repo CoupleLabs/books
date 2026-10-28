@@ -680,13 +680,13 @@ AI 时代确实给程序员带来了更多副业机会，但机会不等于捷�
 
 - [Indie Hackers](https://www.indiehackers.com/)：独立开发者和 Micro SaaS 案例社区，适合观察真实产品、收入模式和失败复盘。（访问日期：2026-07-23）
 - [Google Gemini Notebook（原 NotebookLM，2026-07 更名）](https://notebook.google/)、ChatGPT Projects、Claude Projects：可用于资料研究、访谈整理、竞品分析和内容草稿，但不应替代真实用户验证。（访问日期：2026-10-28）
-- [Stripe Atlas / Stripe Payments](https://stripe.com/atlas)：了解公司设立、创业基础设施、订阅和跨境经营的基础流程。（访问日期：2026-07-23）
-- [Paddle](https://www.paddle.com/) / [Lemon Squeezy](https://www.lemonsqueezy.com/)：了解独立产品收款、税务处理、订阅和全球销售相关方案；具体选择要按所在地区、客户类型和合规要求确认。（访问日期：2026-07-23）
-- [YC Startup Library](https://www.ycombinator.com/library)：虽然面向创业公司，但其中关于用户访谈、MVP、定价和分发的原则同样适合副业项目。（访问日期：2026-07-23）
+- [Stripe Atlas / Stripe Payments](https://stripe.com/atlas)：官方定位是"在特拉华州设立初创公司（C corp 或 LLC）的简便通道"，由平台代办法务文件；用于了解公司设立、创业基础设施、订阅和跨境经营的基础流程。（访问日期：2026-10-28）
+- [Paddle](https://www.paddle.com/) / [Lemon Squeezy](https://www.lemonsqueezy.com/)：两者均采用 Merchant of Record（商户记录方）模式，由平台承担销售税与合规责任（Paddle 官方列示的客户含 n8n、Letterboxd、AdGuard）；用于了解独立产品收款、税务处理、订阅和全球销售相关方案；具体选择要按所在地区、客户类型和合规要求确认。（访问日期：2026-10-28）
+- [YC Startup Library](https://www.ycombinator.com/library)：虽然面向创业公司，但其中关于用户访谈、MVP、定价和分发的原则同样适合副业项目。（访问日期：2026-10-28）
 - [Courtland Allen 的 Indie Hackers 访谈](https://www.indiehackers.com/interviews)：适合学习独立开发者如何从小问题、小产品、小收入开始积累。（访问日期：2026-07-23）
-- Deloitte, [*The State of AI in the Enterprise 2026*](https://www.deloitte.com/us/en/what-we-do/capabilities/applied-artificial-intelligence/content/state-of-generative-ai-in-enterprise.html)：用于观察企业 AI 采用从试点走向规模化的趋势，以及“AI 项目进入生产环境”对自动化服务的影响。（访问日期：2026-07-23）
+- Deloitte, [*The State of AI in the Enterprise 2026*](https://www.deloitte.com/us/en/what-we-do/capabilities/applied-artificial-intelligence/content/state-of-generative-ai-in-enterprise.html)：Deloitte AI Institute 出品，2026 年版报告跟踪 2025 全年的 AI 投资、采用与业务影响；用于观察企业 AI 采用从试点走向规模化的趋势，以及“AI 项目进入生产环境”对自动化服务的影响。（访问日期：2026-10-28）
 - World Economic Forum, [*AI at Work: From Productivity Hacks to Organizational Transformation*](https://www.weforum.org/stories/2026/01/ai-at-work-insights/)（2026）：用于理解 AI 提效正在从个人技巧转向流程、治理、激励和组织设计。（访问日期：2026-07-23）
-- Anthropic, [*2026 Agentic Coding Trends Report*](https://resources.anthropic.com/2026-agentic-coding-trends-report)：用于理解 Agentic Coding 对程序员、原型开发、内部工具和小团队自动化服务的影响。（访问日期：2026-07-23）
+- Anthropic, [*2026 Agentic Coding Trends Report*](https://resources.anthropic.com/2026-agentic-coding-trends-report)：开篇判断"软件开发正从写代码转向编排写代码的 Agent"；梳理八大趋势（工程角色变化、多 Agent 协同、人机协作模式、向工程团队之外扩展等），附 Rakuten、CRED、TELUS、Zapier 案例；用于理解 Agentic Coding 对程序员、原型开发、内部工具和小团队自动化服务的影响。（访问日期：2026-10-28）
 - Stanford SALT Lab, [*Future of Work with AI Agents / JobBench*](https://futureofwork.saltlab.stanford.edu/)：用于观察真实职业任务中哪些工作适合委派给 AI Agent，哪些仍需要人类监督。（访问日期：2026-07-23）
 
 **下一章预告**：第八章「AI 时代的职业规划」——我们会讨论程序员如何重新设计自己的职业路线：哪些能力会升值，哪些工作方式会被替代，以及如何在主业、副业和长期资产之间做取舍。

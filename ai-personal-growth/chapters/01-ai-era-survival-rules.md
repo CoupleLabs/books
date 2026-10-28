@@ -309,7 +309,7 @@ AI 时代最危险的不是你不会某个工具，而是你不知道自己的�
 ## 参考与延伸阅读
 
 - Microsoft WorkLab, *2026 Work Trend Index: Agents, Human Agency, and the Opportunity for Every Organization*（2026-05-05）：关于 AI、Agent 与组织工作方式变化的年度研究。[链接](https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization)（访问日期：2026-07-23）
-- Anthropic, *2026 Agentic Coding Trends Report*：关于 Agentic Coding、软件工程角色变化与人类编排能力的趋势报告。[链接](https://resources.anthropic.com/2026-agentic-coding-trends-report)（访问日期：2026-07-23）
+- Anthropic, *2026 Agentic Coding Trends Report*：开篇判断"软件开发正从写代码转向编排写代码的 Agent"，梳理八大趋势与 Rakuten、CRED、TELUS、Zapier 案例。[链接](https://resources.anthropic.com/2026-agentic-coding-trends-report)（访问日期：2026-10-28）
 - Deloitte, *2026 Global Software Industry Outlook*：关于软件行业、AI-first 产品和 Agentic AI 对行业竞争的影响。[链接](https://www.deloitte.com/us/en/insights/industry/technology/technology-media-telecom-outlooks/software-industry-outlook.html)（访问日期：2026-07-23）
 - World Economic Forum, *Future of Jobs Report 2025*：关于 AI、数字技能和劳动力转型的宏观趋势。[链接](https://www.weforum.org/publications/the-future-of-jobs-report-2025/)（访问日期：2026-07-23）
 - GitHub, *Octoverse 2025*：关于新开发者增长、Copilot 早期采用和 TypeScript 成为最常用语言的年度生态报告。[链接](https://octoverse.github.com/)（访问日期：2026-10-27）
