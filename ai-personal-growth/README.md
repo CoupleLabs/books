@@ -40,6 +40,7 @@
 - 2026-10-19：发布就绪检查收口为单入口命令 `python3 scripts/verify_release_readiness.py`（可加 `--book growth` 只跑本书）：一次串联引用格式校验回归、书稿引用检查与 pandoc 导出渲染 smoke（缺 pandoc 时 fail closed），`--online` 附带外链巡检（advisory，不阻断）。首跑本书三步全绿。脚本可验证项之外的人工事项不变：事实核验、整书通读、视觉抽查。
 - 2026-10-28：OWASP LLM Top 10 项目页改用官方规范路径 `owasp.org/projects/top-10-for-large-language-model-applications`（原 www-project 路径 308 永久重定向，本轮已同步 ch09/ch10/appendix 三处引用并去尾斜杠），巡检 redirected 归零：47 ok / 0 redirected / 17 soft / 0 dead。同轮 ch09 事实核验修正 EU AI Act 完整实施口径（Digital Omnibus 修正后至 2028-08-02，原写 2027）、补记 OWASP LLM Top 10 2026 版（2026-08-03 发布）与 NIST AI RMF 1.0 修订中状态。
 - 2026-10-28：整书通读（A.21 剩余人工事项）第一轮完成 ch01、ch02 逐行通读及全书标点风格审计。审计发现 ch02（约 320 处）与 ch10（约 390 处）系统性使用半角标点（`,` `;` `:` `?` `(` `)`）与直引号、`--`、`...`，与其余 10 章的全角排版（`，` `；` `：` `？` `（` `）`、`“”`、`——`、`……`）不一致；ch01/06/07/08 另散落 12 行直引号（多为近轮参考条目回填时引入）。已按"CJK 邻接即转换"规则统一为全书全角风格：代码块、行内代码、链接目标、URL 原样保护，英文标题内撇号（What's）与数字千分位（1,000）不动，行内代码模板内的直引号保留（模板供复制）。转换后断言全书 12 章无 CJK 邻接半角标点、无裸直引号、无 `--`/`...` 残留；`**` 加粗标记逐行比对无破坏；结构计数（12 h1 / 115 表 / 170 代码块）与转换前一致。
+- 2026-10-28：视觉抽查（A.21 剩余人工事项）的脚本侧半边落地——导出渲染 smoke 现在向 HTML/EPUB 注入 `pre { white-space: pre-wrap; overflow-wrap: break-word; }` 覆盖规则（经 `--include-in-header`，保留 pandoc 默认样式表），并新增断言该规则确实进入两个产物（EPUB 为 deflate 压缩，按 zip 成员解压后检查）。此前 pandoc 默认 `pre { overflow: auto }` + `overflow-wrap: normal` 会使 170 个代码块中的长行（最长 129 字符）在横向滚动支持差的电子书阅读器上被裁切。同轮全书标题层级审计发现三处 h2 直跳 h4（ch04/ch07/ch08 的"可运行练习"节），已统一为 h3。剩余人工半边不变：真实阅读器翻阅、目录跳转与版式观感仍需人工确认。
 
 ## 阅读包与附件
 

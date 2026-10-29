@@ -25,8 +25,8 @@ products, not review records, and stay out of the book tree). Use
 --output DIR to keep the rendered files for manual inspection.
 
 What this script does NOT prove: final publishing format choice, EPUB
-reader compatibility, or visual layout. Those stay with the human
-pre-release pass.
+reader compatibility, or visual layout beyond the injected code-line wrap
+override (pre-wrap). Those stay with the human pre-release pass.
 
 Requires: pandoc on PATH.
 """
@@ -108,6 +108,18 @@ APPENDIX = "appendix.md"
 # Front-matter style metadata is not used by this book; title comes from metadata flags.
 EPUB_TITLE = "AI 时代个人提升指南"
 EPUB_AUTHOR = "naijoug"
+
+# Reader-layout override injected into HTML and EPUB via --include-in-header:
+# pandoc's default stylesheet clips long code lines (pre { overflow: auto },
+# overflow-wrap: normal), which e-readers render as clipped text because they
+# have poor horizontal-scroll support. pre-wrap keeps the default stylesheet
+# and soft-wraps long lines instead.
+READER_WRAP_CSS = (
+    "<style>\n"
+    "pre { white-space: pre-wrap; overflow-wrap: break-word; }\n"
+    "pre code { white-space: inherit; overflow-wrap: inherit; }\n"
+    "</style>\n"
+)
 
 FENCE_RE = re.compile(r"^\s*(```|~~~)", re.MULTILINE)
 MD_LINK_RE = re.compile(r"\]\(([^)]+)\)")
@@ -213,6 +225,11 @@ def main() -> None:
     out_dir = args.output or Path(tempfile.mkdtemp(prefix="apg-export-smoke-"))
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    # Reader-wrap header shared by every pandoc render below (HTML + EPUB).
+    header_path = out_dir / "_reader_wrap.html"
+    header_path.write_text(READER_WRAP_CSS, encoding="utf-8")
+    pandoc_header = [f"--include-in-header={header_path}"]
+
     failures: list[str] = []
 
     chapter_ids: dict[str, list[str]] = {}
@@ -231,6 +248,7 @@ def main() -> None:
                 "--from=gfm",
                 "--to=html5",
                 "--standalone",
+                *pandoc_header,
                 f"--output={html_path}",
             ]
         )
@@ -276,6 +294,7 @@ def main() -> None:
             "--to=html5",
             "--standalone",
             "--toc",
+            *pandoc_header,
             f"--metadata=title:{EPUB_TITLE}",
             f"--output={book_html_path}",
         ]
@@ -286,6 +305,7 @@ def main() -> None:
             str(combined_ast),
             "--from=json",
             "--to=epub",
+            *pandoc_header,
             f"--metadata=title:{EPUB_TITLE}",
             f"--metadata=author:{EPUB_AUTHOR}",
             f"--output={epub_path}",
@@ -321,6 +341,26 @@ def main() -> None:
     check(
         b"/Users/" not in epub_bytes,
         "book.epub: local path prefix leaked into output",
+        failures,
+    )
+
+    # Reader-wrap invariant: the pre-wrap override must actually reach both
+    # outputs, otherwise long code lines stay clipped on e-readers. The EPUB
+    # is a deflated zip, so member contents must be checked decompressed
+    # (searching raw archive bytes would miss everything but stored entries).
+    check(
+        "pre-wrap" in book_html,
+        "book.html: reader pre-wrap override missing from rendered output",
+        failures,
+    )
+    with ZipFile(epub_path) as archive:
+        epub_members = [
+            name for name in archive.namelist()
+            if "pre-wrap" in archive.read(name).decode("utf-8", errors="ignore")
+        ]
+    check(
+        bool(epub_members),
+        "book.epub: reader pre-wrap override missing from rendered output",
         failures,
     )
 
