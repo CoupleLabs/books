@@ -83,6 +83,10 @@ GROWTH_CHECKS: list[tuple[str, list[str]]] = [
         "growth export render smoke",
         [sys.executable, str(SCRIPT_DIR / "export_ai_personal_growth_smoke.py")],
     ),
+    (
+        "growth table overflow audit (headless, skips without Chrome)",
+        [sys.executable, str(SCRIPT_DIR / "audit_growth_table_overflow.py")],
+    ),
 ]
 AGENT_REGRESSION: list[tuple[str, list[str]]] = [
     (
