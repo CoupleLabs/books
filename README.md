@@ -46,6 +46,7 @@
 | Agent 实践书第九章告警规则（需 PyYAML 与 Prometheus promtool，合成 counter，无外部服务请求） | `python3 scripts/verify_agent_alert_rules.py --promtool /path/to/promtool` |
 | Agent 实践书第十章审批绑定对照（Python >=3.10，仅标准库，无模型 API 请求） | `python3 ai-agent-best-practices/resources/approval_binding_demo.py` |
 | Agent 实践书发布格式/引用/术语一次检 | `python3 scripts/verify_ai_agent_best_practices.py` |
+| 两本书任一本的表格宽度无头渲染审计（需 Chrome，缺省跳过） | `python3 scripts/audit_table_overflow.py --book <growth\|agent>` |
 | 卡片 verifier 实现 | 对应 `scripts/test_verify_*.py`；聚合回归与书稿检查用 `python3 scripts/verify_tech_cards.py` |
 | Agent 实践书发布检查实现 | `python3 scripts/test_verify_ai_agent_best_practices.py` |
 | 引用日期校验或写作 CLI | 分别运行 `python3 scripts/test_verify_ai_personal_growth_refs.py`、`python3 scripts/test_book_writer.py` |

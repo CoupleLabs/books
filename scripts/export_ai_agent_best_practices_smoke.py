@@ -64,6 +64,25 @@ EPUB_AUTHOR = "naijoug"
 # The one and only URL in the book: a fictional attack-sample domain.
 FICTIONAL_URL = "https://evil.example"
 
+# Reader-layout override injected into HTML and EPUB via --include-in-header:
+# pandoc's default stylesheet clips long code lines (pre { overflow: auto },
+# overflow-wrap: normal), which e-readers render as clipped text because they
+# have poor horizontal-scroll support. pre-wrap keeps the default stylesheet
+# and soft-wraps long lines instead. Table cells additionally get
+# overflow-wrap: break-word so long unbreakable inline-code tokens
+# (e.g. readiness.git_remote_origin) cannot force a table wider than the
+# reader viewport (2026-10-30 headless audit: 4 tables overflowed in
+# ch09/ch10/appendix-C before this rule; the growth book keeps the same rule
+# defensively).
+READER_WRAP_CSS = (
+    "<style>\n"
+    "pre { white-space: pre-wrap; overflow-wrap: break-word; }\n"
+    "pre code { white-space: inherit; overflow-wrap: inherit; }\n"
+    "th, td { overflow-wrap: break-word; }\n"
+    "th code, td code { overflow-wrap: break-word; word-break: break-all; }\n"
+    "</style>\n"
+)
+
 FENCE_RE = re.compile(r"^\s*(```|~~~)", re.MULTILINE)
 MD_LINK_RE = re.compile(r"\]\(([^)]+)\)")
 
@@ -231,6 +250,11 @@ def main() -> None:
     out_dir = args.output or Path(tempfile.mkdtemp(prefix="aabp-export-smoke-"))
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    # Reader-wrap header shared by every pandoc render below (HTML + EPUB).
+    header_path = out_dir / "_reader_wrap.html"
+    header_path.write_text(READER_WRAP_CSS, encoding="utf-8")
+    pandoc_header = [f"--include-in-header={header_path}"]
+
     failures: list[str] = []
 
     # 1) per-chapter render + source-vs-render assertions
@@ -243,6 +267,7 @@ def main() -> None:
                 "--from=gfm",
                 "--to=html5",
                 "--standalone",
+                *pandoc_header,
                 f"--output={html_path}",
             ]
         )
@@ -288,6 +313,7 @@ def main() -> None:
             "--to=html5",
             "--standalone",
             "--toc",
+            *pandoc_header,
             f"--metadata=title:{EPUB_TITLE}",
             f"--output={book_html_path}",
         ]
@@ -298,6 +324,7 @@ def main() -> None:
             str(combined_md),
             "--from=gfm",
             "--to=epub",
+            *pandoc_header,
             f"--metadata=title:{EPUB_TITLE}",
             f"--metadata=author:{EPUB_AUTHOR}",
             f"--output={epub_path}",
@@ -361,6 +388,25 @@ def main() -> None:
     print(f"combined <h1> {count_h1(book_html)} / <table> {count_tables(book_html)} / <pre> {count_pre(book_html)}")
     print(f"epub: {epub_path.stat().st_size} bytes")
     print(f"output dir: {out_dir}")
+
+    # 4) reader-wrap invariant: the pre-wrap + table-cell override must
+    # actually reach both artifacts (EPUB members are deflate-compressed;
+    # decompress before searching, mirroring the growth-book smoke).
+    check(
+        "pre-wrap" in book_html,
+        "book.html: reader pre-wrap override missing from rendered output",
+        failures,
+    )
+    with zipfile.ZipFile(epub_path) as archive:
+        wrapped = any(
+            "pre-wrap" in archive.read(name).decode("utf-8", errors="ignore")
+            for name in archive.namelist()
+        )
+    check(
+        wrapped,
+        "book.epub: reader pre-wrap override missing from rendered output",
+        failures,
+    )
 
     if failures:
         print("\nrender smoke FAILURES:", file=sys.stderr)

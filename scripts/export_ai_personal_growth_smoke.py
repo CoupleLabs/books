@@ -113,11 +113,17 @@ EPUB_AUTHOR = "naijoug"
 # pandoc's default stylesheet clips long code lines (pre { overflow: auto },
 # overflow-wrap: normal), which e-readers render as clipped text because they
 # have poor horizontal-scroll support. pre-wrap keeps the default stylesheet
-# and soft-wraps long lines instead.
+# and soft-wraps long lines instead. Table cells additionally get
+# overflow-wrap: break-word so long unbreakable inline-code tokens cannot
+# force a table wider than the reader viewport (rule added 2026-10-30,
+# shared with the agent book after its headless audit found 4 such tables;
+# this book's one known long-ASCII-in-code cell is covered by the same rule).
 READER_WRAP_CSS = (
     "<style>\n"
     "pre { white-space: pre-wrap; overflow-wrap: break-word; }\n"
     "pre code { white-space: inherit; overflow-wrap: inherit; }\n"
+    "th, td { overflow-wrap: break-word; }\n"
+    "th code, td code { overflow-wrap: break-word; word-break: break-all; }\n"
     "</style>\n"
 )
 

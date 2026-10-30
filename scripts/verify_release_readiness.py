@@ -89,7 +89,7 @@ GROWTH_CHECKS: list[tuple[str, list[str]]] = [
     ),
     (
         "growth table overflow audit (headless, skips without Chrome)",
-        [sys.executable, str(SCRIPT_DIR / "audit_growth_table_overflow.py")],
+        [sys.executable, str(SCRIPT_DIR / "audit_table_overflow.py"), "--book", "growth"],
     ),
 ]
 AGENT_REGRESSION: list[tuple[str, list[str]]] = [
@@ -106,6 +106,10 @@ AGENT_CHECKS: list[tuple[str, list[str]]] = [
     (
         "agent best-practices export render smoke",
         [sys.executable, str(SCRIPT_DIR / "export_ai_agent_best_practices_smoke.py")],
+    ),
+    (
+        "agent table overflow audit (headless, skips without Chrome)",
+        [sys.executable, str(SCRIPT_DIR / "audit_table_overflow.py"), "--book", "agent"],
     ),
 ]
 ONLINE_SWEEP: tuple[str, list[str]] = (

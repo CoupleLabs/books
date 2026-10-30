@@ -1,28 +1,31 @@
 #!/usr/bin/env python3
-"""Headless-render table overflow audit for the AI personal growth book.
+"""Headless-render table overflow audit for both numbered books.
 
-Complements export_ai_personal_growth_smoke.py: the smoke test asserts
-structural counts and that the pre-wrap override reaches HTML/EPUB, but
-cannot tell whether tables actually overflow a reader viewport. This
-script renders each chapter HTML with headless Chrome at reader-class and
-phone-class widths and checks that no table is wider than the viewport
-and no cell clips its content (scrollWidth > clientWidth).
+Complements each book's export smoke test: the smoke asserts structural
+counts and (for the growth book) that the pre-wrap override reaches
+HTML/EPUB, but cannot tell whether tables actually overflow a reader
+viewport. This script renders each chapter HTML with headless Chrome at
+reader-class and phone-class widths and checks that no table is wider
+than the viewport and no cell clips its content (scrollWidth >
+clientWidth).
 
 The audit intentionally does NOT require Chrome to exist for the repo's
 other checks to pass: it fails closed only on real overflow findings.
 
 Usage:
-    python3 scripts/audit_growth_table_overflow.py [html_dir]
+    python3 scripts/audit_table_overflow.py --book growth [html_dir]
+    python3 scripts/audit_table_overflow.py --book agent [html_dir]
 
 html_dir defaults to a fresh smoke-test render in a temp directory; pass
-the --output directory of a previous export_ai_personal_growth_smoke.py
-run to reuse its rendered HTML files.
+the --output directory of a previous export smoke run to reuse its
+rendered HTML files.
 
 Requires: Google Chrome (headless) or a chromium binary on PATH.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import shutil
@@ -33,9 +36,12 @@ from html import unescape
 from pathlib import Path
 
 BOOKS_DIR = Path(__file__).resolve().parents[1]
-SMOKE = BOOKS_DIR / "scripts" / "export_ai_personal_growth_smoke.py"
+SMOKES = {
+    "growth": BOOKS_DIR / "scripts" / "export_ai_personal_growth_smoke.py",
+    "agent": BOOKS_DIR / "scripts" / "export_ai_agent_best_practices_smoke.py",
+}
+TEMP_PREFIXES = {"growth": "apg-table-audit-", "agent": "aap-table-audit-"}
 
-# Widest-audited chapters first; all 12 files are audited when present.
 WIDTHS = [800, 420]
 
 INJECT_JS = """
@@ -82,20 +88,33 @@ def find_chrome() -> str | None:
 
 
 def main() -> int:
-    if len(sys.argv) > 2:
-        print("usage: audit_growth_table_overflow.py [html_dir]", file=sys.stderr)
-        return 2
+    parser = argparse.ArgumentParser(
+        description="Headless-render table overflow audit for one numbered book."
+    )
+    parser.add_argument(
+        "--book",
+        choices=sorted(SMOKES),
+        required=True,
+        help="which book's rendered pages to audit",
+    )
+    parser.add_argument(
+        "html_dir",
+        nargs="?",
+        help="reuse the --output dir of a previous export smoke run",
+    )
+    args = parser.parse_args()
+
     chrome = find_chrome()
     if chrome is None:
         print("SKIP: no Chrome/Chromium found for headless render audit")
         return 0
 
-    if len(sys.argv) == 2:
-        html_dir = Path(sys.argv[1])
+    if args.html_dir is not None:
+        html_dir = Path(args.html_dir)
     else:
-        html_dir = Path(tempfile.mkdtemp(prefix="apg-table-audit-"))
+        html_dir = Path(tempfile.mkdtemp(prefix=TEMP_PREFIXES[args.book]))
         proc = subprocess.run(
-            [sys.executable, str(SMOKE), "--output", str(html_dir)],
+            [sys.executable, str(SMOKES[args.book]), "--output", str(html_dir)],
             capture_output=True, text=True,
         )
         print(proc.stdout.strip())
