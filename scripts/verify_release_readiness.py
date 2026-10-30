@@ -80,6 +80,10 @@ GROWTH_CHECKS: list[tuple[str, list[str]]] = [
         [sys.executable, str(SCRIPT_DIR / "verify_ai_personal_growth_refs.py")],
     ),
     (
+        "growth absolutist money-claim sweep",
+        [sys.executable, str(SCRIPT_DIR / "verify_growth_absolutist_sweep.py")],
+    ),
+    (
         "growth export render smoke",
         [sys.executable, str(SCRIPT_DIR / "export_ai_personal_growth_smoke.py")],
     ),
