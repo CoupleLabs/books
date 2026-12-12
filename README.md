@@ -2,6 +2,14 @@
 
 每本书独立维护 Markdown 书稿。当前进度和下一步以各书 README 为准，仓库目录约束见 [AGENTS.md](AGENTS.md)。
 
+## 先做一个任务
+
+| 你想解决什么问题？ | 从这里开始 | 做完后留下什么？ |
+|---|---|---|
+| AI 写得更快，总共省时间了吗？ | 打开[工作流耗时对照表](ai-personal-growth/resources/workflow-time-comparison.md)，先算演示数据，再记录自己的任务 | 一组按相同标准验收的记录，包含准备、执行、检查和返工 |
+| 两个客服 Agent 得分相同，都能上线吗？ | 读[工单评审练习](ai-agent-best-practices/resources/release-review-exercise.md)，先独立裁决，再核对答案 | 两份发布决定，各写清允许范围、关键证据和复审条件 |
+| 切换筛选条件后，怎么又显示旧数据了？ | 读[旧请求不能覆盖更新状态](tech-cards-handbook/chapters/react/stale-request-must-not-overwrite-newer-state.md)，或[按其他症状找卡](tech-cards-handbook/chapters/README.md#按症状找卡) | 一次能复现问题的响应顺序，以及修复后页面应保留的结果 |
+
 ## 书籍入口
 
 | 书名 | 读者与主题 |
@@ -16,6 +24,7 @@
 - 局部修订：读取目标段落和直接相关引用；涉及目录或计数时同步对应索引。
 - 事实更新：核验变化的 API、版本、数据或结论，保留来源和真实访问日期。
 - 发布整理：按该书检查清单复核结构、术语、引用和格式。
+- 了解阅读路径的设计依据，查看[同类项目调研](docs/research/README.md)和[阅读路径优化计划](docs/plans/2026-12-12-reader-paths.md)。
 - 使用本地写作 CLI：查看 [.agents/README.md](.agents/README.md)。它是显式调用的写作工具，不是每次编辑的前置流程。
 
 审查发现默认在对话中汇报；README 只维护当前状态和剩余工作，历史修改可通过 Git 查询。

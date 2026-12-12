@@ -1,12 +1,26 @@
 # 技术卡片随身宝典:技术栈索引
 
-正式内容按技术栈分目录维护;每张卡片是一个独立 Markdown 文件。
+每张卡片解决一个具体问题。排查故障时先看下面的现象，系统学习时从[技术栈目录](#技术栈目录)进入，按各章顺序阅读。
 
-## 阅读方式
+## 按症状找卡
 
-1. 先进入对应技术栈目录。
-2. 按目录 README 的列表顺序阅读。
-3. 遇到具体问题时,直接打开对应卡片。
+先选最接近的一行。复现一次，记下实际结果。修改后重复同一动作，再判断问题是否解决。
+
+| 你看到了什么？ | 先查哪张卡？ | 怎样复核？ |
+|---|---|---|
+| 切换筛选条件后又显示旧数据 | React · [旧请求覆盖新状态](react/stale-request-must-not-overwrite-newer-state.md) | 先选 A 再选 B，让 A 最后返回。页面应保留 B 的结果 |
+| 页面卡顿，输入或滚动时有停顿 | React · [用 Profiler 定位慢组件](react/profiler-measures-before-optimizing.md) | 前后各录一次相同交互，对比慢子树、提交次数和耗时 |
+| 列表和侧栏同时发出重复请求 | React · [相同读取去重](react/request-cache-dedupes-identical-reads.md) | 两处同时读同一缓存键，确认只发一次请求且两处都收到结果 |
+| 父组件每次重建都会重新拉数据 | Flutter · [保持 Future 稳定](flutter/flutter-futurebuilder-stable-future.md) | 分别触发无关重建和用户 ID 变化，核对哪一次发起新请求 |
+| 离开页面后出现 `setState() called after dispose()` | Flutter · [检查 mounted](flutter/flutter-check-mounted-before-setstate.md) | 先退出页面再让请求返回，确认旧页面没有更新或弹提示 |
+| 服务超时后一直重试 | Python · [显式重试策略](python/retry-policy-explicit-not-hidden-loop.md) | 模拟持续超时，核对尝试次数上限和最后返回的错误 |
+| 接口报错时页面直接显示数据库错误 | Go · [隔离内部错误](go/http-handler-hides-internal-errors.md) | 模拟存储失败，核对响应体中只有约定的对外错误信息 |
+| 改一个数据库字段，业务代码也得跟着改 | Rust · [隔离存储行与领域模型](rust/repository-does-not-leak-database-row.md) | 沿返回类型检查字段映射，确认业务层只依赖领域模型 |
+| 依赖超时，调用方却拿到看似正常的空结果 | TypeScript · [由调用方决定降级](typescript/degradation-strategy-at-caller-not-callee.md) | 分别模拟真实空数据和依赖失败，确认调用方能区分两者 |
+| 同一种错误在不同页面出现不同的恢复按钮 | Swift · [错误恢复决策表](swift/swift-error-recovery-decision-table.md) | 对同一场景输入相同领域错误，核对按钮动作、重试和降级标记 |
+| 接手任务时发现目标文件已有修改 | AI Agent · [确认改动归属和授权](ai-agent/dirty-target-file-blocks-continuation.md) | 对照差异和交接记录，分别标出可以继续的部分和需要保留的改动 |
+
+**旧数据和重复请求怎么分？** 如果请求参数不同、较早发出的请求最后才返回，先查回写顺序。如果两个组件同时读取同一份数据，先查请求去重。两种现象同时存在时，分别验证请求次数和最终页面内容。
 
 ## 技术栈目录
 
