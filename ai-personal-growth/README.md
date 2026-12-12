@@ -9,6 +9,8 @@
 
 **先试一次**　AI 缩短了执行时间，检查与返工花了多久？打开[工作流耗时对照表](resources/workflow-time-comparison.md)，先算 A、B 两组一共节省了几分钟，再看表下的解释。换成自己的任务时，按[第四章 4.7](chapters/04-work-efficiency-guide.md)先约定相同的验收条件。
 
+**练习排错**　打开[分页预测表](resources/pagination-worksheet.md)，先用纸笔找出让最后一页空白的最小非空输入。要验证猜想，可以在同一页找到对照命令。
+
 ## 内容结构
 
 | 文件 | 内容 |

@@ -4,6 +4,8 @@
 
 代码块验证:在 `books` 仓库根目录运行 `python3 scripts/verify_react_cards.py`,脚本会抽取本章 `ts`/`tsx`/`typescript` 代码块,写入临时 `.tsx` 源文件,再用一次 TypeScript strict 编译和轻量 React 类型 shim 做批量检查。也可以通过统一入口只验证 React：`python3 scripts/verify_all_cards.py --language React`。
 
+**先试一次**　把[请求回放](../../resources/request-replay.html)下载到本地，用浏览器打开。沿[旧响应回写](stale-request-must-not-overwrite-newer-state.md)、[取消过期读取](abortcontroller-cancels-obsolete-reads.md)、[相同读取去重](request-cache-dedupes-identical-reads.md)的顺序，分别检查谁能写入、何时停止请求、哪些请求可以共享。
+
 ## 性能与渲染阅读线
 
 [`Profiler 先测量`](profiler-measures-before-optimizing.md)、[`useMemo`](usememo-is-not-performance-button.md)、[`useCallback`](usecallback-stabilizes-callback-identity.md)、[`memo`](memo-needs-stable-props.md)、[`稳定 key`](stable-list-key-not-index.md)、[`分页与虚拟列表`](pagination-feeds-virtual-list.md)、[`虚拟窗口`](virtual-list-renders-visible-window.md)、[`加载更多锁`](load-more-lock-prevents-duplicate-requests.md)、[`Suspense/Error Boundary`](suspense-waits-error-boundary-fails.md)、[`React.lazy`](react-lazy-splits-routes-not-random-widgets.md) 和 [`Error Boundary 重试`](error-boundary-reset-retry.md) 可以组成一条性能与渲染阅读线:先用 Profiler 找到真实瓶颈,再决定 `useMemo`、`useCallback` 和 `memo` 是否值得引入;列表场景先分清稳定 key、分页边界、虚拟窗口和加载更多状态;重组件或重路由再用 Suspense、代码分割和 Error Boundary 重试边界控制加载、失败与恢复。这样能避免把性能优化写成"到处包 memo"或"随手 lazy 一切组件"。

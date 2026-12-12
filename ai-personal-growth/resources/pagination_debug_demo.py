@@ -1,6 +1,7 @@
 """A constructed debugging exercise; no model or network access is required.
 
 Run from books/:
+  python3 ai-personal-growth/resources/pagination_debug_demo.py --compare 0 1 10 11
   python3 ai-personal-growth/resources/pagination_debug_demo.py --implementation broken
   python3 ai-personal-growth/resources/pagination_debug_demo.py --implementation fixed
 
@@ -64,8 +65,30 @@ def contract_suite(page_count):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--implementation", choices=("broken", "fixed"), required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--implementation", choices=("broken", "fixed"))
+    mode.add_argument("--compare", type=int, nargs="+", metavar="TOTAL",
+                      help="compare both implementations for one or more totals")
+    parser.add_argument("--page-size", type=int, help="items per page for --compare (default 10)")
     args = parser.parse_args()
+    if args.compare is not None:
+        size = 10 if args.page_size is None else args.page_size
+        try:
+            for total in args.compare:
+                validate(total, size)
+        except ValueError as error:
+            parser.error(str(error))
+        print("| 总数 | 每页 | 整页 | 余数 | 原版 | 修正版 |")
+        print("|---:|---:|---:|---:|---:|---:|")
+        for total in args.compare:
+            full, remaining = divmod(total, size)
+            before = broken_page_count(total, size)
+            after = fixed_page_count(total, size)
+            print(f"| {total} | {size} | {full} | {remaining} | {before} | {after} |")
+        return 0
+    if args.page_size is not None:
+        parser.error("--page-size requires --compare")
+
     implementations = {"broken": broken_page_count, "fixed": fixed_page_count}
     result = unittest.TextTestRunner(verbosity=2).run(
         contract_suite(implementations[args.implementation])

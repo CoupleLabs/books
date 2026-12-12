@@ -10,6 +10,16 @@
 | 两个客服 Agent 得分相同，都能上线吗？ | 读[工单评审练习](ai-agent-best-practices/resources/release-review-exercise.md)，先独立裁决，再核对答案 | 两份发布决定，各写清允许范围、关键证据和复审条件 |
 | 切换筛选条件后，怎么又显示旧数据了？ | 读[旧请求不能覆盖更新状态](tech-cards-handbook/chapters/react/stale-request-must-not-overwrite-newer-state.md)，或[按其他症状找卡](tech-cards-handbook/chapters/README.md#按症状找卡) | 一次能复现问题的响应顺序，以及修复后页面应保留的结果 |
 
+## 先预测，再验证
+
+选一题，先写下预期结果，再只改变一个条件。以下练习都可在本地完成，无需模型账号。
+
+| 练习 | 只改什么？ | 怎样核对？ |
+|---|---|---|
+| [分页为什么多出一页？](ai-personal-growth/resources/pagination-worksheet.md) | 总数不变，换每页条数 | 纸笔画出每页装了几条，或用 Python 3 对照两版结果 |
+| [同样的分数，哪个版本要阻断？](ai-agent-best-practices/resources/trace-exercise.md) | 替换第二条用例的工具事件 | 手算失败编号和原因，或用 Python 3.10+ 与 PyYAML 回放 |
+| [最后显示谁的资料？](tech-cards-handbook/resources/request-replay.html) | 改变响应顺序、成败或请求身份 | 在本地浏览器打开 HTML，先预测再逐步回放。在 GitHub 浏览时先下载这个文件 |
+
 ## 书籍入口
 
 | 书名 | 读者与主题 |
@@ -24,7 +34,7 @@
 - 局部修订：读取目标段落和直接相关引用；涉及目录或计数时同步对应索引。
 - 事实更新：核验变化的 API、版本、数据或结论，保留来源和真实访问日期。
 - 发布整理：按该书检查清单复核结构、术语、引用和格式。
-- 了解阅读路径的设计依据，查看[同类项目调研](docs/research/README.md)和[阅读路径优化计划](docs/plans/2026-12-12-reader-paths.md)。
+- 了解阅读路径的设计依据，查看[同类项目调研](docs/research/README.md)、[第一阶段阅读路径](docs/plans/2026-12-12-reader-paths.md)和[第二阶段练习计划](docs/plans/2026-12-12-phase-2-practice.md)。
 - 使用本地写作 CLI：查看 [.agents/README.md](.agents/README.md)。它是显式调用的写作工具，不是每次编辑的前置流程。
 
 审查发现默认在对话中汇报；README 只维护当前状态和剩余工作，历史修改可通过 Git 查询。
@@ -35,6 +45,7 @@
 
 | 改动 | 检查 |
 |---|---|
+| 分页与轨迹练习的输入、脚本或答案 | `python3 scripts/test_reader_exercises.py`（Python 3.10+，需 PyYAML） |
 | 普通文案 | 审读修改段落，运行 `git diff --check -- <paths>` |
 | 两本书任一本的发布决定前事实基线 | `python3 scripts/verify_release_readiness.py`（单入口：自测回归 + 书稿检查 + 导出渲染 smoke；加 `--online` 附带个人成长书外链巡检） |
 | 技术卡片目录、计数、样本、本地链接或 AI Agent 卡片结构 | `python3 scripts/verify_tech_cards.py --full-only` |

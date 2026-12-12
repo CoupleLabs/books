@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>最后显示谁的资料？ · React 请求回放</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162b43;--muted:#52657b;--edge:#d3dfe9;--blue:#214fc7;--tint:#edf3ff}
+body{margin:0;background:#f4f7fb;color:var(--ink);font:16px/1.65 system-ui,"PingFang SC",sans-serif}
+main{max-width:960px;margin:auto;padding:28px 26px}
+header,.bar,.screen,.controls,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--edge);padding-bottom:15px;font-size:14px;font-weight:600}
+header span{display:flex;align-items:center;gap:10px}
+svg{color:var(--blue)}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.3;letter-spacing:-.035em;margin:24px 0 5px}
+p,h2{margin:0}
+p,small,footer{color:var(--muted)}
+button{background:white;color:inherit;border:1px solid var(--edge);font:inherit;font-weight:600;border-radius:9px;cursor:pointer;padding:9px 16px}
+button:enabled:hover{border-color:var(--blue);box-shadow:0 2px 6px #12386b16}
+:focus-visible{outline:3px solid #6b8dff;outline-offset:3px}
+button:disabled{cursor:default;opacity:.56}
+#reset{background:none;font-size:14px;padding:5px 12px}
+#cases,.pair{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 16px}
+#cases button{font-weight:500;text-align:left}
+#cases b{margin-right:10px;font:600 13px ui-monospace,monospace;color:var(--muted)}
+button[aria-pressed=true]{color:var(--blue);border-color:var(--blue);background:var(--tint);box-shadow:inset 0 0 0 1px var(--blue)}
+#cases [aria-pressed=true] b{color:inherit}
+.lab{padding:24px;border-radius:16px;background:white;border:1px solid var(--edge);box-shadow:0 6px 20px #1c416105}
+h2{font-size:18px}
+#trace{display:flex;gap:8px;list-style:none;padding:0;margin:15px 0 18px}
+li{flex:1;padding:9px 10px;border-radius:7px;background:#f2f5f9;font-size:14px;color:var(--muted);border:1px solid transparent}
+li b{display:block;font:600 14px/1.6 ui-monospace,monospace}
+li.done{color:#254786;background:#edf2ff}
+li[aria-current=step]{background:var(--ink);color:white}
+#question{font-size:15px;font-weight:600}
+#choices{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+#choices button{font-size:14px;padding:6px 14px}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0 14px}
+article{padding:16px 18px;border-radius:12px;background:#fff6ef;color:#904415}
+article+article{background:#eaf8f5;color:#096958}
+article h2{font-size:15px}
+.screen{justify-content:flex-start;margin:12px 0;line-height:1.35;color:var(--ink)}
+.screen b{display:grid;place-items:center;background:#ffffffc9;color:inherit;width:42px;height:42px;border-radius:50%;font:700 22px ui-monospace,monospace;flex:none}
+.screen strong{font-size:20px}
+article p{font-size:14px;color:inherit}
+#note{font-size:15px;color:var(--ink)}
+.controls{margin-top:18px;padding-top:16px;border-top:1px solid var(--edge)}
+#next{background:var(--blue);color:white;min-width:132px}
+a{color:var(--blue);text-underline-offset:4px}
+footer{margin:16px 0;font-size:14px;flex-wrap:wrap}
+@media(max-width:660px){
+ main{padding:14px 12px}header{font-size:12px;padding-bottom:10px}
+ h1{margin-top:16px}p{font-size:14px}
+ #cases,.pair{gap:6px;margin:14px 0}
+ #cases{grid-template-columns:1fr 1fr}
+ #cases button{font-size:14px;text-align:center;padding:7px 2px}
+ #cases b{display:none}
+ .lab{padding:13px}#trace{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:10px 0}
+ li{font-size:13px;padding:5px 7px}
+ article{padding:11px 9px}article h2{font-size:14px}
+ .screen{gap:6px}.screen b{width:28px;height:28px;font-size:15px}.screen strong{font-size:15px}
+ article p,#note{font-size:13px}#choices button{padding:6px 10px}
+ .controls{margin-top:12px;padding-top:12px}#next{min-width:110px;padding:9px}
+}
+</style>
+<main>
+<header>
+  <span><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="16" height="16" rx="3"/><path d="M7 4h14a2 2 0 0 1 2 2v13M6 13h8m-8 4h5"/></svg>技术卡片随身宝典　/　React</span>
+  <button id="reset">重置本题</button>
+</header>
+<h1>最后显示谁的资料？</h1>
+<p>切换用户会发出新请求。按时间线走一遍，看看旧响应能不能改写当前页面。</p>
+<div id="cases" role="group" aria-label="选择案例"></div>
+<section class="lab" aria-label="请求回放">
+  <div class="bar"><h2>事件顺序</h2><small id="step"></small></div>
+  <ol id="trace"></ol>
+  <div id="question">先预测：如果每次返回都写入，最后会看到什么？</div>
+  <div id="choices" role="group" aria-labelledby="question"></div>
+  <div aria-live="polite" aria-atomic="true">
+    <div class="pair">
+      <article><h2>每次返回都写入</h2><div class="screen"><b></b><strong></strong></div><p></p></article>
+      <article><h2>只接受当前请求</h2><div class="screen"><b></b><strong></strong></div><p></p></article>
+    </div>
+    <p id="note"></p>
+  </div>
+  <div class="controls"><small id="current"></small><button id="next">下一步 →</button></div>
+</section>
+<footer>
+  <span>本地模拟，不发送网络请求，也不运行 React。</span>
+  <span>仓库内延伸阅读　<a href="../chapters/react/stale-request-must-not-overwrite-newer-state.md">回到旧请求卡</a>　<a href="../chapters/react/request-cache-dedupes-identical-reads.md">再看请求去重</a></span>
+</footer>
+</main>
+<script>
+const cases = [
+  {name:'旧响应晚到', users:['A','B'], returns:[2,1],
+   lesson:'B 先返回。A 虽然后到，却属于已经离开的页面。'},
+  {name:'旧请求失败', users:['A','B'], returns:[2,1], error:1,
+   lesson:'旧请求的错误也会覆盖 B。成功和失败两个分支都需要核对请求身份。'},
+  {name:'再次选中 A', users:['A','B','A'], returns:[2,3,1],
+   lesson:'第 1 次和第 3 次都查 A，数据版本却不同。只比较用户 ID 会让旧资料覆盖新资料。'},
+  {name:'按顺序返回', users:['A','B'], returns:[1,2],
+   lesson:'最后两侧都是 B。回想第 3 步，左侧曾在已选中 B 时短暂显示 A。只检查最终画面会漏掉这次错误。'}
+];
+const byId = id => document.getElementById(id);
+const next = byId('next');
+const cards = document.querySelectorAll('article');
+let index, events, position, current, prediction;
+
+function button(parent, text, action) {
+  const el = document.createElement('button');
+  el.textContent = text;
+  el.onclick = action;
+  el.setAttribute('aria-pressed','false');
+  parent.append(el);
+  return el;
+}
+
+cases.forEach(({name}, i) => {
+  const tab = button(byId('cases'), name, () => start(i));
+  const number = document.createElement('b');
+  number.textContent = '0' + (i + 1);
+  tab.prepend(number);
+});
+
+function show(card, badge, title, detail) {
+  card.querySelector('b').textContent = badge;
+  card.querySelector('strong').textContent = title;
+  card.querySelector('p').textContent = detail;
+}
+
+function start(i) {
+  index = i;
+  position = current = 0;
+  prediction = null;
+  const {users,returns,error} = cases[i];
+  const requests = users.map((user,j) => ({user,id:j+1}));
+  events = [...requests.map(r => ({...r,send:true})),
+            ...returns.map(id => ({...requests[id-1],failed:id===error}))];
+  Array.from(byId('cases').children).forEach((tab,j) => tab.setAttribute('aria-pressed',j===i));
+  byId('trace').replaceChildren();
+  for (const event of events) {
+    const item = document.createElement('li');
+    const label = document.createElement('b');
+    label.textContent = '#' + event.id + ' · ' + event.user;
+    item.append(label, event.send ? '发出' : event.failed ? '失败' : '成功');
+    byId('trace').append(item);
+  }
+  byId('choices').replaceChildren();
+  for (const r of requests) {
+    const option = button(byId('choices'), (r.id===error?'错误':r.user+' 的资料')+' #'+r.id, () => {
+      prediction = r.id;
+      for (const el of byId('choices').children) el.setAttribute('aria-pressed',el===option);
+      next.disabled = false;
+      byId('note').textContent = '已选 #'+prediction+'。逐步比较两侧，留意开始分歧的那一步。';
+    });
+  }
+  for (const card of cards) show(card,'·','尚未选择','等待第一条请求');
+  byId('step').textContent = '0 / '+events.length;
+  byId('current').textContent = '当前没有请求';
+  byId('note').textContent = '先选一个预测，再点击「下一步」。每个编号代表一次独立请求。';
+  next.textContent = '下一步 →';
+  next.disabled = true;
+}
+
+function advance() {
+  if (position===events.length) {
+    start(index);
+    byId('choices').firstChild.focus();
+    return;
+  }
+  for (const option of byId('choices').children) option.disabled=true;
+  const event = events[position++];
+  const {id,user,send,failed} = event;
+  const steps = byId('trace').children;
+  if (position>1) {
+    steps[position-2].removeAttribute('aria-current');
+    steps[position-2].className='done';
+  }
+  steps[position-1].setAttribute('aria-current','step');
+  byId('step').textContent = position+' / '+events.length;
+  let note;
+  if (send) {
+    current=id;
+    for (const card of cards) show(card,user,'加载中','等待 #'+id+' 返回');
+    byId('current').textContent = '选中 '+user+' · 当前 #'+id;
+    note = '选中 '+user+'，请求 #'+id+' 成为当前请求。';
+  } else {
+    const write = card => show(card,failed?'!':user,failed?'加载失败':user+' 的资料','来自请求 #'+id);
+    write(cards[0]);
+    if (current===id) {
+      write(cards[1]);
+      note = '#'+id+' 仍然有效，两侧都更新。';
+    } else {
+      note = '右侧忽略 #'+id+'，因为当前请求是 #'+current+'。';
+    }
+  }
+  if (position===events.length) {
+    note = (prediction===id?'预测正确。':'预测未命中，左侧保留最后一次写入。')+note+cases[index].lesson;
+    next.textContent = '再试一次';
+  }
+  byId('note').textContent=note;
+}
+
+byId('reset').onclick=()=>start(index);
+next.onclick=advance;
+start(0);
+</script>
+</html>

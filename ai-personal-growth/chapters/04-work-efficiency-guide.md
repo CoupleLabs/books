@@ -377,6 +377,8 @@ AI 参与：AI 生成、修改、总结、排查或执行了什么？
 
 ### 可运行练习：分页为什么多出一页？
 
+先合上答案，打开[分页预测表](../resources/pagination-worksheet.md)，用纸笔判断 10 条和 11 条记录的区别。想换输入复验时，在仓库根目录运行 `python3 ai-personal-growth/resources/pagination_debug_demo.py --compare 10 11`，然后加上 `--page-size 4` 再试一次。
+
 下面是自编的教学缺陷，不是真实事故或模型会话记录。只需 Python 3 标准库；保存[分页排查附件](../resources/pagination_debug_demo.py)，也可从本书阅读包解压后打开。附件并列保留缺陷与修复实现，使用同一份验收检查；它不会自动修改项目。
 
 先明确本例约定：`total` 为非负整数，`page_size` 为正整数，均不接受布尔值；没有记录时页数为 0，整页不加页，有余数才加一页。真实产品也可能要求空列表仍显示第 1 页，采用不同规则前先核对需求，不能直接搬用本例结论。
