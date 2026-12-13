@@ -17,7 +17,6 @@ coverage:
     - python
     - csharp
     - swift
-  optional:
     - typescript
     - rust
     - kotlin
@@ -84,3 +83,37 @@ implementations:
     pros:
       - 等待点显式
       - 与 throws 错误模型组合自然
+  typescript:
+    status: ready
+    code: |
+      async function loadUser(id: string): Promise<{ id: string }> {
+        await Promise.resolve();
+        return { id };
+      }
+
+      loadUser("u1").then(user => console.log(user.id));
+    explanation: "用 Promise 类型声明结果。这里通过已完成的 Promise 演示异步恢复，不发网络请求。"
+    output: "u1"
+  rust:
+    status: ready
+    code: |
+      async fn load_user(id: &str) -> String {
+          id.to_owned()
+      }
+
+      async fn display() {
+          let user = load_user("u1").await;
+          println!("{user}");
+      }
+    explanation: "Rust 2021 版库片段。调用 async fn 只创建 Future，须由执行器驱动 display()。这里只演示等待语法，不引入运行时。"
+  kotlin:
+    status: ready
+    code: |
+      suspend fun loadUser(id: String): String = id
+
+      suspend fun main() {
+          val user = loadUser("u1")
+          println(user)
+      }
+    explanation: "Kotlin/JVM 可在挂起入口直接调用 suspend 函数。本例立即返回，没有新建线程；需要并发任务时再使用协程库。"
+    output: "u1"

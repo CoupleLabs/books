@@ -1,0 +1,192 @@
+id: array-filter
+source: tech-cards-handbook
+title: "数组过滤"
+description: "根据条件筛选数组元素，返回满足条件的新数组"
+category: "数据处理"
+difficulty: "beginner"
+paradigms: ["函数式"]
+tags: ["数组", "筛选", "高阶函数"]
+coverage:
+  required: ["javascript", "typescript", "python", "go", "rust", "java", "csharp", "ruby", "php", "swift", "kotlin", "cpp"]
+implementations:
+  javascript:
+    status: ready
+    shortForm: "numbers.filter(n => n % 2 === 0)"
+    alternativeCode: "numbers.flatMap(n => n % 2 === 0 ? [n] : [])"
+    pitfall: "flatMap 返回空数组可跳过一个值。不要用 filter(Boolean) 筛偶数，它也会丢弃零。"
+    code: |
+      const numbers = [1, 2, 3, 4, 5, 6];
+      const evens = numbers.filter(n => n % 2 === 0);
+      console.log(evens);
+    explanation: "使用 filter 方法筛选偶数"
+    output: "[2, 4, 6]"
+    designRationale: "filter 方法返回新数组，保持原数组不变，符合函数式编程原则"
+    pros: ["简洁", "不可变性", "可链式调用"]
+  typescript:
+    status: ready
+    shortForm: "numbers.filter(n => n % 2 === 0)"
+    alternativeCode: "numbers.flatMap(n => n % 2 === 0 ? [n] : [])"
+    pitfall: "flatMap 返回空数组可跳过一个值。不要用 filter(Boolean) 筛偶数，它也会丢弃零。"
+    code: |
+      const numbers: readonly number[] = [1, 2, 3, 4, 5, 6];
+      const result = numbers.filter(n => n % 2 === 0);
+      console.log(result);
+    explanation: "只读数组限制通过该引用修改输入。filter 保留通过偶数判断的值，顺序不变。"
+    output: "[2, 4, 6]"
+  python:
+    status: ready
+    shortForm: "[n for n in numbers if n % 2 == 0]"
+    alternativeCode: "list(filter(lambda n: n % 2 == 0, numbers))"
+    pitfall: "filter 返回迭代器。需要列表时显式转换，避免把已耗尽的迭代器再读一次。"
+    code: |
+      numbers = [1, 2, 3, 4, 5, 6]
+      evens = [n for n in numbers if n % 2 == 0]
+      print(evens)
+    explanation: "使用列表推导式和条件表达式进行过滤"
+    output: "[2, 4, 6]"
+    designRationale: "列表推导式是 Python 中最惯用的过滤方式"
+    pros: ["可读性强", "性能优秀", "简洁"]
+  go:
+    status: ready
+    shortForm: "if n%2 == 0 { evens = append(evens, n) }"
+    alternativeCode: "var out []int\nfor _, n := range numbers {\n    if n%2 != 0 { continue }\n    out = append(out, n)\n}"
+    pitfall: "没有命中时这个版本返回 nil 切片；主例返回长度为零的非 nil 切片。"
+    code: |
+      package main
+
+      import "fmt"
+
+      func main() {
+          numbers := []int{1, 2, 3, 4, 5, 6}
+          evens := make([]int, 0, len(numbers))
+          for _, n := range numbers {
+              if n%2 == 0 {
+                  evens = append(evens, n)
+              }
+          }
+          fmt.Println(evens)
+      }
+    explanation: "用独立切片收集偶数。预分配容量时把长度设为零，避免在结果前面留下零值。"
+    output: "[2 4 6]"
+  rust:
+    status: ready
+    shortForm: "numbers.into_iter().filter(|n| n % 2 == 0).collect::<Vec<_>>()"
+    alternativeCode: "numbers.iter().copied().filter(|n| n % 2 == 0).collect::<Vec<_>>()"
+    pitfall: "这里复制 i32 值以保留原向量。copied 要求元素类型实现 Copy。"
+    code: |
+      fn main() {
+          let numbers = vec![1, 2, 3, 4, 5, 6];
+          let evens: Vec<i32> = numbers.into_iter().filter(|n| n % 2 == 0).collect();
+          println!("{:?}", evens);
+      }
+    explanation: "使用迭代器的 filter 方法进行筛选"
+    output: "[2, 4, 6]"
+    designRationale: "Rust 的迭代器提供零成本抽象，编译后性能与手写循环相同"
+    pros: ["零成本抽象", "类型安全", "惰性求值"]
+  java:
+    status: ready
+    shortForm: "numbers.stream().filter(n -> n % 2 == 0).toList()"
+    alternativeCode: "var out = new java.util.ArrayList<Integer>();\nfor (int n : numbers) if (n % 2 == 0) out.add(n);"
+    pitfall: "避免一边遍历一边删除原列表元素，使用独立的目标列表。"
+    code: |
+      import java.util.List;
+
+      class Example {
+          public static void main(String[] args) {
+              var numbers = List.of(1, 2, 3, 4, 5, 6);
+              var result = numbers.stream()
+                  .filter(n -> n % 2 == 0)
+                  .toList();
+              System.out.println(result);
+          }
+      }
+    explanation: "Java 21 的 Stream.filter 在 toList 时求值，结果列表不可修改。"
+    output: "[2, 4, 6]"
+  csharp:
+    status: ready
+    shortForm: "numbers.Where(n => n % 2 == 0).ToArray()"
+    alternativeCode: "Array.FindAll(numbers, n => n % 2 == 0)"
+    pitfall: "FindAll 返回数组，Where 只创建查询。若需要固定结果，调用 ToArray。"
+    code: |
+      using System;
+      using System.Linq;
+
+      int[] numbers = [1, 2, 3, 4, 5, 6];
+      var result = numbers.Where(n => n % 2 == 0).ToArray();
+      Console.WriteLine("[" + string.Join(", ", result) + "]");
+    explanation: "C# 12 使用 LINQ 的 Where 按条件筛选，ToArray 立即枚举并保存结果。"
+    output: "[2, 4, 6]"
+  ruby:
+    status: ready
+    shortForm: "numbers.select(&:even?)"
+    alternativeCode: "numbers.reject(&:odd?)"
+    pitfall: "reject 删除符合条件的值，谓词方向与 select 相反。"
+    code: |
+      numbers = [1, 2, 3, 4, 5, 6]
+      evens = numbers.select(&:even?)
+      p evens
+    explanation: "select 返回新的数组，保留 even? 为真的元素。"
+    output: "[2, 4, 6]"
+  php:
+    status: ready
+    shortForm: "array_values(array_filter($numbers, fn($n) => $n % 2 === 0))"
+    alternativeCode: "$out = [];\nforeach ($numbers as $n) {\n    if ($n % 2 === 0) { $out[] = $n; }\n}"
+    pitfall: "array_filter 保留原键。若结果要编码为 JSON 数组，先确保数字索引连续。"
+    code: |
+      <?php
+      $numbers = [1, 2, 3, 4, 5, 6];
+      $evens = array_values(array_filter($numbers, fn($n) => $n % 2 === 0));
+      print_r($evens);
+    explanation: "array_filter 按谓词筛选，array_values 重置数字索引"
+    output: "Array ( [0] => 2 [1] => 4 [2] => 6 )"
+    designRationale: "array_filter 默认保留原键，需要紧凑索引时配合 array_values"
+    pros: ["语义清晰", "支持复杂谓词"]
+    cons: ["默认保留键容易踩坑"]
+  swift:
+    status: ready
+    shortForm: "numbers.filter { $0 % 2 == 0 }"
+    alternativeCode: "numbers.compactMap { $0.isMultiple(of: 2) ? $0 : nil }"
+    pitfall: "compactMap 会丢弃 nil，也可同时转换值。只做筛选时 filter 更直接。"
+    code: |
+      let numbers = [1, 2, 3, 4, 5, 6]
+      let result = numbers.filter { $0 % 2 == 0 }
+      print(result)
+    explanation: "闭包的 $0 代表当前元素。filter 返回按原顺序排列的偶数。"
+    output: "[2, 4, 6]"
+  kotlin:
+    status: ready
+    shortForm: "numbers.filter { it % 2 == 0 }"
+    alternativeCode: "numbers.filterNot { it % 2 != 0 }"
+    pitfall: "filterNot 保留谓词为假的值。用余数不等于零判断奇数也适用于负数。"
+    code: |
+      fun main() {
+          val numbers = listOf(1, 2, 3, 4, 5, 6)
+          val evens = numbers.filter { it % 2 == 0 }
+          println(evens)
+      }
+    explanation: "使用 filter 高阶函数和 lambda 表达式"
+    output: "[2, 4, 6]"
+    designRationale: "Kotlin 的集合操作符简洁且类型安全"
+    pros: ["简洁", "类型安全", "表达力强"]
+  cpp:
+    status: ready
+    shortForm: "std::copy_if(numbers.begin(), numbers.end(), std::back_inserter(evens), [](int n) { return n % 2 == 0; });"
+    alternativeCode: "std::vector<int> out;\nfor (int n : numbers) if (n % 2 == 0) out.push_back(n);"
+    pitfall: "循环将匹配项追加到新向量，不要在遍历时向原向量追加。"
+    code: |
+      #include <iostream>
+      #include <vector>
+      #include <algorithm>
+
+      int main() {
+          std::vector<int> numbers{1, 2, 3, 4, 5, 6};
+          std::vector<int> evens;
+          std::copy_if(numbers.begin(), numbers.end(),
+                       std::back_inserter(evens),
+                       [](int n) { return n % 2 == 0; });
+          for (int n : evens) std::cout << n << ' ';
+      }
+    explanation: "std::copy_if 配合 back_inserter 把符合条件的元素追加到目标容器"
+    output: "2 4 6 "
+    designRationale: "C++20 ranges 也可写成 numbers | views::filter(...)，更声明式"
+    pros: ["与 STL 通用算法体系一致", "高效"]

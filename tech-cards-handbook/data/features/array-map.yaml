@@ -1,0 +1,196 @@
+id: array-map
+source: tech-cards-handbook
+title: "数组映射"
+description: "将数组中的每个元素通过函数转换为新值，生成新数组"
+category: "数据处理"
+difficulty: "beginner"
+paradigms: ["函数式"]
+tags: ["数组", "转换", "高阶函数"]
+coverage:
+  required: ["javascript", "typescript", "python", "go", "rust", "java", "csharp", "ruby", "php", "swift", "kotlin", "cpp"]
+implementations:
+  javascript:
+    status: ready
+    shortForm: "numbers.map(n => n * 2)"
+    alternativeCode: "Array.from(numbers, n => n * 2)"
+    pitfall: "Array.from 可以边收集边转换。map 跳过稀疏数组的空槽，Array.from 会为它们传入 undefined。"
+    code: |
+      const numbers = [1, 2, 3, 4, 5];
+      const doubled = numbers.map(n => n * 2);
+      console.log(doubled);
+    explanation: "使用内置的 map 方法对数组进行转换"
+    output: "[2, 4, 6, 8, 10]"
+    designRationale: "JavaScript 的 map 方法是函数式编程的核心，返回新数组而不修改原数组"
+    pros: ["简洁", "不可变性", "链式调用"]
+    references: [{"title": "Array.prototype.map()", "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/map"}]
+  typescript:
+    status: ready
+    shortForm: "numbers.map(n => n * 2)"
+    alternativeCode: "Array.from(numbers, n => n * 2)"
+    pitfall: "Array.from 可以边收集边转换。map 跳过稀疏数组的空槽，Array.from 会为它们传入 undefined。"
+    code: |
+      const numbers: readonly number[] = [1, 2, 3, 4, 5];
+      const result = numbers.map(n => n * 2);
+      console.log(result);
+    explanation: "只读数组限制通过该引用修改输入。map 为每个元素返回翻倍后的值。"
+    output: "[2, 4, 6, 8, 10]"
+  python:
+    status: ready
+    shortForm: "[n * 2 for n in numbers]"
+    alternativeCode: "list(map(lambda n: n * 2, numbers))"
+    pitfall: "map 返回迭代器，若要反复遍历结果，先转成列表。"
+    code: |
+      numbers = [1, 2, 3, 4, 5]
+      doubled = [n * 2 for n in numbers]
+      print(doubled)
+    explanation: "使用列表推导式进行数组转换"
+    output: "[2, 4, 6, 8, 10]"
+    designRationale: "Python 的列表推导式是最 Pythonic 的方式，比 map 函数更直观"
+    pros: ["可读性强", "性能好", "简洁"]
+  go:
+    status: ready
+    shortForm: "for i, n := range numbers { doubled[i] = n * 2 }"
+    alternativeCode: "out := make([]int, 0, len(numbers))\nfor _, n := range numbers { out = append(out, n*2) }"
+    pitfall: "按下标赋值要先分配长度；用 append 时只预留容量。"
+    code: |
+      package main
+
+      import "fmt"
+
+      func main() {
+      	numbers := []int{1, 2, 3, 4, 5}
+      	doubled := make([]int, len(numbers))
+      	for i, n := range numbers {
+      		doubled[i] = n * 2
+      	}
+      	fmt.Println(doubled)
+      }
+    explanation: "Go 没有内置 map 函数，使用 for 循环手动实现"
+    output: "[2 4 6 8 10]"
+    designRationale: "Go 强调显式和简单，避免过度抽象"
+    pros: ["性能高", "代码清晰"]
+    cons: ["代码较长", "需要手动管理"]
+  rust:
+    status: ready
+    shortForm: "numbers.iter().map(|n| n * 2).collect::<Vec<_>>()"
+    alternativeCode: "let mut out = Vec::new();\nfor &n in &numbers { out.push(n * 2); }"
+    pitfall: "借用遍历保留原向量。只调用 map 而不消费迭代器不会产生新向量。"
+    code: |
+      fn main() {
+          let numbers = vec![1, 2, 3, 4, 5];
+          let doubled: Vec<i32> = numbers.iter().map(|n| n * 2).collect();
+          println!("{:?}", doubled);
+      }
+    explanation: "使用迭代器的 map 方法和 collect 收集结果"
+    output: "[2, 4, 6, 8, 10]"
+    designRationale: "Rust 的迭代器是零成本抽象，编译后性能与手写循环相同"
+    pros: ["零成本抽象", "类型安全", "惰性求值"]
+  java:
+    status: ready
+    shortForm: "numbers.stream().map(n -> n * 2).toList()"
+    alternativeCode: "var out = new java.util.ArrayList<Integer>();\nfor (int n : numbers) out.add(n * 2);"
+    pitfall: "需要可修改的结果时使用 ArrayList，Stream.toList 的结果不可修改。"
+    code: |
+      import java.util.List;
+
+      class Example {
+          public static void main(String[] args) {
+              var numbers = List.of(1, 2, 3, 4, 5);
+              var result = numbers.stream()
+                  .map(n -> n * 2)
+                  .toList();
+              System.out.println(result);
+          }
+      }
+    explanation: "Java 21 的 Stream.map 在 toList 时求值，结果列表不可修改。"
+    output: "[2, 4, 6, 8, 10]"
+  csharp:
+    status: ready
+    shortForm: "numbers.Select(n => n * 2).ToArray()"
+    alternativeCode: "Array.ConvertAll(numbers, n => n * 2)"
+    pitfall: "ConvertAll 需要数组；Select 可以作用于序列，枚举时才计算。"
+    code: |
+      using System;
+      using System.Linq;
+
+      int[] numbers = [1, 2, 3, 4, 5];
+      var result = numbers.Select(n => n * 2).ToArray();
+      Console.WriteLine("[" + string.Join(", ", result) + "]");
+    explanation: "C# 12 使用 LINQ 的 Select 转换元素，ToArray 立即枚举并保存结果。"
+    output: "[2, 4, 6, 8, 10]"
+  ruby:
+    status: ready
+    shortForm: "numbers.map { |n| n * 2 }"
+    alternativeCode: "numbers.collect { |n| n * 2 }"
+    pitfall: "collect 与 map 等价。带叹号的 map! 会修改接收者。"
+    code: |
+      numbers = [1, 2, 3, 4, 5]
+      doubled = numbers.map { |n| n * 2 }
+      puts doubled.inspect
+    explanation: "使用 map 方法和代码块进行转换"
+    output: "[2, 4, 6, 8, 10]"
+    designRationale: "Ruby 的代码块语法使得高阶函数调用非常自然和优雅"
+    pros: ["语法优雅", "简洁", "表达力强"]
+  php:
+    status: ready
+    shortForm: "array_map(fn($n) => $n * 2, $numbers)"
+    alternativeCode: "$out = [];\nforeach ($numbers as $n) { $out[] = $n * 2; }"
+    pitfall: "追加写法重建数字索引；单数组 array_map 保留原键。"
+    code: |
+      <?php
+      $numbers = [1, 2, 3, 4, 5];
+      $doubled = array_map(fn($n) => $n * 2, $numbers);
+      print_r($doubled);
+    explanation: "使用内置 array_map 函数配合箭头函数进行数组转换"
+    output: "Array ( [0] => 2 [1] => 4 [2] => 6 [3] => 8 [4] => 10 )"
+    designRationale: "PHP 7.4+ 的箭头函数让回调写法更紧凑，array_map 返回新数组而不修改原数组"
+    pros: ["内置高阶函数", "保留键名(单数组场景)", "语法紧凑"]
+    references: [{"title": "array_map - PHP Manual", "url": "https://www.php.net/manual/en/function.array-map.php"}]
+  swift:
+    status: ready
+    shortForm: "numbers.map { $0 * 2 }"
+    alternativeCode: "Array(numbers.lazy.map { $0 * 2 })"
+    pitfall: "lazy 延后转换，外层 Array 会立即消费序列。"
+    code: |
+      let numbers = [1, 2, 3, 4, 5]
+      let result = numbers.map { $0 * 2 }
+      print(result)
+    explanation: "闭包的 $0 代表当前元素。map 返回与输入等长的新数组。"
+    output: "[2, 4, 6, 8, 10]"
+  kotlin:
+    status: ready
+    shortForm: "numbers.map { it * 2 }"
+    alternativeCode: "numbers.asSequence().map { it * 2 }.toList()"
+    pitfall: "Sequence 在终端操作时求值；短列表只做一次转换时通常无需额外包装。"
+    code: |
+      fun main() {
+          val numbers = listOf(1, 2, 3, 4, 5)
+          val doubled = numbers.map { it * 2 }
+          println(doubled)
+      }
+    explanation: "List.map 立即生成新列表，it 为当前数字。"
+    output: "[2, 4, 6, 8, 10]"
+  cpp:
+    status: ready
+    shortForm: "std::transform(numbers.begin(), numbers.end(), doubled.begin(), [](int n) { return n * 2; });"
+    alternativeCode: "std::vector<int> out;\nfor (int n : numbers) out.push_back(n * 2);"
+    pitfall: "向 begin() 写入前目标需有足够元素，单独 reserve 只改变容量。"
+    code: |
+      #include <iostream>
+      #include <vector>
+      #include <algorithm>
+
+      int main() {
+          std::vector<int> numbers{1, 2, 3, 4, 5};
+          std::vector<int> doubled(numbers.size());
+          std::transform(numbers.begin(), numbers.end(),
+                         doubled.begin(),
+                         [](int n) { return n * 2; });
+          for (int n : doubled) std::cout << n << ' ';
+      }
+    explanation: "使用 std::transform 算法和 lambda 对容器逐元素映射"
+    output: "2 4 6 8 10"
+    designRationale: "STL 算法配合 lambda 是 C++11 之后的现代写法，编译器可以充分优化"
+    pros: ["零成本抽象", "类型安全", "可与任意容器/迭代器配合"]
+    cons: ["需预分配目标容器(或用 back_inserter)"]
+    references: [{"title": "std::transform - cppreference", "url": "https://en.cppreference.com/w/cpp/algorithm/transform"}]

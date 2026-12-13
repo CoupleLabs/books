@@ -12,16 +12,7 @@ tags:
   - 异常
   - Result
 coverage:
-  required:
-    - javascript
-    - go
-    - rust
-    - java
-    - php
-  optional:
-    - python
-    - swift
-    - typescript
+  required: ["javascript", "typescript", "python", "go", "rust", "java", "csharp", "ruby", "php", "swift", "kotlin", "cpp"]
 implementations:
   javascript:
     status: ready
@@ -118,3 +109,110 @@ implementations:
     pros:
       - 调用边界明确
       - 可按异常类型处理
+  python:
+    status: ready
+    code: |
+      def divide(a: int, b: int) -> float:
+          if b == 0:
+              raise ValueError("divisor cannot be zero")
+          return a / b
+
+      try:
+          print(divide(10, 0))
+      except ValueError as exc:
+          print(exc)
+    explanation: "在除法前校验参数，只捕获约定的 ValueError，其他异常继续传播。"
+    output: "divisor cannot be zero"
+  typescript:
+    status: ready
+    code: |
+      function divide(a: number, b: number): number {
+        if (b === 0) throw new RangeError("divisor cannot be zero");
+        return a / b;
+      }
+
+      try {
+        console.log(divide(10, 0));
+      } catch (error: unknown) {
+        if (!(error instanceof RangeError)) throw error;
+        console.log(error.message);
+      }
+    explanation: "显式拒绝零除数。捕获值先按 unknown 对待，确认类型后再读取消息。"
+    output: "divisor cannot be zero"
+  swift:
+    status: ready
+    code: |
+      enum DivisionError: Error { case zeroDivisor }
+
+      func divide(_ a: Double, by b: Double) throws -> Double {
+          guard b != 0 else { throw DivisionError.zeroDivisor }
+          return a / b
+      }
+
+      do {
+          print(try divide(10, by: 0))
+      } catch DivisionError.zeroDivisor {
+          print("divisor cannot be zero")
+      } catch {
+          print(error)
+      }
+    explanation: "throws 标注失败路径，catch 分别处理特定枚举值和其他错误。"
+    output: "divisor cannot be zero"
+  csharp:
+    status: ready
+    code: |
+      using System;
+
+      static double Divide(double a, double b) =>
+          b == 0 ? throw new DivideByZeroException("divisor cannot be zero") : a / b;
+
+      try { Console.WriteLine(Divide(10, 0)); }
+      catch (DivideByZeroException error) { Console.WriteLine(error.Message); }
+    explanation: "浮点除法前主动检查零值，调用处只处理除零异常。"
+    output: "divisor cannot be zero"
+  ruby:
+    status: ready
+    code: |
+      def divide(a, b)
+        raise ArgumentError, "divisor cannot be zero" if b.zero?
+        a.fdiv(b)
+      end
+
+      begin
+        puts divide(10, 0)
+      rescue ArgumentError => error
+        puts error.message
+      end
+    explanation: "用 raise 拒绝无效参数，在调用处通过 rescue 捕获指定异常。"
+    output: "divisor cannot be zero"
+  kotlin:
+    status: ready
+    code: |
+      fun divide(a: Double, b: Double): Double {
+          require(b != 0.0) { "divisor cannot be zero" }
+          return a / b
+      }
+
+      fun main() {
+          try { println(divide(10.0, 0.0)) }
+          catch (e: IllegalArgumentException) { println(e.message) }
+      }
+    explanation: "require 检查前置条件，失败时抛出 IllegalArgumentException。"
+    output: "divisor cannot be zero"
+  cpp:
+    status: ready
+    code: |
+      #include <iostream>
+      #include <stdexcept>
+
+      double divide(double a, double b) {
+          if (b == 0) throw std::invalid_argument("divisor cannot be zero");
+          return a / b;
+      }
+
+      int main() {
+          try { std::cout << divide(10, 0); }
+          catch (const std::invalid_argument& e) { std::cout << e.what(); }
+      }
+    explanation: "用标准异常传递失败原因，按常量引用捕获异常。"
+    output: "divisor cannot be zero"
