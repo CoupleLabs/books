@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Offline manuscript, asset, interactive-contract, and built-site verifier
-for 《你好，智能搭档》 (ai-family-handbook).
+for 《AI 游乐园》 (ai-family-handbook).
 
 Checks:
   1. Markdown structure across README.md, chapters/*.md, resources/samples/*.md:
@@ -226,6 +226,18 @@ def verify_dist(errors: list[str]) -> None:
     for page in expected_pages:
         if not page.exists():
             errors.append(f"dist missing expected rendered page: {page.relative_to(ROOT)}")
+
+    index_html = DIST_DIR / "index.html"
+    if index_html.exists():
+        index_text = index_html.read_text(encoding="utf-8")
+        if 'class="cartoon-home"' not in index_text:
+            errors.append("dist/index.html missing CartoonHome container (.cartoon-home)")
+
+    assets_dir = DIST_DIR / "assets"
+    css_files = sorted(assets_dir.glob("*.css")) if assets_dir.exists() else []
+    hide_re = re.compile(r"\.cartoon-home\s*~\s*\.main\s+\.vp-doc\s*\{\s*display:\s*none")
+    if not any(hide_re.search(css.read_text(encoding="utf-8")) for css in css_files):
+        errors.append("dist CSS missing base-agnostic .cartoon-home ~ .main .vp-doc { display: none } rule")
 
 
 HEADLESS_PROBE_JS = """

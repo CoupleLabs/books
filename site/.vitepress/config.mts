@@ -42,7 +42,7 @@ export default defineConfig({
     ]
   },
   lang: 'zh-CN',
-  title: '你好，智能搭档',
+  title: 'AI 游乐园',
   description: '一本可以动手捏的家庭 AI 绘本闯关书',
   base,
   // Lock warm sunny picture-book appearance instead of cold developer dark-mode
@@ -70,7 +70,7 @@ export default defineConfig({
     ['meta', { name: 'theme-color', content: '#fff8e7' }]
   ],
   themeConfig: {
-    siteTitle: '你好，智能搭档',
+    siteTitle: 'AI 游乐园',
     // Hide developer-style right-side API TOC tree for clean storybook layout
     aside: false,
     outline: {

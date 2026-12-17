@@ -62,8 +62,8 @@ body {
 }
 
 /* Hide raw markdown index dump when CartoonHome is active */
-.vp-doc._books_index {
-  display: none;
+.cartoon-home ~ .main .vp-doc {
+  display: none !important;
 }
 
 /* Top Navbar -> Chunky Illustrated Header */
@@ -155,7 +155,7 @@ body {
 .VPDoc:not(.has-sidebar) .container {
   max-width: 1040px !important;
 }
-.vp-doc:not(._books_index) {
+.vp-doc {
   background: var(--paper-card);
   border: 3px solid var(--ink);
   border-radius: 28px;
@@ -164,7 +164,7 @@ body {
 }
 
 @media (max-width: 640px) {
-  .vp-doc:not(._books_index) {
+  .vp-doc {
     padding: 1.25rem 1.05rem 1.6rem;
     border-radius: 20px;
     border-width: 2.5px;

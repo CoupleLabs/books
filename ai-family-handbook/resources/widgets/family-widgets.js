@@ -1,5 +1,5 @@
 /**
- * Tactile Cartoon Toy Interactive Widgets for 《你好，智能搭档》.
+ * Tactile Cartoon Toy Interactive Widgets for 《AI 游乐园》.
  * Designed with hand-drawn SVG mascots, real rendered mini-tables, lined memo pads,
  * and minimal emoji clutter for an authentic illustrated picture-book feel.
  */
@@ -35,6 +35,10 @@ function svgDeskBot(mood = 'dizzy') {
 
 function escapeHtml(str) {
   return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function escapeAttr(str) {
+  return escapeHtml(str).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 /** Converts Markdown pipe tables inside widget replies into real cartoon HTML tables */
@@ -1382,12 +1386,12 @@ function renderCodingTimeline(el) {
                   <div style="margin-bottom:0.65rem">
                     <div style="font-size:0.88rem;font-weight:800;margin-bottom:0.3rem">借用设备：高清便携投影仪 × 1 台</div>
                     <label style="font-size:0.84rem;font-weight:700;color:#5c5146;display:block;margin-bottom:0.3rem">
-                      借用事由 ${ver >= 3 ? `<span style="float:right;color:${noteText.length >= 30 ? '#d96b12' : '#5c5146'}">${noteText.length} / 30 字</span>` : ''}
+                      借用事由 ${ver >= 3 ? `<span id="fw-proto-count" style="float:right;color:${noteText.length >= 30 ? '#d96b12' : '#5c5146'}">${noteText.length} / 30 字</span>` : ''}
                     </label>
                     <input
                       type="text"
                       id="fw-proto-input"
-                      value="${noteText.replace(/"/g, '&quot;')}"
+                      value="${escapeAttr(noteText)}"
                       ${ver >= 3 ? 'maxlength="30"' : ''}
                       ${isSubmitting && ver >= 2 ? 'disabled' : ''}
                       style="width:100%;box-sizing:border-box;padding:0.52rem 0.72rem;border-radius:12px;border:2.2px solid #2d2620;font-size:0.92rem;background:#fffdf7;color:#2d2620"
@@ -1408,7 +1412,7 @@ function renderCodingTimeline(el) {
                   </div>
                 `
             }
-            ${protoToast ? `<div class="fw-feedback ${isOfflineMock ? 'is-warn' : 'is-right'}" style="margin-top:0.75rem"><strong>${protoToast}</strong></div>` : ''}
+            ${protoToast ? `<div class="fw-feedback ${isOfflineMock ? 'is-warn' : 'is-right'}" style="margin-top:0.75rem"><strong>${escapeHtml(protoToast)}</strong></div>` : ''}
           </div>
         `
             : `
@@ -1469,7 +1473,11 @@ function renderCodingTimeline(el) {
     if (inputEl) {
       inputEl.addEventListener('input', (e) => {
         noteText = e.target.value;
-        if (ver >= 3) draw();
+        const countEl = el.querySelector('#fw-proto-count');
+        if (countEl) {
+          countEl.textContent = `${noteText.length} / 30 字`;
+          countEl.style.color = noteText.length >= 30 ? '#d96b12' : '#5c5146';
+        }
       });
     }
 
@@ -1673,7 +1681,8 @@ const GLOSSARY_ITEMS = [
 function renderAppendixQuickref(el) {
   let query = '';
   const presets = ['全部', '第 1 关', 'Few-shot', 'RAG', 'Workflow', 'Skills', 'Loop', 'DSH'];
-  const draw = () => {
+
+  const renderGlossaryCards = () => {
     const q = query.trim().toLowerCase();
     const list =
       !q || q === '全部'
@@ -1681,76 +1690,76 @@ function renderAppendixQuickref(el) {
         : GLOSSARY_ITEMS.filter(
             (i) => i.term.toLowerCase().includes(q) || i.plain.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q)
           );
-
-    el.innerHTML = `
-      <div class="fw-card">
-        <div class="fw-header">
-          <span class="fw-badge fw-badge-blue">百宝箱速查抽屉</span>
-          <span class="fw-title">听不懂黑话时点一下：八大概念大白话翻译器</span>
-        </div>
-        <div class="fw-lego-bar" style="margin-top:0">
-          ${presets
-            .map(
-              (p) => `
-            <button type="button" class="fw-pill ${(query === '' && p === '全部') || query === p ? 'is-active' : ''}" data-preset="${p}">
-              ${p}
-            </button>
+    const grid = el.querySelector('#fw-glossary-grid');
+    if (grid) {
+      grid.innerHTML =
+        list.length === 0
+          ? '<div class="fw-empty-floor">没翻到这个词，换个词试试看！</div>'
+          : list
+              .map(
+                (item) => `
+            <div class="fw-rag-card">
+              <div class="fw-rag-id">${escapeHtml(item.tag)}</div>
+              <div class="fw-rag-title">${escapeHtml(item.term)}</div>
+              <div class="fw-rag-body">${escapeHtml(item.plain)}</div>
+            </div>
           `
-            )
-            .join('')}
-        </div>
-        <input
-          type="search"
-          id="fw-glossary-q"
-          placeholder="也可以直接打字搜：比如 慢模型、卡带、小课桌、刹车……"
-          value="${query === '全部' ? '' : query.replace(/"/g, '&quot;')}"
-          style="width:100%;box-sizing:border-box;padding:0.58rem 0.85rem;margin-bottom:0.9rem;border-radius:14px;border:2.5px solid #2d2620;font-size:0.92rem;background:#fff;color:#2d2620"
-        />
-        <div class="fw-desk-grid">
-          ${
-            list.length === 0
-              ? '<div class="fw-empty-floor">没翻到这个词，换个词试试看！</div>'
-              : list
-                  .map(
-                    (item) => `
-                <div class="fw-rag-card">
-                  <div class="fw-rag-id">${item.tag}</div>
-                  <div class="fw-rag-title">${item.term}</div>
-                  <div class="fw-rag-body">${item.plain}</div>
-                </div>
-              `
-                  )
-                  .join('')
-          }
-        </div>
-      </div>
-    `;
-
-    el.querySelectorAll('button[data-preset]').forEach((b) =>
-      b.addEventListener('click', () => {
-        const val = b.getAttribute('data-preset');
-        query = val === '全部' ? '' : val;
-        draw();
-      })
-    );
-
-    const inp = el.querySelector('#fw-glossary-q');
-    if (inp) {
-      inp.addEventListener('input', (e) => {
-        const pos = e.target.selectionStart;
-        query = e.target.value;
-        draw();
-        const nextInp = el.querySelector('#fw-glossary-q');
-        if (nextInp) {
-          nextInp.focus();
-          try {
-            nextInp.setSelectionRange(pos, pos);
-          } catch {}
-        }
-      });
+              )
+              .join('');
     }
+    el.querySelectorAll('button[data-preset]').forEach((b) => {
+      const p = b.getAttribute('data-preset');
+      const active = (query === '' && p === '全部') || query === p;
+      b.classList.toggle('is-active', active);
+    });
   };
-  draw();
+
+  el.innerHTML = `
+    <div class="fw-card">
+      <div class="fw-header">
+        <span class="fw-badge fw-badge-blue">百宝箱速查抽屉</span>
+        <span class="fw-title">听不懂黑话时点一下：八大概念大白话翻译器</span>
+      </div>
+      <div class="fw-lego-bar" style="margin-top:0">
+        ${presets
+          .map(
+            (p) => `
+          <button type="button" class="fw-pill ${p === '全部' ? 'is-active' : ''}" data-preset="${escapeAttr(p)}">
+            ${escapeHtml(p)}
+          </button>
+        `
+          )
+          .join('')}
+      </div>
+      <input
+        type="search"
+        id="fw-glossary-q"
+        placeholder="也可以直接打字搜：比如 慢模型、卡带、小课桌、刹车……"
+        value="${query === '全部' ? '' : escapeAttr(query)}"
+        style="width:100%;box-sizing:border-box;padding:0.58rem 0.85rem;margin-bottom:0.9rem;border-radius:14px;border:2.5px solid #2d2620;font-size:0.92rem;background:#fff;color:#2d2620"
+      />
+      <div class="fw-desk-grid" id="fw-glossary-grid"></div>
+    </div>
+  `;
+
+  const inp = el.querySelector('#fw-glossary-q');
+  el.querySelectorAll('button[data-preset]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const val = b.getAttribute('data-preset');
+      query = val === '全部' ? '' : val;
+      if (inp) inp.value = query;
+      renderGlossaryCards();
+    })
+  );
+
+  if (inp) {
+    inp.addEventListener('input', (e) => {
+      query = e.target.value;
+      renderGlossaryCards();
+    });
+  }
+
+  renderGlossaryCards();
 }
 
 export function mountFamilyWidgets(root = document) {

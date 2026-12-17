@@ -7,7 +7,7 @@ const emit = defineEmits<{
 }>()
 
 const levels = [
-  { num: '序', title: '欢迎来到智能搭档时代', sub: '一家三口与 Ollie 登场，3 道直觉题热身出发', color: 'cream', link: '/chapters/00-preface.html' },
+  { num: '序', title: '欢迎来到 AI 游乐园', sub: '一家三口与 Ollie 登场，3 道直觉题热身出发', color: 'cream', link: '/chapters/00-preface.html' },
   { num: '01', title: '超级接龙王与小课桌', sub: 'AI 基础：转动概率大转盘，抓住瞎编小尾巴', color: 'blue', link: '/chapters/01-ai-basics.html' },
   { num: '02', title: '四色积木委托单', sub: 'Prompt：扣上紫色样例积木，慢模型也开窍', color: 'yellow', link: '/chapters/02-prompt.html' },
   { num: '03', title: '手电筒开卷资料柜', sub: 'RAG：只抽两张干净短卡，没写就老实说不知道', color: 'green', link: '/chapters/03-rag.html' },
@@ -25,7 +25,7 @@ const levels = [
     <section class="ch-hero">
       <div class="ch-hero-copy">
         <div class="ch-sticker-tag">家庭互动绘本科普书</div>
-        <h1 class="ch-hero-title">你好，智能搭档！</h1>
+        <h1 class="ch-hero-title">AI 游乐园</h1>
         <p class="ch-hero-sub">
           跟着小王子、妈妈、爸爸和智能小机器人 Ollie，像搭积木、转转盘、插游戏卡带一样，从第一次对话一路玩到亲手拼出自家的智能小搭档。
         </p>

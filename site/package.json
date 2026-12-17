@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Interactive GitHub Pages reader for 《你好，智能搭档》",
+  "description": "Interactive GitHub Pages reader for 《AI 游乐园》",
   "scripts": {
     "dev": "vitepress dev .",
     "build": "vitepress build .",
