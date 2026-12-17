@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" role="img" aria-labelledby="code-title code-desc">
+  <title id="code-title">零代码当沙盒小导演的三级台阶与内外网双打法</title>
+  <desc id="code-desc">在独立空白文件夹围栏里，按V1能跑毛坯、V2补状态线索、V3测边界备份三步推进，配合外网假数据母版与内网微创替换。</desc>
+  <defs>
+    <style>
+      .f { font-family: "Quicksand", "Nunito", "Hiragino Maru Gothic ProN", "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    </style>
+    <marker id="cd-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#2D2620"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="440" rx="24" fill="#FFF9E6" stroke="#2D2620" stroke-width="3"/>
+
+  <text x="440" y="44" text-anchor="middle" class="f" font-size="22" font-weight="900" fill="#2D2620">不懂代码怎么指挥施工队？——沙盒小导演的三级小台阶</text>
+
+  <!-- Sandbox Fence -->
+  <rect x="36" y="70" width="808" height="212" rx="20" fill="#EBF6FF" stroke="#2D2620" stroke-width="2.6" stroke-dasharray="9 6"/>
+  <rect x="54" y="56" width="356" height="28" rx="14" fill="#FFE066" stroke="#2D2620" stroke-width="2.2"/>
+  <text x="232" y="75" text-anchor="middle" class="f" font-size="12.5" font-weight="900" fill="#2D2620">木栅栏规矩：新建空白练习文件夹当沙盒（绝不碰重要老目录）</text>
+
+  <!-- V1 -->
+  <g transform="translate(54, 98)">
+    <rect x="3" y="4" width="232" height="162" rx="16" fill="#2D2620"/>
+    <rect width="232" height="162" rx="16" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.4"/>
+    <rect x="14" y="14" width="154" height="26" rx="10" fill="#90CAF9" stroke="#2D2620" stroke-width="1.8"/>
+    <text x="91" y="32" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">第一版 · V1 最小毛坯</text>
+    <text x="16" y="62" class="f" font-size="12.5" font-weight="800" fill="#2D2620">只提主画面与 1 个核心按钮：</text>
+    <text x="16" y="84" class="f" font-size="12" font-weight="700" fill="#4A4036">“装进单个 .html 文件双击即开”</text>
+    <text x="16" y="112" class="f" font-size="12" font-weight="900" fill="#1B6D3E">导演验货：能打开、主按钮点得动</text>
+    <text x="16" y="136" class="f" font-size="11.5" font-weight="800" fill="#9E1C1C">忌讳：第一句就塞二十个花哨愿望</text>
+  </g>
+
+  <line x1="292" y1="179" x2="316" y2="179" stroke="#2D2620" stroke-width="2.8" marker-end="url(#cd-arr)"/>
+
+  <!-- V2 -->
+  <g transform="translate(324, 98)">
+    <rect x="3" y="4" width="232" height="162" rx="16" fill="#2D2620"/>
+    <rect width="232" height="162" rx="16" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.4"/>
+    <rect x="14" y="14" width="170" height="26" rx="10" fill="#88E97A" stroke="#2D2620" stroke-width="1.8"/>
+    <text x="99" y="32" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">第二版 · V2 添状态彩头</text>
+    <text x="16" y="62" class="f" font-size="12.5" font-weight="800" fill="#2D2620">先备份好 v1，再看真画面加料：</text>
+    <text x="16" y="84" class="f" font-size="12" font-weight="700" fill="#4A4036">少年版：加金星记分与不漏嘴线索</text>
+    <text x="16" y="106" class="f" font-size="12" font-weight="700" fill="#4A4036">设计版：加顶部五态一键切换演示条</text>
+    <text x="16" y="136" class="f" font-size="12" font-weight="900" fill="#1B6D3E">导演验货：每个开关亲手戳一遍</text>
+  </g>
+
+  <line x1="562" y1="179" x2="586" y2="179" stroke="#2D2620" stroke-width="2.8" marker-end="url(#cd-arr)"/>
+
+  <!-- V3 -->
+  <g transform="translate(594, 98)">
+    <rect x="3" y="4" width="232" height="162" rx="16" fill="#2D2620"/>
+    <rect width="232" height="162" rx="16" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.4"/>
+    <rect x="14" y="14" width="170" height="26" rx="10" fill="#D6A2E8" stroke="#2D2620" stroke-width="1.8"/>
+    <text x="99" y="32" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">第三版 · V3 挑刺收边角</text>
+    <text x="16" y="62" class="f" font-size="12.5" font-weight="800" fill="#2D2620">专门做两下调皮破坏测试：</text>
+    <text x="16" y="84" class="f" font-size="12" font-weight="700" fill="#4A4036">拉窄成手机屏瞧瞧按钮挤不挤？</text>
+    <text x="16" y="106" class="f" font-size="12" font-weight="700" fill="#4A4036">狂点三下提交会不会蹦三张废单？</text>
+    <text x="16" y="136" class="f" font-size="12" font-weight="900" fill="#6C3483">成品：发给谁都能当场点开玩！</text>
+  </g>
+
+  <!-- Dual Strategy -->
+  <g transform="translate(36, 300)">
+    <rect x="4" y="4" width="394" height="114" rx="16" fill="#2D2620"/>
+    <rect width="394" height="114" rx="16" fill="#F9EEFF" stroke="#2D2620" stroke-width="2.4"/>
+    <text x="20" y="30" class="f" font-size="14" font-weight="900" fill="#6C3483">外网打样坊：拿 100% 假题材捏高保真母版</text>
+    <text x="20" y="55" class="f" font-size="12.5" font-weight="700" fill="#4A4036">用“社区借书”等虚构题材，十分钟捏好带五态演示条</text>
+    <text x="20" y="77" class="f" font-size="12.5" font-weight="700" fill="#4A4036">的单页 HTML 壳子，评审会上直接投屏真点真切！</text>
+    <text x="20" y="99" class="f" font-size="12" font-weight="900" fill="#2D2620">零单位机密外泄，交互质感直接拉满。</text>
+  </g>
+
+  <g transform="translate(450, 300)">
+    <rect x="4" y="4" width="394" height="114" rx="16" fill="#2D2620"/>
+    <rect width="394" height="114" rx="16" fill="#FFF2DC" stroke="#2D2620" stroke-width="2.4"/>
+    <text x="20" y="30" class="f" font-size="14" font-weight="900" fill="#9C4200">内网 DSH 工位：保留外壳做“微创填肉”</text>
+    <text x="20" y="55" class="f" font-size="12.5" font-weight="700" fill="#4A4036">绝不逼 38B 慢模型重头写整页样式！把干净壳子拷进</text>
+    <text x="20" y="77" class="f" font-size="12.5" font-weight="700" fill="#4A4036">内网，只让 DSH 替换围栏里的二十行表单字段区块，</text>
+    <text x="20" y="99" class="f" font-size="12" font-weight="900" fill="#2D2620">慢模型八秒改完，合规与高颜值两全其美！</text>
+  </g>
+</svg>

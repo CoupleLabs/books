@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" role="img" aria-labelledby="desk-title desk-desc">
+  <title id="desk-title">上下文窗口就像课桌桌面：为什么聊久了 AI 会忘事？</title>
+  <desc id="desk-desc">对比云端大模型的大书桌与内网小模型的小课桌：纸条放不下时，最早立下的规矩就会滑落桌底被忘光。</desc>
+  <defs>
+    <style>
+      .f { font-family: "Quicksand", "Nunito", "Hiragino Maru Gothic ProN", "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="880" height="440" rx="24" fill="#FFF9E6" stroke="#2D2620" stroke-width="3"/>
+
+  <text x="440" y="46" text-anchor="middle" class="f" font-size="22" font-weight="900" fill="#2D2620">为什么聊着聊着它就失忆了？——记性全靠眼前那张课桌</text>
+  <text x="440" y="72" text-anchor="middle" class="f" font-size="14" font-weight="700" fill="#5C5146">每次回答时，机器人只能看见还留在桌面上的纸条</text>
+
+  <!-- Left Panel: Big Desk -->
+  <g transform="translate(36, 94)">
+    <rect x="5" y="5" width="388" height="268" rx="20" fill="#2D2620"/>
+    <rect width="388" height="268" rx="20" fill="#EBF6FF" stroke="#2D2620" stroke-width="2.8"/>
+    <rect x="18" y="16" width="214" height="30" rx="15" fill="#74B9FF" stroke="#2D2620" stroke-width="2.2"/>
+    <text x="125" y="36" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">云端强模型：宽敞大书桌</text>
+
+    <rect x="22" y="58" width="344" height="156" rx="14" fill="#C7E6FF" stroke="#2D2620" stroke-width="2.4"/>
+
+    <rect x="36" y="72" width="98" height="56" rx="10" fill="#FFE066" stroke="#2D2620" stroke-width="2"/>
+    <text x="85" y="95" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">第一条规矩</text>
+    <text x="85" y="114" text-anchor="middle" class="f" font-size="11.5" font-weight="700" fill="#2D2620">禁用大红按钮</text>
+
+    <rect x="145" y="72" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#2D2620" stroke-width="2"/>
+    <text x="194" y="95" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">页面字段纸</text>
+    <text x="194" y="114" text-anchor="middle" class="f" font-size="11.5" fill="#4A4036">四个必填项</text>
+
+    <rect x="254" y="72" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#2D2620" stroke-width="2"/>
+    <text x="303" y="95" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">配色参考纸</text>
+    <text x="303" y="114" text-anchor="middle" class="f" font-size="11.5" fill="#4A4036">深海蓝主色</text>
+
+    <rect x="36" y="140" width="150" height="56" rx="10" fill="#FFFFFF" stroke="#2D2620" stroke-width="2"/>
+    <text x="111" y="163" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">前三轮聊天记录</text>
+    <text x="111" y="182" text-anchor="middle" class="f" font-size="11.5" fill="#4A4036">全都稳稳摆在桌上</text>
+
+    <rect x="198" y="140" width="154" height="56" rx="10" fill="#C3F7CA" stroke="#2D2620" stroke-width="2"/>
+    <text x="275" y="163" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">本轮新提问</text>
+    <text x="275" y="182" text-anchor="middle" class="f" font-size="11.5" font-weight="700" fill="#1B6D3E">还能顾上第一条规矩</text>
+
+    <text x="194" y="244" text-anchor="middle" class="f" font-size="13" font-weight="800" fill="#2D2620">桌子大能多摆几张，但堆满废话照样会走神</text>
+  </g>
+
+  <!-- Right Panel: Small Desk -->
+  <g transform="translate(456, 94)">
+    <rect x="5" y="5" width="388" height="268" rx="20" fill="#2D2620"/>
+    <rect width="388" height="268" rx="20" fill="#FFF0DB" stroke="#2D2620" stroke-width="2.8"/>
+    <rect x="18" y="16" width="268" height="30" rx="15" fill="#FF9F43" stroke="#2D2620" stroke-width="2.2"/>
+    <text x="152" y="36" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">内网轻量模型（38B / Flash）：小课桌</text>
+
+    <!-- Fallen card -->
+    <g transform="translate(16, 136) rotate(-12)">
+      <rect width="106" height="64" rx="10" fill="#FFD6D6" stroke="#2D2620" stroke-width="2.2" stroke-dasharray="5 3"/>
+      <text x="53" y="25" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#9E1C1C">掉下桌底啦！</text>
+      <text x="53" y="44" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#2D2620">第一条禁红规矩</text>
+      <text x="53" y="58" text-anchor="middle" class="f" font-size="10.5" fill="#5C5146">（看不见了）</text>
+    </g>
+
+    <rect x="138" y="58" width="230" height="156" rx="14" fill="#FFD8A8" stroke="#2D2620" stroke-width="2.4"/>
+    <text x="253" y="79" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">桌面窄（最多摆 3 张纸）</text>
+
+    <rect x="150" y="89" width="96" height="52" rx="9" fill="#FFFFFF" stroke="#2D2620" stroke-width="2"/>
+    <text x="198" y="111" text-anchor="middle" class="f" font-size="11.5" font-weight="900" fill="#2D2620">二十轮旧闲聊</text>
+    <text x="198" y="129" text-anchor="middle" class="f" font-size="11" fill="#5C5146">白白占掉地盘</text>
+
+    <rect x="258" y="89" width="98" height="52" rx="9" fill="#FFFFFF" stroke="#2D2620" stroke-width="2"/>
+    <text x="307" y="111" text-anchor="middle" class="f" font-size="11.5" font-weight="900" fill="#2D2620">五十页旧文档</text>
+    <text x="307" y="129" text-anchor="middle" class="f" font-size="11" fill="#5C5146">算得慢又挡视线</text>
+
+    <rect x="150" y="150" width="206" height="52" rx="9" fill="#FFE3E3" stroke="#2D2620" stroke-width="2"/>
+    <text x="253" y="171" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#9E1C1C">硬塞第 4 张纸后立刻翻车</text>
+    <text x="253" y="190" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#2D2620">规矩掉地上，直接画了个大红按钮！</text>
+
+    <text x="194" y="244" text-anchor="middle" class="f" font-size="13" font-weight="800" fill="#2D2620">塞得越满转圈越慢，还容易忘头忘尾</text>
+  </g>
+
+  <rect x="40" y="384" width="808" height="42" rx="14" fill="#2D2620"/>
+  <rect x="36" y="380" width="808" height="42" rx="14" fill="#88E97A" stroke="#2D2620" stroke-width="2.5"/>
+  <text x="440" y="407" text-anchor="middle" class="f" font-size="14.5" font-weight="900" fill="#2D2620">护桌秘诀：换新页面或新话题就开新窗口；桌面上永远只摆眼下这一步真要用到的两张纸！</text>
+</svg>

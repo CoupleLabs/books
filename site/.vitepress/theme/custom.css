@@ -1,0 +1,739 @@
+/* ==========================================================================
+   Cartoon Picture-Book & Tactile Toy Theme (De-AI Overhaul)
+   Palette: Warm Cream Paper + Chunky Ink Borders (#2D2620) + Candy 3D Shadows
+   ========================================================================== */
+
+:root {
+  --ink: #2d2620;
+  --ink-soft: #5c5146;
+  --paper-outer: #fdf6e7;
+  --paper-card: #ffffff;
+  --paper-tint: #fff9eb;
+  --shadow-tan: #e5d6ba;
+
+  --candy-yellow: #ffe066;
+  --candy-orange: #ff9f43;
+  --candy-blue: #54a0ff;
+  --candy-green: #4cd137;
+  --candy-purple: #a55eea;
+  --candy-coral: #ff6b6b;
+  --candy-teal: #2bcbba;
+
+  --vp-font-family-base: "Quicksand", "Nunito", "Hiragino Maru Gothic ProN", "YouYuan", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --vp-c-brand-1: #d96b12;
+  --vp-c-brand-2: #b85408;
+  --vp-c-brand-3: #ff9f43;
+  --vp-c-bg: var(--paper-outer);
+  --vp-c-bg-alt: #f7ecd5;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: var(--paper-tint);
+  --vp-c-text-1: var(--ink);
+  --vp-c-text-2: var(--ink-soft);
+  --vp-c-divider: #e4d7be;
+  --vp-nav-bg-color: #fff8e7;
+  --vp-sidebar-bg-color: #faf0da;
+}
+
+html[data-paper-tone="sunny"] {
+  --paper-outer: #faeed2;
+  --paper-card: #fffaf0;
+  --paper-tint: #fdf3dc;
+  --vp-c-bg: #faeed2;
+  --vp-sidebar-bg-color: #f4e4bf;
+}
+
+html[data-paper-tone="mint"] {
+  --paper-outer: #eaf7ef;
+  --paper-card: #fbfffc;
+  --paper-tint: #f1fbf4;
+  --shadow-tan: #c5e2cf;
+  --vp-c-bg: #eaf7ef;
+  --vp-nav-bg-color: #f1fbf4;
+  --vp-sidebar-bg-color: #dff2e6;
+  --vp-c-divider: #c5e2cf;
+}
+
+/* Playful polka-dot sketchbook background */
+body {
+  background-color: var(--paper-outer) !important;
+  background-image: radial-gradient(rgba(45, 38, 32, 0.065) 1.25px, transparent 1.25px) !important;
+  background-size: 20px 20px !important;
+  color: var(--ink) !important;
+}
+
+/* Hide raw markdown index dump when CartoonHome is active */
+.vp-doc._books_index {
+  display: none;
+}
+
+/* Top Navbar -> Chunky Illustrated Header */
+.VPNavBar {
+  background: var(--vp-nav-bg-color) !important;
+  border-bottom: 3px solid var(--ink) !important;
+}
+.VPNavBar .divider {
+  display: none !important;
+}
+.nav-mascot-icon {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 8px;
+  transform: rotate(-4deg);
+}
+.VPNavBarTitle .title {
+  font-size: 1.15rem !important;
+  font-weight: 800 !important;
+  color: var(--ink) !important;
+  letter-spacing: 0.02em;
+}
+
+/* Hide geeky Ctrl+K keyboard shortcut keys in search button */
+.DocSearch-Button-Keys {
+  display: none !important;
+}
+.DocSearch-Button {
+  background: #ffffff !important;
+  border: 2.5px solid var(--ink) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 3px 0 var(--ink) !important;
+  padding: 0 14px !important;
+  height: 36px !important;
+}
+.DocSearch-Button:hover {
+  background: var(--candy-yellow) !important;
+}
+
+@media (min-width: 768px) and (max-width: 960px) {
+  .VPNavBar .container { padding: 0 12px !important; }
+  .VPNavBarMenuLink, .VPNavBarMenuGroup .button { padding: 0 7px !important; font-size: 13px !important; }
+  .VPNavBarSearch { padding-left: 8px !important; }
+}
+
+/* Left Sidebar -> Game Level Map Cards */
+.VPSidebar {
+  background: var(--vp-sidebar-bg-color) !important;
+  border-right: 3px solid var(--ink) !important;
+}
+.VPSidebarItem.level-0 > .item > .text {
+  font-size: 0.95rem !important;
+  font-weight: 800 !important;
+  color: var(--ink) !important;
+  padding: 4px 10px;
+  background: rgba(255, 224, 102, 0.55);
+  border-radius: 10px;
+  display: inline-block;
+}
+.VPSidebarItem.level-1 > .item {
+  margin: 4px 0;
+  padding: 4px 10px !important;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.VPSidebarItem.level-1 > .item:hover {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: var(--ink);
+}
+.VPSidebarItem.level-1.is-active > .item {
+  background: var(--candy-yellow) !important;
+  border: 2.5px solid var(--ink) !important;
+  box-shadow: 0 3px 0 var(--ink);
+}
+.VPSidebarItem.level-1.is-active .text {
+  color: var(--ink) !important;
+  font-weight: 800 !important;
+}
+.VPSidebarItem .indicator {
+  display: none !important;
+}
+
+/* Main Storybook Page Sheet */
+.VPDoc .container > .content {
+  max-width: 880px !important;
+  margin: 0 auto;
+}
+.VPDoc:not(.has-sidebar) .container {
+  max-width: 1040px !important;
+}
+.vp-doc:not(._books_index) {
+  background: var(--paper-card);
+  border: 3px solid var(--ink);
+  border-radius: 28px;
+  box-shadow: 0 8px 0 var(--shadow-tan);
+  padding: 2rem 2.2rem 2.4rem;
+}
+
+@media (max-width: 640px) {
+  .vp-doc:not(._books_index) {
+    padding: 1.25rem 1.05rem 1.6rem;
+    border-radius: 20px;
+    border-width: 2.5px;
+  }
+}
+
+/* Cartoon Storybook Typography */
+.vp-doc h1 {
+  font-size: 1.85rem !important;
+  line-height: 1.38 !important;
+  font-weight: 900 !important;
+  color: var(--ink) !important;
+  padding-bottom: 0.75rem;
+  border-bottom: 3px dashed #e5d4b3;
+}
+
+.vp-doc h2 {
+  display: inline-block;
+  margin-top: 2.1rem !important;
+  padding: 0.35rem 1rem !important;
+  background: var(--candy-yellow);
+  border: 2.5px solid var(--ink) !important;
+  border-radius: 16px;
+  box-shadow: 0 4px 0 var(--ink);
+  font-size: 1.26rem !important;
+  font-weight: 800 !important;
+  color: var(--ink) !important;
+  border-top: none !important;
+}
+.vp-doc h2 .header-anchor,
+.vp-doc h1 .header-anchor,
+.vp-doc h3 .header-anchor {
+  display: none !important;
+}
+
+.vp-doc hr {
+  display: none !important;
+}
+
+.vp-doc p,
+.vp-doc li {
+  font-size: 1.04rem;
+  line-height: 1.88;
+  color: var(--ink);
+}
+
+/* Polaroid / Picture-Book Plate Frame for Illustrations */
+.vp-doc img {
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 22px;
+  border: 3px solid var(--ink);
+  box-shadow: 5px 6px 0 var(--shadow-tan);
+  margin: 1.4rem auto;
+  display: block;
+}
+
+/* Speech-Bubble Sticky Notes instead of gray markdown blockquotes */
+.vp-doc blockquote {
+  margin: 1.25rem 0 !important;
+  padding: 0.95rem 1.2rem !important;
+  background: #fff6d6 !important;
+  border: 2.5px solid var(--ink) !important;
+  border-left: 2.5px solid var(--ink) !important;
+  border-radius: 18px !important;
+  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--ink) !important;
+}
+.vp-doc blockquote p {
+  color: var(--ink) !important;
+  font-size: 0.98rem !important;
+}
+
+/* Cartoon Storybook Dialogue & Comparison Cards inside Expanded Chapters */
+.comic-scene {
+  margin: 1.45rem 0;
+  padding: 1.05rem 1.2rem;
+  border-radius: 22px;
+  background: #fffdf5;
+  border: 2.8px solid var(--ink);
+  box-shadow: 4px 5px 0 var(--shadow-tan);
+}
+.comic-scene-title {
+  display: inline-block;
+  margin-bottom: 0.7rem;
+  padding: 0.18rem 0.75rem;
+  border-radius: 999px;
+  background: #ffe066;
+  border: 2px solid var(--ink);
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+.comic-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin: 0.55rem 0;
+}
+.comic-tag {
+  flex-shrink: 0;
+  padding: 0.18rem 0.62rem;
+  border-radius: 10px;
+  border: 2px solid var(--ink);
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: var(--ink);
+  background: #ffffff;
+  margin-top: 2px;
+}
+.comic-tag.is-boy { background: #ffcc80; }
+.comic-tag.is-mom { background: #a5e8df; }
+.comic-tag.is-dad { background: #dce775; }
+.comic-tag.is-bot { background: #b8dcff; }
+.comic-say {
+  flex: 1;
+  padding: 0.55rem 0.85rem;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.68;
+}
+
+.vs-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.95rem;
+  margin: 1.3rem 0;
+}
+.vs-card {
+  padding: 0.95rem 1.05rem;
+  border-radius: 18px;
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 4px 0 var(--ink);
+}
+.vs-card.is-oops {
+  background: #fff1f1;
+}
+.vs-card.is-nice {
+  background: #effdf2;
+}
+.vs-card-head {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  padding: 0.14rem 0.65rem;
+  border-radius: 999px;
+  border: 1.8px solid var(--ink);
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+.vs-card.is-oops .vs-card-head { background: #ffb8b8; }
+.vs-card.is-nice .vs-card-head { background: #88e97a; }
+.vs-card p {
+  margin: 0.3rem 0 !important;
+  font-size: 0.92rem !important;
+  line-height: 1.65 !important;
+}
+
+.science-note {
+  position: relative;
+  margin: 1.45rem 0;
+  padding: 1rem 1.2rem;
+  border-radius: 18px;
+  background: #eef8ff;
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--shadow-tan);
+}
+.science-note strong:first-child {
+  display: inline-block;
+  margin-bottom: 0.3rem;
+  padding: 0.15rem 0.68rem;
+  background: #90caf9;
+  border: 1.8px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.82rem;
+}
+
+/* Friendly Cartoon Tables */
+.vp-doc table {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  overflow-y: hidden;
+  box-shadow: 4px 4px 0 var(--shadow-tan);
+  margin: 1.2rem 0;
+}
+.vp-doc th {
+  background: #ffe89e !important;
+  color: var(--ink) !important;
+  font-weight: 800 !important;
+  border-bottom: 2.5px solid var(--ink) !important;
+  border-right: 1.5px solid #e2cfa9 !important;
+}
+.vp-doc td {
+  background: #ffffff !important;
+  border-bottom: 1.5px solid #efe4cd !important;
+  border-right: 1.5px solid #efe4cd !important;
+  overflow-wrap: break-word;
+}
+.vp-doc pre,
+.vp-doc code {
+  white-space: pre-wrap !important;
+  overflow-wrap: break-word !important;
+}
+.vp-doc :not(pre) > code {
+  background: #fff0c2 !important;
+  color: #8c3b00 !important;
+  border: 1.5px solid #e0c37e;
+  border-radius: 8px;
+  padding: 2px 7px;
+  font-weight: 700;
+}
+
+/* Reader Switcher Toolbar -> Tactile Toy Control Strip */
+.reader-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 1.35rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 22px;
+  background: #fff4d2;
+  border: 3px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+}
+.reader-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+.reader-toolbar-label {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.reader-chip,
+.paper-dot {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 0.38rem 0.88rem;
+  border-radius: 999px;
+  border: 2.5px solid var(--ink);
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.reader-chip:hover,
+.paper-dot:hover {
+  transform: translateY(-1px);
+  background: #fffbe8;
+}
+.reader-chip:active,
+.paper-dot:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+.reader-chip.is-active {
+  background: var(--candy-yellow);
+  color: var(--ink);
+}
+.reader-chip.is-kid.is-active {
+  background: #88e97a;
+  color: var(--ink);
+}
+.reader-chip.is-designer.is-active {
+  background: #d6b4fc;
+  color: var(--ink);
+}
+.paper-dot {
+  font-size: 0.78rem;
+  padding: 0.28rem 0.65rem;
+}
+.paper-dot.is-cream { background: #fffdf7; }
+.paper-dot.is-sunny { background: #faeed2; }
+.paper-dot.is-mint { background: #dff7e8; }
+.paper-dot.is-active {
+  outline: 3px solid var(--candy-orange);
+}
+
+.reader-mode-tip {
+  flex: 1 1 100%;
+  margin-top: 0.3rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.reader-mode-tip.is-kid { background: #dcfae0; }
+.reader-mode-tip.is-designer { background: #f2e7fe; }
+
+/* Dual-Track Workshop Sticker Cards */
+.track-section {
+  position: relative;
+  margin: 1.6rem 0;
+  padding: 0.75rem 1.25rem 1.2rem;
+  border-radius: 22px;
+  border: 3px solid var(--ink);
+  box-shadow: 5px 6px 0 var(--ink);
+}
+.track-section[data-track="kid"] {
+  background: #f2fded;
+}
+.track-section[data-track="kid"]::before {
+  content: "小探险家动手站";
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  background: #88e97a;
+  border: 2px solid var(--ink);
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+.track-section[data-track="designer"] {
+  background: #f8f2ff;
+}
+.track-section[data-track="designer"]::before {
+  content: "产品与设计实战站";
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  background: #d6b4fc;
+  border: 2px solid var(--ink);
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+html[data-reader-track="kid"] .vp-doc p,
+html[data-reader-track="kid"] .vp-doc li {
+  font-size: 1.15rem;
+  line-height: 2;
+}
+html[data-reader-track="kid"] .track-section[data-track="designer"] {
+  display: none;
+}
+html[data-reader-track="designer"] .track-section[data-track="kid"] {
+  display: none;
+}
+
+/* Prev / Next Candy Footer Buttons */
+.VPDocFooter .prev-next {
+  border-top: none !important;
+  padding-top: 1.2rem !important;
+  gap: 1rem;
+}
+.VPDocFooter .pager-link {
+  background: #ffffff !important;
+  border: 3px solid var(--ink) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 5px 0 var(--ink) !important;
+  padding: 0.85rem 1.15rem !important;
+  transition: transform 0.12s ease !important;
+}
+.VPDocFooter .pager-link:hover {
+  background: var(--candy-yellow) !important;
+  transform: translateY(-2px);
+}
+.VPDocFooter .pager-link .title {
+  color: var(--ink) !important;
+  font-weight: 800 !important;
+}
+
+/* ==========================================================================
+   CartoonHome Landing Page Styles
+   ========================================================================== */
+.cartoon-home {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  padding-bottom: 2rem;
+}
+.ch-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  background: #fff7db;
+  border: 3.5px solid var(--ink);
+  border-radius: 28px;
+  padding: 1.8rem;
+  box-shadow: 0 8px 0 var(--ink);
+}
+.ch-sticker-tag {
+  display: inline-block;
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  background: #ff9f43;
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  font-weight: 900;
+  font-size: 0.84rem;
+  transform: rotate(-2deg);
+  margin-bottom: 0.65rem;
+}
+.ch-hero-title {
+  margin: 0 0 0.65rem;
+  font-size: 2.3rem;
+  line-height: 1.2;
+  font-weight: 900;
+  color: var(--ink);
+}
+.ch-hero-sub {
+  margin: 0 0 1.2rem;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+.ch-hero-frame img {
+  width: 100%;
+  display: block;
+  background: #fff;
+  padding: 8px;
+  border-radius: 22px;
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  transform: rotate(1.2deg);
+}
+.ch-role-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.ch-toy-btn {
+  display: inline-block;
+  text-decoration: none !important;
+  font-weight: 900;
+  font-size: 0.94rem;
+  color: var(--ink) !important;
+  padding: 0.72rem 1.15rem;
+  border-radius: 16px;
+  border: 2.8px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.ch-toy-btn:hover { transform: translateY(-2px); }
+.ch-toy-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
+.ch-toy-btn.is-green { background: #88e97a; }
+.ch-toy-btn.is-purple { background: #dfc5fe; }
+.ch-toy-btn.is-yellow { background: #ffe066; }
+.ch-toy-btn.is-blue { background: #90caf9; }
+
+.ch-cast-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.ch-cast-card {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 5px 0 var(--shadow-tan);
+}
+.ch-cast-card strong {
+  display: block;
+  font-size: 0.98rem;
+  margin-bottom: 0.25rem;
+}
+.ch-cast-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.ch-avatar {
+  flex-shrink: 0;
+}
+
+.ch-section-heading {
+  margin: 0 0 1rem;
+  font-size: 1.38rem;
+  font-weight: 900;
+}
+.ch-level-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 0.95rem;
+}
+.ch-level-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  text-decoration: none !important;
+  color: var(--ink) !important;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 1rem;
+  box-shadow: 0 5px 0 var(--ink);
+  transition: transform 0.12s ease;
+}
+.ch-level-card:hover {
+  transform: translateY(-3px);
+}
+.ch-level-num {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  border: 2.5px solid var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1rem;
+  background: var(--candy-yellow);
+}
+.tone-blue .ch-level-num { background: #90caf9; }
+.tone-yellow .ch-level-num { background: #ffe066; }
+.tone-green .ch-level-num { background: #a5d6a7; }
+.tone-orange .ch-level-num { background: #ffcc80; }
+.tone-purple .ch-level-num { background: #ce93d8; }
+.tone-coral .ch-level-num { background: #ffab91; }
+.tone-teal .ch-level-num { background: #80cbc4; }
+.tone-gold .ch-level-num { background: #ffd54f; }
+
+.ch-level-body h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.02rem;
+  font-weight: 900;
+}
+.ch-level-body p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.ch-showcase-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: #e3f2fd;
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  padding: 1.35rem 1.5rem;
+  box-shadow: 0 6px 0 var(--ink);
+}
+.ch-showcase-box h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+.ch-showcase-box p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 760px) {
+  .ch-hero { grid-template-columns: 1fr; padding: 1.25rem; }
+  .ch-hero-title { font-size: 1.75rem; }
+  .ch-cast-strip { grid-template-columns: 1fr; }
+}

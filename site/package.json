@@ -1,0 +1,15 @@
+{
+  "name": "ai-family-handbook-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive GitHub Pages reader for 《你好，智能搭档》",
+  "scripts": {
+    "dev": "vitepress dev .",
+    "build": "vitepress build .",
+    "preview": "vitepress preview ."
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.3"
+  }
+}

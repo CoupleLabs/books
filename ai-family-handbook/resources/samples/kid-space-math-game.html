@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>太空算术清道夫 · 少年版 Coding Agent 成品小游戏样例</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at top, #1e3a8a, #0f172a 70%);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.2rem;
+    }
+    .game-shell {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(30, 41, 59, 0.92);
+      border: 2px solid #60a5fa;
+      border-radius: 20px;
+      padding: 1.4rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .pill {
+      background: #1d4ed8;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .meteor-box {
+      text-align: center;
+      background: #0f172a;
+      border: 2px dashed #38bdf8;
+      border-radius: 16px;
+      padding: 1.4rem 1rem;
+      margin-bottom: 1rem;
+    }
+    .meteor-icon { font-size: 2.6rem; }
+    .question { font-size: 1.45rem; font-weight: 800; margin: 0.5rem 0; color: #fde047; }
+    .options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1.2rem;
+      font-weight: 800;
+      padding: 0.85rem 0.5rem;
+      border-radius: 14px;
+      border: 2px solid #93c5fd;
+      background: #2563eb;
+      color: #fff;
+      transition: transform 0.12s ease, background 0.15s;
+    }
+    button:hover { transform: translateY(-2px); background: #3b82f6; }
+    .hint-btn {
+      width: 100%;
+      font-size: 0.98rem;
+      padding: 0.6rem;
+      background: #0f766e;
+      border-color: #5eead4;
+    }
+    .msg {
+      margin-top: 0.9rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: rgba(15, 118, 110, 0.35);
+      border-left: 4px solid #2dd4bf;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .remix-tips {
+      margin-top: 1.2rem;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.7);
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-shell">
+    <div class="hud">
+      <span>🚀 <strong>太空算术清道夫</strong>（少儿作品样例）</span>
+      <span class="pill" id="score-pill">⭐ 能量星：0 / 5</span>
+    </div>
+
+    <div class="meteor-box">
+      <div class="meteor-icon" id="meteor-emoji">☄️</div>
+      <div class="question" id="q-text">准备发射激光清理太空陨石！</div>
+    </div>
+
+    <div class="options" id="opt-grid"></div>
+    <button type="button" class="hint-btn" id="hint-btn">呼叫 Ollie 给小线索（绝不直接漏答案！）</button>
+    <div class="msg" id="msg-box">点击上方正确的数字发射清理光束吧！攒满 5 颗星即可获得小舰长勋章！</div>
+
+    <div class="remix-tips">
+      <strong>🎬 给小游戏制作人的改版挑战（复制这个文件交给 Coding Agent 试试）：</strong><br/>
+      1. “帮我把题目换成 9 以内的乘法口诀挑战！”<br/>
+      2. “每答对一题让背景闪一下金光，再加一个 60 秒倒计时开关！”
+    </div>
+  </div>
+
+  <script>
+    const BANK = [
+      { q: '3 艘飞船，每艘装 4 颗能量石，一共几颗？', a: 12, opts: [7, 12, 16], hint: '小线索：4 + 4 是 8，再加第 3 个 4 是多少呢？' },
+      { q: '雷达发现 16 块陨石，清理掉 9 块，还剩几块？', a: 7, opts: [6, 7, 8], hint: '小线索：先把 16 拆成 10 和 6，10 减 9 剩 1，再加 6 试试！' },
+      { q: '2 排小卫星，每排有 8 颗，一共有多少颗？', a: 16, opts: [10, 14, 16], hint: '小线索：8 加 8 的双胞胎加法，想想等于几？' },
+      { q: '太空站原有 24 盒牛奶，宇航员喝了 6 盒，还剩？', a: 18, opts: [17, 18, 19], hint: '小线索：14 减 6 等于 8，那 24 减 6 呢？' },
+      { q: '5 只机器小狗，每只穿 4 只太空靴，一共几只靴？', a: 20, opts: [9, 15, 20], hint: '小线索：五个五个数或者四个四个数，四五二十？自己确认一下！' }
+    ];
+    let idx = 0;
+    let stars = 0;
+
+    function render() {
+      const cur = BANK[idx];
+      document.getElementById('score-pill').textContent = `⭐ 能量星：${stars} / 5`;
+      document.getElementById('q-text').textContent = cur.q;
+      document.getElementById('meteor-emoji').textContent = stars >= 5 ? '🏅' : '☄️';
+      const grid = document.getElementById('opt-grid');
+      grid.innerHTML = '';
+      cur.opts.forEach((n) => {
+        const b = document.createElement('button');
+        b.textContent = n;
+        b.onclick = () => {
+          if (n === cur.a) {
+            stars += 1;
+            idx = (idx + 1) % BANK.length;
+            document.getElementById('msg-box').textContent =
+              stars >= 5
+                ? '🏆 太厉害啦！你已集齐 5 颗能量星，正式晋升【银河算术小舰长】！可以继续挑战更高分哦！'
+                : '✨ 命中目标！陨石清理成功，下一颗陨石来啦！';
+            render();
+          } else {
+            document.getElementById('msg-box').textContent = '光束偏了一点点！点上面的绿色按钮听听 Ollie 的小线索吧！';
+          }
+        };
+        grid.appendChild(b);
+      });
+    }
+
+    document.getElementById('hint-btn').onclick = () => {
+      document.getElementById('msg-box').textContent = '🤖 ' + BANK[idx].hint;
+    };
+    render();
+  </script>
+</body>
+</html>

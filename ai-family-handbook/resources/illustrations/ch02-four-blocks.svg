@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" role="img" aria-labelledby="blocks-title blocks-desc">
+  <title id="blocks-title">提示词四色积木：把猜心思变成清楚的委托便条</title>
+  <desc id="blocks-desc">好提示词由四块凸点积木扣成：天蓝角色与听众、薄荷绿手头原料、暖橙要求与禁区、葡萄紫一行真样例。</desc>
+  <defs>
+    <style>
+      .f { font-family: "Quicksand", "Nunito", "Hiragino Maru Gothic ProN", "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="880" height="450" rx="24" fill="#FFF9E6" stroke="#2D2620" stroke-width="3"/>
+
+  <text x="440" y="46" text-anchor="middle" class="f" font-size="22" font-weight="900" fill="#2D2620">像搭乐高一样写委托单：扣齐这四块积木就够了</text>
+
+  <!-- Bad example comic strip bar -->
+  <rect x="42" y="66" width="800" height="44" rx="14" fill="#2D2620"/>
+  <rect x="38" y="62" width="800" height="44" rx="14" fill="#FFE3E3" stroke="#2D2620" stroke-width="2.5"/>
+  <text x="438" y="90" text-anchor="middle" class="f" font-size="14" font-weight="800" fill="#7A1C1C">最吃亏的问法：“帮我讲个分数故事” / “帮我画个申请页” —— 没头没尾，小模型只能瞎蒙套话</text>
+
+  <!-- Block 1: Blue -->
+  <g transform="translate(38, 130)">
+    <rect x="4" y="5" width="388" height="108" rx="18" fill="#2D2620"/>
+    <rect x="24" y="-9" width="38" height="12" rx="4" fill="#82CCDD" stroke="#2D2620" stroke-width="2.5"/>
+    <rect x="78" y="-9" width="38" height="12" rx="4" fill="#82CCDD" stroke="#2D2620" stroke-width="2.5"/>
+    <rect width="388" height="108" rx="18" fill="#E6F7FB" stroke="#2D2620" stroke-width="2.8"/>
+    <rect x="16" y="15" width="174" height="28" rx="10" fill="#82CCDD" stroke="#2D2620" stroke-width="2"/>
+    <text x="103" y="34" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">1. 他是谁 + 讲给谁听</text>
+    <text x="18" y="65" class="f" font-size="13" font-weight="700" fill="#2D2620">少年版：“当森林闯关教练，讲给小学生听得懂”</text>
+    <text x="18" y="89" class="f" font-size="13" font-weight="700" fill="#2D2620">设计版：“当资深交互设计师，写给开发评审看”</text>
+  </g>
+
+  <!-- Block 2: Green -->
+  <g transform="translate(454, 130)">
+    <rect x="4" y="5" width="388" height="108" rx="18" fill="#2D2620"/>
+    <rect x="24" y="-9" width="38" height="12" rx="4" fill="#9AECDB" stroke="#2D2620" stroke-width="2.5"/>
+    <rect x="78" y="-9" width="38" height="12" rx="4" fill="#9AECDB" stroke="#2D2620" stroke-width="2.5"/>
+    <rect width="388" height="108" rx="18" fill="#EAFCF7" stroke="#2D2620" stroke-width="2.8"/>
+    <rect x="16" y="15" width="164" height="28" rx="10" fill="#9AECDB" stroke="#2D2620" stroke-width="2"/>
+    <text x="98" y="34" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">2. 手里有什么原料</text>
+    <text x="18" y="65" class="f" font-size="13" font-weight="700" fill="#2D2620">少年版：“题目是分松果，我刚学乘法还不熟除法”</text>
+    <text x="18" y="89" class="f" font-size="13" font-weight="700" fill="#2D2620">设计版：“页面含物品列表、归还日期和提交按钮”</text>
+  </g>
+
+  <!-- Block 3: Orange -->
+  <g transform="translate(38, 262)">
+    <rect x="4" y="5" width="388" height="108" rx="18" fill="#2D2620"/>
+    <rect x="24" y="-9" width="38" height="12" rx="4" fill="#F8C291" stroke="#2D2620" stroke-width="2.5"/>
+    <rect x="78" y="-9" width="38" height="12" rx="4" fill="#F8C291" stroke="#2D2620" stroke-width="2.5"/>
+    <rect width="388" height="108" rx="18" fill="#FFF3E6" stroke="#2D2620" stroke-width="2.8"/>
+    <rect x="16" y="15" width="164" height="28" rx="10" fill="#F8C291" stroke="#2D2620" stroke-width="2"/>
+    <text x="98" y="34" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">3. 要求与禁区红线</text>
+    <text x="18" y="65" class="f" font-size="13" font-weight="700" fill="#2D2620">少年版：“绝不许直接说得数！每次只给一条线索”</text>
+    <text x="18" y="89" class="f" font-size="13" font-weight="700" fill="#2D2620">设计版：“只画五态表格，别写开场白和空洞套话”</text>
+  </g>
+
+  <!-- Block 4: Purple -->
+  <g transform="translate(454, 262)">
+    <rect x="4" y="5" width="388" height="108" rx="18" fill="#2D2620"/>
+    <rect x="24" y="-9" width="38" height="12" rx="4" fill="#D6A2E8" stroke="#2D2620" stroke-width="2.5"/>
+    <rect x="78" y="-9" width="38" height="12" rx="4" fill="#D6A2E8" stroke="#2D2620" stroke-width="2.5"/>
+    <rect width="388" height="108" rx="18" fill="#F9EEFF" stroke="#2D2620" stroke-width="2.8"/>
+    <rect x="16" y="15" width="234" height="28" rx="10" fill="#D6A2E8" stroke="#2D2620" stroke-width="2"/>
+    <text x="133" y="34" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">4. 摆 1 个真样例（慢模型救星）</text>
+    <text x="18" y="65" class="f" font-size="13" font-weight="700" fill="#2D2620">少年版：“像这样问我：先每只发 1 颗会用掉几颗？”</text>
+    <text x="18" y="89" class="f" font-size="13" font-weight="700" fill="#2D2620">设计版：“直接附 1 行示范表，小机器人照猫画虎”</text>
+  </g>
+
+  <!-- Bottom Sticky Tip -->
+  <rect x="42" y="392" width="800" height="42" rx="14" fill="#2D2620"/>
+  <rect x="38" y="388" width="800" height="42" rx="14" fill="#FFE066" stroke="#2D2620" stroke-width="2.5"/>
+  <text x="438" y="414" text-anchor="middle" class="f" font-size="14" font-weight="900" fill="#2D2620">偷懒小妙招：一时想不全条件，就在末尾加一句「动手前先向我提 3 个需要确认的问题！」</text>
+</svg>

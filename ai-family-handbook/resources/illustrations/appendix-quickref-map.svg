@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" role="img" aria-labelledby="app-title app-desc">
+  <title id="app-title">百宝箱十秒选装备速查地图</title>
+  <desc id="app-desc">按手头任务症状一秒挑出该用四色便条、微卡RAG、三站传送带、技能卡带还是沙盒Agent。</desc>
+  <defs>
+    <style>
+      .f { font-family: "Quicksand", "Nunito", "Hiragino Maru Gothic ProN", "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="880" height="400" rx="24" fill="#FFF9E6" stroke="#2D2620" stroke-width="3"/>
+
+  <text x="440" y="44" text-anchor="middle" class="f" font-size="22" font-weight="900" fill="#2D2620">碰上活儿该掏哪件宝贝？——十秒钟选装备小地图</text>
+
+  <!-- Col 1 -->
+  <g transform="translate(32, 72)">
+    <rect x="3" y="4" width="152" height="248" rx="16" fill="#2D2620"/>
+    <rect width="152" height="248" rx="16" fill="#EBF6FF" stroke="#2D2620" stroke-width="2.4"/>
+    <rect x="12" y="14" width="128" height="28" rx="10" fill="#74B9FF" stroke="#2D2620" stroke-width="2"/>
+    <text x="76" y="33" text-anchor="middle" class="f" font-size="12.5" font-weight="900" fill="#2D2620">单次小活总跑偏</text>
+    <text x="76" y="72" text-anchor="middle" class="f" font-size="15" font-weight="900" fill="#2D2620">扣「四色积木」</text>
+    <text x="14" y="106" class="f" font-size="12" font-weight="700" fill="#4A4036">• 点明角色与听众</text>
+    <text x="14" y="130" class="f" font-size="12" font-weight="700" fill="#4A4036">• 划清不许干什么</text>
+    <text x="14" y="154" class="f" font-size="12" font-weight="900" fill="#6C3483">• 摆 1 行真示范格</text>
+    <rect x="26" y="204" width="100" height="26" rx="13" fill="#FFFFFF" stroke="#2D2620" stroke-width="1.8"/>
+    <text x="76" y="222" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">翻第 2 关</text>
+  </g>
+
+  <!-- Col 2 -->
+  <g transform="translate(198, 72)">
+    <rect x="3" y="4" width="152" height="248" rx="16" fill="#2D2620"/>
+    <rect width="152" height="248" rx="16" fill="#EAFBF0" stroke="#2D2620" stroke-width="2.4"/>
+    <rect x="12" y="14" width="128" height="28" rx="10" fill="#88E97A" stroke="#2D2620" stroke-width="2"/>
+    <text x="76" y="33" text-anchor="middle" class="f" font-size="12.5" font-weight="900" fill="#2D2620">不懂自家私房规矩</text>
+    <text x="76" y="72" text-anchor="middle" class="f" font-size="15" font-weight="900" fill="#2D2620">查「微卡资料柜」</text>
+    <text x="14" y="106" class="f" font-size="12" font-weight="700" fill="#4A4036">• 规范剪成两百字卡</text>
+    <text x="14" y="130" class="f" font-size="12" font-weight="700" fill="#4A4036">• 扔掉作废旧草稿</text>
+    <text x="14" y="154" class="f" font-size="12" font-weight="900" fill="#1B6D3E">• 必立无据拒答令</text>
+    <rect x="26" y="204" width="100" height="26" rx="13" fill="#FFFFFF" stroke="#2D2620" stroke-width="1.8"/>
+    <text x="76" y="222" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">翻第 3 关</text>
+  </g>
+
+  <!-- Col 3 -->
+  <g transform="translate(364, 72)">
+    <rect x="3" y="4" width="152" height="248" rx="16" fill="#2D2620"/>
+    <rect width="152" height="248" rx="16" fill="#FFF2DC" stroke="#2D2620" stroke-width="2.4"/>
+    <rect x="12" y="14" width="128" height="28" rx="10" fill="#FF9F43" stroke="#2D2620" stroke-width="2"/>
+    <text x="76" y="33" text-anchor="middle" class="f" font-size="12.5" font-weight="900" fill="#2D2620">活儿大慢模型总崩</text>
+    <text x="76" y="72" text-anchor="middle" class="f" font-size="15" font-weight="900" fill="#2D2620">拆「三站传送带」</text>
+    <text x="14" y="106" class="f" font-size="12" font-weight="700" fill="#4A4036">• 先择十行短清单</text>
+    <text x="14" y="130" class="f" font-size="12" font-weight="900" fill="#9C4200">• 人花10秒划杂音</text>
+    <text x="14" y="154" class="f" font-size="12" font-weight="700" fill="#4A4036">• 新窗递净表成型</text>
+    <rect x="26" y="204" width="100" height="26" rx="13" fill="#FFFFFF" stroke="#2D2620" stroke-width="1.8"/>
+    <text x="76" y="222" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">翻第 4 关</text>
+  </g>
+
+  <!-- Col 4 -->
+  <g transform="translate(530, 72)">
+    <rect x="3" y="4" width="152" height="248" rx="16" fill="#2D2620"/>
+    <rect width="152" height="248" rx="16" fill="#F9EEFF" stroke="#2D2620" stroke-width="2.4"/>
+    <rect x="12" y="14" width="128" height="28" rx="10" fill="#D6A2E8" stroke="#2D2620" stroke-width="2"/>
+    <text x="76" y="33" text-anchor="middle" class="f" font-size="12.5" font-weight="900" fill="#2D2620">每周都要重复干</text>
+    <text x="76" y="72" text-anchor="middle" class="f" font-size="15" font-weight="900" fill="#2D2620">封「游戏技能卡」</text>
+    <text x="14" y="106" class="f" font-size="12" font-weight="700" fill="#4A4036">• 定好唤醒与三步</text>
+    <text x="14" y="130" class="f" font-size="12" font-weight="700" fill="#4A4036">• 内置黄金示范表</text>
+    <text x="14" y="154" class="f" font-size="12" font-weight="900" fill="#6C3483">• 踩坑就添新红线</text>
+    <rect x="26" y="204" width="100" height="26" rx="13" fill="#FFFFFF" stroke="#2D2620" stroke-width="1.8"/>
+    <text x="76" y="222" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">翻第 5 关</text>
+  </g>
+
+  <!-- Col 5 -->
+  <g transform="translate(696, 72)">
+    <rect x="3" y="4" width="152" height="248" rx="16" fill="#2D2620"/>
+    <rect width="152" height="248" rx="16" fill="#FFE3E3" stroke="#2D2620" stroke-width="2.4"/>
+    <rect x="12" y="14" width="128" height="28" rx="10" fill="#FF6B6B" stroke="#2D2620" stroke-width="2"/>
+    <text x="76" y="33" text-anchor="middle" class="f" font-size="12.5" font-weight="900" fill="#2D2620">要造真游戏真原型</text>
+    <text x="76" y="72" text-anchor="middle" class="f" font-size="15" font-weight="900" fill="#2D2620">派「沙盒施工队」</text>
+    <text x="14" y="106" class="f" font-size="12" font-weight="700" fill="#4A4036">• 空夹子隔离沙盒</text>
+    <text x="14" y="130" class="f" font-size="12" font-weight="700" fill="#4A4036">• V1→V2→V3真点</text>
+    <text x="14" y="154" class="f" font-size="12" font-weight="900" fill="#8F1D1D">• 必配三圈刹车锁</text>
+    <rect x="26" y="204" width="100" height="26" rx="13" fill="#FFFFFF" stroke="#2D2620" stroke-width="1.8"/>
+    <text x="76" y="222" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">翻第 6～8 关</text>
+  </g>
+
+  <rect x="36" y="344" width="816" height="38" rx="12" fill="#2D2620"/>
+  <rect x="32" y="340" width="816" height="38" rx="12" fill="#FFE066" stroke="#2D2620" stroke-width="2.4"/>
+  <text x="440" y="364" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">不管使哪一招，按下发送键前永远先花三秒钟：孩子护住隐私秘密，大人换掉单位真名！</text>
+</svg>

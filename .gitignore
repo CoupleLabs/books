@@ -26,3 +26,8 @@ Thumbs.db
 # Temporary and log files
 *.log
 *.tmp
+
+# Interactive reader site build & dependencies
+site/node_modules/
+site/.vitepress/cache/
+site/.vitepress/dist/

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>阳光社区共享设备借用申请 · 五态高保真交互原型样例</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+    /* Sticky Designer Review Switcher Bar */
+    .review-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #1e1b4b;
+      color: #fff;
+      padding: 0.7rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    .review-label { font-size: 0.85rem; font-weight: 700; color: #c4b5fd; margin-right: 0.25rem; }
+    .r-chip {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid #6366f1;
+      background: rgba(99, 102, 241, 0.18);
+      color: #e0e7ff;
+    }
+    .r-chip.active { background: #7c3aed; border-color: #c4b5fd; color: #fff; }
+
+    .stage {
+      display: flex;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+    }
+    .device-frame {
+      width: 100%;
+      max-width: 680px;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      transition: max-width 0.25s ease;
+    }
+    .device-frame.is-mobile { max-width: 375px; }
+    .app-header {
+      padding: 1rem 1.25rem;
+      background: #eff6ff;
+      border-bottom: 1px solid #dbeafe;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .app-title { font-size: 1.05rem; font-weight: 700; color: #1e3a8a; }
+    .app-body { padding: 1.25rem; }
+    .field { margin-bottom: 1rem; }
+    .field label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .req { color: #dc2626; }
+    input, select, textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 0.58rem 0.75rem;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
+    }
+    .empty-box {
+      text-align: center;
+      padding: 2.2rem 1rem;
+    }
+    .toast {
+      margin-bottom: 1rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .toast.err { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+    .toast.ok { background: #f0fdf4; border: 1px solid #86efac; color: #166534; }
+    .footer-bar {
+      padding: 0.9rem 1.25rem;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      justify-content: flex-end;
+    }
+    .btn-primary {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 0.6rem 1.25rem;
+      border-radius: 10px;
+      border: none;
+      background: #2563eb;
+      color: #fff;
+    }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-secondary {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
+    }
+  </style>
+</head>
+<body>
+  <div class="review-bar">
+    <span class="review-label">🎛️ 原型评审五态演示条：</span>
+    <button class="r-chip active" data-state="normal">1. 默认填写态</button>
+    <button class="r-chip" data-state="empty-init">2. 初始空数据态</button>
+    <button class="r-chip" data-state="empty-search">3. 搜索无结果态</button>
+    <button class="r-chip" data-state="loading">4. 提交防重锁定态</button>
+    <button class="r-chip" data-state="error">5. 断网保留输入态</button>
+    <button class="r-chip" id="viewport-btn">📱 切 375px 手机视口</button>
+  </div>
+
+  <div class="stage">
+    <div class="device-frame" id="frame">
+      <div class="app-header">
+        <span class="app-title">阳光社区共享设备借用申请（完全脱敏假数据原型）</span>
+        <span style="font-size:0.8rem;color:#475569">CARD-BTN-2026 合规</span>
+      </div>
+
+      <div class="app-body" id="body-slot">
+        <!-- [DSH 内网微创替换区 START]：在内网 DSH 中只需让 38B/Flash 模型替换下方表单字段区块，切勿让弱模型重写整页样式与状态脚本 -->
+        <div id="toast-area"></div>
+        <div id="form-area">
+          <div class="field">
+            <label><span>借用设备 <span class="req">*</span></span></label>
+            <select id="f-item">
+              <option value="proj">便携高清投影仪（余 3 台）</option>
+              <option value="mic">无线会议麦克风套装（余 5 套）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label><span>预计归还日期 <span class="req">*</span></span></label>
+            <input type="date" id="f-date" value="2026-12-20" />
+          </div>
+          <div class="field">
+            <label>
+              <span>借用事由说明 <span class="req">*</span></span>
+              <span id="char-count" style="color:#64748b;font-weight:400">16 / 120 字</span>
+            </label>
+            <textarea id="f-reason" rows="3" maxlength="120">周末少儿科普阅读沙龙现场演示使用</textarea>
+          </div>
+        </div>
+        <div id="empty-area" style="display:none"></div>
+        <!-- [DSH 内网微创替换区 END] -->
+      </div>
+
+      <div class="footer-bar" id="footer-bar">
+        <button type="button" class="btn-secondary" id="cancel-btn">取消返回</button>
+        <button type="button" class="btn-primary" id="submit-btn">提交借用申请</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentState = 'normal';
+    let isMobile = false;
+
+    const reasonEl = document.getElementById('f-reason');
+    const countEl = document.getElementById('char-count');
+    reasonEl.addEventListener('input', () => {
+      countEl.textContent = `${reasonEl.value.length} / 120 字`;
+      countEl.style.color = reasonEl.value.length >= 120 ? '#ea580c' : '#64748b';
+    });
+
+    function applyState(st) {
+      currentState = st;
+      document.querySelectorAll('.r-chip[data-state]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-state') === st);
+      });
+      const formArea = document.getElementById('form-area');
+      const emptyArea = document.getElementById('empty-area');
+      const toastArea = document.getElementById('toast-area');
+      const submitBtn = document.getElementById('submit-btn');
+      const footerBar = document.getElementById('footer-bar');
+
+      toastArea.innerHTML = '';
+      formArea.style.display = 'block';
+      emptyArea.style.display = 'none';
+      footerBar.style.display = 'flex';
+      submitBtn.disabled = false;
+      submitBtn.textContent = '提交借用申请';
+      ['f-item', 'f-date', 'f-reason'].forEach((id) => (document.getElementById(id).disabled = false));
+
+      if (st === 'empty-init') {
+        formArea.style.display = 'none';
+        footerBar.style.display = 'none';
+        emptyArea.style.display = 'block';
+        emptyArea.innerHTML = `
+          <div class="empty-box">
+            <div style="font-size:2.4rem">📭</div>
+            <h3>本社区暂未上架可借用设备</h3>
+            <p style="color:#64748b;font-size:0.9rem">区分初始无数据空态：提供明确引导动作而非死胡同</p>
+            <button class="btn-primary" onclick="applyState('normal')">刷新设备目录</button>
+          </div>`;
+      } else if (st === 'empty-search') {
+        formArea.style.display = 'none';
+        footerBar.style.display = 'none';
+        emptyArea.style.display = 'block';
+        emptyArea.innerHTML = `
+          <div class="empty-box">
+            <div style="font-size:2.4rem">🔍</div>
+            <h3>未找到匹配“无人机”的可借设备</h3>
+            <p style="color:#64748b;font-size:0.9rem">区分筛选无结果空态：提供一键重置筛选出口</p>
+            <button class="btn-secondary" onclick="applyState('normal')">清空筛选条件</button>
+          </div>`;
+      } else if (st === 'loading') {
+        submitBtn.disabled = true;
+        submitBtn.textContent = '⏳ 正在提交…（>300ms 防重锁定）';
+        ['f-item', 'f-date', 'f-reason'].forEach((id) => (document.getElementById(id).disabled = true));
+      } else if (st === 'error') {
+        toastArea.innerHTML = `<div class="toast err">📡 网络响应超时，申请尚未提交。您刚才填写的事由与日期已完好保留，请直接点击底部按钮重试。</div>`;
+      }
+    }
+
+    document.querySelectorAll('.r-chip[data-state]').forEach((b) => {
+      b.addEventListener('click', () => applyState(b.getAttribute('data-state')));
+    });
+
+    document.getElementById('viewport-btn').addEventListener('click', (e) => {
+      isMobile = !isMobile;
+      document.getElementById('frame').classList.toggle('is-mobile', isMobile);
+      e.target.classList.toggle('active', isMobile);
+      e.target.textContent = isMobile ? '💻 恢复宽屏视口' : '📱 切 375px 手机视口';
+    });
+
+    document.getElementById('submit-btn').addEventListener('click', () => {
+      applyState('loading');
+      setTimeout(() => {
+        applyState('normal');
+        document.getElementById('toast-area').innerHTML = `<div class="toast ok">✅ 借用申请单已生成（单号 DEMO-2026-089），防重复提交锁验证通过！</div>`;
+      }, 750);
+    });
+
+    document.getElementById('cancel-btn').addEventListener('click', () => {
+      if (reasonEl.value.trim().length > 0) {
+        alert('【未保存退出挽留演示】您填写的借用事由尚未提交，确认离开当前页面吗？');
+      }
+    });
+  </script>
+</body>
+</html>

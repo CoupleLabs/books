@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BOOK_DIR = ROOT / "ai-personal-growth"
 CHAPTER_DIR = BOOK_DIR / "chapters"
 ACCESS_DATE_RE = re.compile(r"访问日期[：:]\s*(\d{4}-\d{2}-\d{2})(?![\w-])")
-ABSOLUTE_HOME = "/Users/alice"
+ABSOLUTE_HOME = str(Path.home())
+ABSOLUTE_HOME_PREFIX_RE = re.compile(r"(?:/Users/|/home/)[A-Za-z0-9._-]+")
 URL_RE = re.compile(r"https?://[^\s)>）]+")
 MARKDOWN_LINK_RE = re.compile(r"\[[^\]]+\]\(https?://[^)]+\)")
 REFERENCE_HEADING_RE = re.compile(r"^#{2,3}\s*(?:\d+(?:\.\d+)*\.?\s*)?(?:本章)?参考(?:资料)?与延伸阅读\s*$")
@@ -41,7 +42,7 @@ def check_file(path: Path) -> list[str]:
     in_refs = False
     for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
         rel = path.relative_to(ROOT)
-        if ABSOLUTE_HOME in line:
+        if ABSOLUTE_HOME in line or ABSOLUTE_HOME_PREFIX_RE.search(line):
             errors.append(f"{rel}:{lineno}: contains absolute user home path")
 
         previous = in_refs

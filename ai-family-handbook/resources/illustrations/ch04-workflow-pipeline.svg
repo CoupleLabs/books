@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="wf-title wf-desc">
+  <title id="wf-title">Workflow 工作流：从一锅乱炖拆成三站清爽传送带</title>
+  <desc id="wf-desc">对比一步要求做完所有事导致翻车，与拆成提纯短清单、人花10秒划掉杂音、套模具出成品三步传送带。</desc>
+  <defs>
+    <style>
+      .f { font-family: "Quicksand", "Nunito", "Hiragino Maru Gothic ProN", "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    </style>
+    <marker id="wf-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#2D2620"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="430" rx="24" fill="#FFF9E6" stroke="#2D2620" stroke-width="3"/>
+
+  <text x="440" y="44" text-anchor="middle" class="f" font-size="22" font-weight="900" fill="#2D2620">Workflow 传送带：把九十秒必崩的大乱炖，拆成三次八秒小填空</text>
+
+  <!-- Bad Top Lane -->
+  <g transform="translate(38, 64)">
+    <rect x="4" y="4" width="804" height="84" rx="16" fill="#2D2620"/>
+    <rect width="804" height="84" rx="16" fill="#FFE3E3" stroke="#2D2620" stroke-width="2.5"/>
+    <rect x="16" y="13" width="188" height="26" rx="13" fill="#FF6B6B" stroke="#2D2620" stroke-width="2"/>
+    <text x="110" y="31" text-anchor="middle" class="f" font-size="12.5" font-weight="900" fill="#2D2620">一锅乱炖（一步硬塞）</text>
+    <text x="218" y="31" class="f" font-size="13" font-weight="800" fill="#7A1C1C">“把这段群聊理成流程、挑完漏洞、补齐五态，顺手直接出整套原型！”</text>
+    <text x="18" y="64" class="f" font-size="12.5" font-weight="700" fill="#2D2620">翻车现场：慢模型转圈超时断掉；或者第一步把同事开的玩笑当真功能画进去，后面整页全歪！</text>
+  </g>
+
+  <!-- Good Pipeline -->
+  <g transform="translate(38, 168)">
+    <rect x="4" y="5" width="804" height="190" rx="18" fill="#2D2620"/>
+    <rect width="804" height="190" rx="18" fill="#EAFBF0" stroke="#2D2620" stroke-width="2.6"/>
+    <rect x="16" y="14" width="246" height="28" rx="14" fill="#88E97A" stroke="#2D2620" stroke-width="2"/>
+    <text x="139" y="33" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">单工位三站传送带（一站一事）</text>
+
+    <!-- Station 1 -->
+    <g transform="translate(20, 56)">
+      <rect x="3" y="3" width="222" height="114" rx="14" fill="#2D2620"/>
+      <rect width="222" height="114" rx="14" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.2"/>
+      <rect x="12" y="10" width="156" height="24" rx="8" fill="#90CAF9" stroke="#2D2620" stroke-width="1.8"/>
+      <text x="90" y="27" text-anchor="middle" class="f" font-size="12.5" font-weight="900" fill="#2D2620">第一站 · 提纯短清单</text>
+      <text x="14" y="54" class="f" font-size="12" font-weight="700" fill="#4A4036">喂入：杂乱长语音 / 群聊记录</text>
+      <text x="14" y="75" class="f" font-size="12" font-weight="700" fill="#4A4036">只干：择出字段或小标题候选项</text>
+      <text x="14" y="98" class="f" font-size="12" font-weight="900" fill="#1D4ED8">交接盒：10 行清爽短清单</text>
+    </g>
+
+    <line x1="248" y1="113" x2="282" y2="113" stroke="#2D2620" stroke-width="2.8" marker-end="url(#wf-arr)"/>
+
+    <!-- Station 2 -->
+    <g transform="translate(290, 56)">
+      <rect x="3" y="3" width="222" height="114" rx="14" fill="#2D2620"/>
+      <rect width="222" height="114" rx="14" fill="#FFF9DB" stroke="#2D2620" stroke-width="2.4"/>
+      <rect x="12" y="10" width="176" height="24" rx="8" fill="#FFE066" stroke="#2D2620" stroke-width="1.8"/>
+      <text x="100" y="27" text-anchor="middle" class="f" font-size="12.5" font-weight="900" fill="#2D2620">第二站 · 人花10秒把关</text>
+      <text x="14" y="54" class="f" font-size="12" font-weight="800" fill="#2D2620">随手划掉混进来的玩笑杂音</text>
+      <text x="14" y="75" class="f" font-size="12" font-weight="700" fill="#4A4036">再让模型只核对事实或补五态</text>
+      <text x="14" y="98" class="f" font-size="12" font-weight="900" fill="#9C4200">交接盒：零歪斜的定稿小表</text>
+    </g>
+
+    <line x1="518" y1="113" x2="552" y2="113" stroke="#2D2620" stroke-width="2.8" marker-end="url(#wf-arr)"/>
+
+    <!-- Station 3 -->
+    <g transform="translate(560, 56)">
+      <rect x="3" y="3" width="224" height="114" rx="14" fill="#2D2620"/>
+      <rect width="224" height="114" rx="14" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.2"/>
+      <rect x="12" y="10" width="164" height="24" rx="8" fill="#D6A2E8" stroke="#2D2620" stroke-width="1.8"/>
+      <text x="94" y="27" text-anchor="middle" class="f" font-size="12.5" font-weight="900" fill="#2D2620">第三站 · 套模具装盘</text>
+      <text x="14" y="54" class="f" font-size="12" font-weight="700" fill="#4A4036">只收上一站确认好的干净表</text>
+      <text x="14" y="75" class="f" font-size="12" font-weight="700" fill="#4A4036">不带前几轮闲聊历史包袱</text>
+      <text x="14" y="98" class="f" font-size="12" font-weight="900" fill="#6C3483">产出：一次过关的成品稿！</text>
+    </g>
+  </g>
+
+  <rect x="42" y="378" width="804" height="38" rx="12" fill="#2D2620"/>
+  <rect x="38" y="374" width="804" height="38" rx="12" fill="#90CAF9" stroke="#2D2620" stroke-width="2.4"/>
+  <text x="440" y="398" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">黄金接力规矩：新开窗口递交接盒——只把上一站改顺眼的十行短表递给下一站！</text>
+</svg>

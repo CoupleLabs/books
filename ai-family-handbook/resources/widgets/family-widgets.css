@@ -1,0 +1,621 @@
+/* ==========================================================================
+   Tactile Cartoon Toy Interactive Lab Styles (Zero Dark Terminal / Zero Emoji Slop)
+   ========================================================================== */
+
+.fw-card {
+  position: relative;
+  margin: 1.8rem 0;
+  padding: 1.4rem 1.35rem 1.45rem;
+  border-radius: 26px;
+  background: #fff9e6;
+  border: 3px solid #2d2620;
+  box-shadow: 0 7px 0 #2d2620;
+}
+
+.fw-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 2.5px dashed #e0cfa9;
+}
+
+.fw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.26rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: #2d2620;
+  border: 2.2px solid #2d2620;
+  box-shadow: 0 2px 0 #2d2620;
+  transform: rotate(-1.5deg);
+}
+.fw-badge-orange { background: #ffb142; }
+.fw-badge-blue { background: #74b9ff; }
+.fw-badge-purple { background: #d6a2e8; }
+
+.fw-title {
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: #2d2620;
+  flex: 1 1 auto;
+}
+
+.fw-score {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #2d2620;
+  background: #ffe066;
+  padding: 0.24rem 0.75rem;
+  border-radius: 999px;
+  border: 2px solid #2d2620;
+}
+
+.fw-hint {
+  margin: 0.6rem 0 0.75rem !important;
+  font-size: 0.95rem !important;
+  font-weight: 700;
+  color: #5c5146 !important;
+}
+
+.fw-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.fw-scene-switch {
+  display: flex;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+
+/* Chunky Toy Buttons */
+.fw-tab-btn,
+.fw-pill,
+.fw-btn {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  padding: 0.48rem 0.95rem;
+  border-radius: 14px;
+  border: 2.5px solid #2d2620;
+  background: #ffffff;
+  color: #2d2620;
+  box-shadow: 0 4px 0 #2d2620;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.12s ease;
+}
+
+.fw-tab-btn:hover,
+.fw-pill:hover,
+.fw-btn:hover:not(:disabled) {
+  background: #fff4c2;
+  transform: translateY(-1px);
+}
+
+.fw-tab-btn:active,
+.fw-pill:active,
+.fw-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #2d2620;
+}
+
+.fw-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.fw-tab-btn.is-active,
+.fw-pill.is-active,
+.fw-btn.is-active {
+  background: #ffe066;
+  color: #2d2620;
+}
+
+.fw-btn-primary {
+  background: #74b9ff;
+  color: #2d2620;
+}
+.fw-btn-primary:hover:not(:disabled) {
+  background: #54a0ff;
+}
+
+.fw-btn.is-active-warn {
+  background: #ff9f43;
+  color: #2d2620;
+}
+
+.fw-btn-sm {
+  font-size: 0.82rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: 11px;
+  box-shadow: 0 3px 0 #2d2620;
+}
+
+.fw-btn-row,
+.fw-action-row,
+.fw-control-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.65rem;
+}
+
+/* Tactile Toy Lego Bricks with Raised Studs */
+.fw-lego-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0.95rem 0 1.05rem;
+}
+
+.fw-lego {
+  position: relative;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 900;
+  padding: 0.56rem 0.95rem;
+  border-radius: 14px;
+  border: 2.5px dashed #8c7e6d;
+  background: #fdfaf2;
+  color: #5c5146;
+  transition: all 0.12s ease;
+}
+
+.fw-lego::before,
+.fw-lego::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 14px;
+  height: 6px;
+  border-radius: 4px 4px 0 0;
+  border: 2px solid #8c7e6d;
+  border-bottom: none;
+  background: #f5ebd7;
+}
+.fw-lego::before { left: 16px; }
+.fw-lego::after { left: 38px; }
+
+.fw-lego.is-on {
+  border-style: solid;
+  border-color: #2d2620;
+  color: #2d2620;
+  box-shadow: 0 4px 0 #2d2620;
+  transform: translateY(-2px);
+}
+.fw-lego.is-on::before,
+.fw-lego.is-on::after {
+  border-color: #2d2620;
+}
+
+.fw-lego-blue.is-on,
+.fw-lego-blue.is-on::before,
+.fw-lego-blue.is-on::after { background: #82ccdd; }
+
+.fw-lego-green.is-on,
+.fw-lego-green.is-on::before,
+.fw-lego-green.is-on::after { background: #9AECDB; }
+
+.fw-lego-orange.is-on,
+.fw-lego-orange.is-on::before,
+.fw-lego-orange.is-on::after { background: #f8c291; }
+
+.fw-lego-purple.is-on,
+.fw-lego-purple.is-on::before,
+.fw-lego-purple.is-on::after { background: #d6a2e8; }
+
+/* Lined Notebook Memo Pad (Replaces ugly black #0f172a terminal box!) */
+.fw-memo-pad {
+  position: relative;
+  margin: 0.95rem 0 1.1rem;
+  padding: 1.05rem 1.15rem 1rem;
+  border-radius: 18px;
+  background-color: #fffef9;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 27px,
+    rgba(116, 185, 255, 0.24) 27px,
+    rgba(116, 185, 255, 0.24) 28px
+  );
+  border: 2.5px solid #2d2620;
+  box-shadow: 4px 4px 0 #e5d6ba;
+}
+
+.fw-washi-tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 96px;
+  height: 20px;
+  background: rgba(255, 224, 102, 0.85);
+  border: 1.8px solid #2d2620;
+  border-radius: 4px;
+}
+
+.fw-preview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: #5c5146;
+  margin-bottom: 0.55rem;
+}
+
+.fw-memo-body {
+  font-size: 0.93rem;
+  line-height: 1.75;
+  color: #2d2620;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* Cartoon Mascot Speech-Bubble Duel */
+.fw-compare-grid,
+.fw-desk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 1rem;
+  margin: 0.95rem 0;
+}
+
+.fw-mascot-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.fw-mascot-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.fw-mascot-name {
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: #2d2620;
+}
+.fw-mascot-sub {
+  font-size: 0.76rem;
+  color: #6b5e51;
+}
+
+.fw-speech-bubble {
+  position: relative;
+  flex: 1;
+  padding: 0.95rem 1.05rem;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 2.5px solid #2d2620;
+  box-shadow: 4px 4px 0 #2d2620;
+  font-size: 0.9rem;
+  line-height: 1.68;
+  color: #2d2620;
+}
+
+.fw-speech-bubble.is-bad {
+  background: #fff0f0;
+  border-color: #d63031;
+  box-shadow: 4px 4px 0 #d63031;
+}
+.fw-speech-bubble.is-mid {
+  background: #fff8e6;
+}
+.fw-speech-bubble.is-good,
+.fw-speech-bubble.is-perfect {
+  background: #eefdf3;
+  border-color: #218c53;
+  box-shadow: 4px 4px 0 #218c53;
+}
+
+/* Mini rendered table inside speech bubbles (no ugly |---|---| raw pipes!) */
+.fw-mini-table-wrap {
+  overflow-x: auto;
+  margin: 0.45rem 0;
+}
+.fw-mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  background: #ffffff;
+  border: 2px solid #2d2620;
+  border-radius: 10px;
+}
+.fw-mini-table th {
+  background: #ffe066 !important;
+  padding: 5px 7px !important;
+  border: 1.5px solid #2d2620 !important;
+  font-weight: 900;
+  text-align: left;
+}
+.fw-mini-table td {
+  padding: 5px 7px !important;
+  border: 1px solid #dccbb1 !important;
+}
+.fw-bubble-note {
+  margin: 0.45rem 0 0 !important;
+  font-size: 0.84rem !important;
+  font-weight: 700;
+  color: #5c5146;
+}
+
+/* Warm Quiz & Feedback Sticker Cards */
+.fw-quiz-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+.fw-quiz-item {
+  padding: 1rem 1.1rem;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 2.5px solid #2d2620;
+  box-shadow: 3px 4px 0 #e5d6ba;
+}
+.fw-quiz-item.is-right { background: #f2fded; }
+.fw-quiz-item.is-note { background: #fff7e6; }
+.fw-quiz-q {
+  margin: 0 0 0.55rem !important;
+  font-weight: 800;
+}
+
+.fw-feedback {
+  margin-top: 0.9rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: 18px;
+  background: #eef7ff;
+  border: 2.5px solid #2d2620;
+  box-shadow: 3px 3px 0 #2d2620;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #2d2620;
+}
+.fw-feedback p { margin: 0.35rem 0 0 !important; }
+.fw-feedback.is-right { background: #e8fbea; }
+.fw-feedback.is-warn { background: #ffeedb; }
+
+.fw-summary-banner {
+  margin-top: 1rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: 18px;
+  background: #ffe066;
+  border: 2.5px solid #2d2620;
+  box-shadow: 4px 4px 0 #2d2620;
+  color: #2d2620;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* Token Solitaire & Desk Cards */
+.fw-sentence-box {
+  margin: 0.85rem 0;
+  padding: 0.95rem 1.05rem;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 2.5px solid #2d2620;
+}
+.fw-sentence-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #7c6f60;
+  margin-bottom: 0.28rem;
+}
+.fw-sentence-text {
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.7;
+}
+.fw-picked-token {
+  background: #ffe066;
+  color: #2d2620;
+  border: 1.8px solid #2d2620;
+  padding: 0.08rem 0.42rem;
+  margin: 0 0.15rem;
+  border-radius: 8px;
+}
+.fw-cursor {
+  color: #d96b12;
+  font-weight: 900;
+}
+
+.fw-prob-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.7rem 0;
+}
+.fw-prob-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 1.3fr) 2fr 52px;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 14px;
+  border: 2.2px solid #2d2620;
+  background: #ffffff;
+  box-shadow: 0 3px 0 #2d2620;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+.fw-prob-row:hover { background: #fff9db; }
+.fw-prob-word { font-weight: 800; font-size: 0.93rem; color: #2d2620; }
+.fw-prob-bar-wrap {
+  height: 14px;
+  border-radius: 999px;
+  background: #f1e8d6;
+  border: 1.8px solid #2d2620;
+  overflow: hidden;
+}
+.fw-prob-bar {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #54a0ff;
+}
+.fw-prob-bar.is-wild { background: #ff9f43; }
+.fw-prob-num { text-align: right; font-size: 0.86rem; font-weight: 900; color: #2d2620; }
+
+.fw-desk-zone,
+.fw-floor-zone {
+  padding: 0.95rem 1rem;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 2.5px solid #2d2620;
+}
+.fw-floor-zone {
+  background: #fdf3ee;
+  border-style: dashed;
+}
+.fw-zone-title {
+  font-size: 0.9rem;
+  font-weight: 900;
+  margin-bottom: 0.6rem;
+}
+.fw-note-card {
+  padding: 0.55rem 0.75rem;
+  margin-bottom: 0.5rem;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: #fffdf5;
+  border: 2px solid #2d2620;
+  color: #2d2620;
+}
+.fw-note-card.is-rule {
+  background: #ffe89e;
+  font-weight: 800;
+}
+.fw-note-card.is-dropped {
+  background: #ffe3e3;
+  color: #8f1d1d;
+  text-decoration: line-through;
+}
+.fw-empty-floor {
+  font-size: 0.86rem;
+  color: #8c7e6d;
+  padding: 0.75rem 0;
+}
+
+/* RAG, Workflow, Stepper */
+.fw-rag-card {
+  padding: 0.85rem 0.95rem;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 2.5px solid #2d2620;
+  box-shadow: 0 4px 0 #e5d6ba;
+  transition: transform 0.15s ease;
+}
+.fw-rag-card.is-obsolete {
+  border-style: dashed;
+  background: #fff2e6;
+}
+.fw-rag-card.is-hit {
+  background: #fff4b8;
+  box-shadow: 0 5px 0 #2d2620;
+  transform: translateY(-3px);
+}
+.fw-rag-id {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #dfefff;
+  border: 1.5px solid #2d2620;
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: #2d2620;
+  margin-bottom: 0.35rem;
+}
+.fw-rag-title {
+  font-size: 0.94rem;
+  font-weight: 900;
+  margin-bottom: 0.3rem;
+  color: #2d2620;
+}
+.fw-rag-body {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #4a4036;
+}
+
+.fw-clean-pre {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+  font-family: inherit !important;
+  font-size: 0.92rem !important;
+  line-height: 1.68 !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: break-word !important;
+}
+
+.fw-stepper-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.95rem;
+}
+.fw-step-pill {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 0.42rem 0.88rem;
+  border-radius: 999px;
+  border: 2.2px solid #2d2620;
+  background: #ffffff;
+  color: #2d2620;
+  box-shadow: 0 3px 0 #2d2620;
+}
+.fw-step-pill.is-current {
+  background: #ffe066;
+}
+.fw-step-pill.is-done {
+  background: #a5f3b4;
+}
+
+.fw-noisy-toggle {
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 0.5rem;
+  border-radius: 14px;
+  border: 2.5px solid #2d2620;
+  box-shadow: 0 3px 0 #2d2620;
+  background: #ffd8a8;
+  color: #2d2620;
+}
+.fw-noisy-toggle.is-removed {
+  background: #d3f9d8;
+  text-decoration: line-through;
+}
+
+@media (max-width: 520px) {
+  .fw-card { padding: 1rem 0.95rem; border-radius: 20px; }
+  .fw-prob-row { grid-template-columns: 1fr; gap: 0.3rem; }
+  .fw-prob-num { text-align: left; }
+  .fw-scene-switch { margin-left: 0; }
+}

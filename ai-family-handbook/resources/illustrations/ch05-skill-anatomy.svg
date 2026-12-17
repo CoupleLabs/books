@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" role="img" aria-labelledby="skill-title skill-desc">
+  <title id="skill-title">Skill 技能卡带解剖图：壳子里装的四个小零件</title>
+  <desc id="skill-desc">一张好用的技能卡带由唤醒名片、固定步骤、内置模具与交差红线四个零件组成，平时只看名片省桌面，干活时才拆壳调用。</desc>
+  <defs>
+    <style>
+      .f { font-family: "Quicksand", "Nunito", "Hiragino Maru Gothic ProN", "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="880" height="440" rx="24" fill="#FFF9E6" stroke="#2D2620" stroke-width="3"/>
+
+  <text x="440" y="44" text-anchor="middle" class="f" font-size="22" font-weight="900" fill="#2D2620">撬开一张「Skill 游戏卡带」：里头就装了这四个零件</text>
+  <text x="440" y="70" text-anchor="middle" class="f" font-size="14" font-weight="700" fill="#5C5146">平时只露外包装名片不占小课桌，对上暗号才自动拆开壳子照规矩办事</text>
+
+  <!-- Outer Cartridge -->
+  <g transform="translate(64, 94)">
+    <rect x="6" y="6" width="752" height="274" rx="22" fill="#2D2620"/>
+    <rect width="752" height="274" rx="22" fill="#F3E8FF" stroke="#2D2620" stroke-width="3"/>
+    <rect x="296" y="-11" width="160" height="22" rx="11" fill="#D6A2E8" stroke="#2D2620" stroke-width="2.5"/>
+    <text x="376" y="5" text-anchor="middle" class="f" font-size="11.5" font-weight="900" fill="#2D2620">SKILL 卡带外壳</text>
+
+    <!-- Part 1 -->
+    <g transform="translate(24, 24)">
+      <rect x="3" y="3" width="340" height="102" rx="14" fill="#2D2620"/>
+      <rect width="340" height="102" rx="14" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.4"/>
+      <rect x="14" y="12" width="196" height="26" rx="10" fill="#82CCDD" stroke="#2D2620" stroke-width="2"/>
+      <text x="112" y="30" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">零件 1 · 什么时候喊我上场</text>
+      <text x="16" y="58" class="f" font-size="12.5" font-weight="800" fill="#2D2620">写清名字与管辖范围（闲聊时不瞎插嘴）：</text>
+      <text x="16" y="80" class="f" font-size="12" font-weight="700" fill="#5C5146">“当发来单页原型草稿要查漏项时唤醒我”</text>
+    </g>
+
+    <!-- Part 2 -->
+    <g transform="translate(388, 24)">
+      <rect x="3" y="3" width="340" height="102" rx="14" fill="#2D2620"/>
+      <rect width="340" height="102" rx="14" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.4"/>
+      <rect x="14" y="12" width="196" height="26" rx="10" fill="#88E97A" stroke="#2D2620" stroke-width="2"/>
+      <text x="112" y="30" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">零件 2 · 固定按哪三步走</text>
+      <text x="16" y="58" class="f" font-size="12.5" font-weight="800" fill="#2D2620">把第 4 关试顺手的传送带焊死在里面：</text>
+      <text x="16" y="80" class="f" font-size="12" font-weight="700" fill="#5C5146">“先查返回出口 → 再查五态双空 → 最后查极值”</text>
+    </g>
+
+    <!-- Part 3 -->
+    <g transform="translate(24, 144)">
+      <rect x="3" y="3" width="340" height="104" rx="14" fill="#2D2620"/>
+      <rect width="340" height="104" rx="14" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.4"/>
+      <rect x="14" y="12" width="208" height="26" rx="10" fill="#D6A2E8" stroke="#2D2620" stroke-width="2"/>
+      <text x="118" y="30" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">零件 3 · 随身带的示范模具</text>
+      <text x="16" y="58" class="f" font-size="12.5" font-weight="800" fill="#2D2620">内置第 2 关那 1 行黄金表格与微卡引用：</text>
+      <text x="16" y="80" class="f" font-size="12" font-weight="700" fill="#5C5146">免去每次重贴格式，慢模型一拆包就能照填</text>
+    </g>
+
+    <!-- Part 4 -->
+    <g transform="translate(388, 144)">
+      <rect x="3" y="3" width="340" height="104" rx="14" fill="#2D2620"/>
+      <rect width="340" height="104" rx="14" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.4"/>
+      <rect x="14" y="12" width="208" height="26" rx="10" fill="#FF9F43" stroke="#2D2620" stroke-width="2"/>
+      <text x="118" y="30" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">零件 4 · 交卷前的死红线</text>
+      <text x="16" y="58" class="f" font-size="12.5" font-weight="800" fill="#2D2620">把踩过的坑一条条刻在出厂质检单上：</text>
+      <text x="16" y="80" class="f" font-size="12" font-weight="700" fill="#5C5146">“打死不漏算术最终得数 / 禁写空洞用户体验词”</text>
+    </g>
+  </g>
+
+  <rect x="68" y="388" width="752" height="38" rx="12" fill="#2D2620"/>
+  <rect x="64" y="384" width="752" height="38" rx="12" fill="#FFE066" stroke="#2D2620" stroke-width="2.4"/>
+  <text x="440" y="408" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">好卡带不是第一天憋出来的，而是每抓到一回新漏项就往第 4 格添一行补丁“养”出来的！</text>
+</svg>

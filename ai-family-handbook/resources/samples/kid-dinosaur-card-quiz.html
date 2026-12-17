@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>真假恐龙侦探翻翻卡 · 少儿单文件网页作品样例</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Quicksand", "Nunito", "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: #fdf6e7;
+      background-image: radial-gradient(rgba(45, 38, 32, 0.07) 1.3px, transparent 1.3px);
+      background-size: 20px 20px;
+      color: #2d2620;
+      display: flex;
+      justify-content: center;
+      padding: 1.4rem 1rem;
+    }
+    .board {
+      width: 100%;
+      max-width: 620px;
+      background: #fff9e6;
+      border: 3.5px solid #2d2620;
+      border-radius: 28px;
+      box-shadow: 0 8px 0 #2d2620;
+      padding: 1.4rem;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 2.5px dashed #decba6;
+    }
+    .tag {
+      background: #88e97a;
+      border: 2.2px solid #2d2620;
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+    .score {
+      background: #ffe066;
+      border: 2.2px solid #2d2620;
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+    .card-face {
+      background: #ffffff;
+      border: 3px solid #2d2620;
+      border-radius: 22px;
+      box-shadow: 4px 5px 0 #e5d6ba;
+      padding: 1.5rem 1.25rem;
+      margin-bottom: 1.1rem;
+      text-align: center;
+    }
+    .card-num {
+      display: inline-block;
+      background: #90caf9;
+      border: 2px solid #2d2620;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      margin-bottom: 0.7rem;
+    }
+    .statement {
+      font-size: 1.28rem;
+      font-weight: 900;
+      line-height: 1.55;
+      margin: 0.3rem 0 0.5rem;
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #2d2620;
+      padding: 0.8rem 0.6rem;
+      border-radius: 16px;
+      border: 2.8px solid #2d2620;
+      box-shadow: 0 5px 0 #2d2620;
+      background: #fff;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    button:hover { transform: translateY(-2px); }
+    button:active { transform: translateY(3px); box-shadow: 0 2px 0 #2d2620; }
+    .btn-true { background: #a8f0b0; }
+    .btn-fake { background: #ffb8b8; }
+    .btn-next { width: 100%; background: #ffe066; margin-top: 0.7rem; }
+    .reveal {
+      padding: 1rem 1.1rem;
+      border-radius: 18px;
+      border: 2.5px solid #2d2620;
+      background: #eef8ff;
+      line-height: 1.68;
+      font-size: 0.96rem;
+    }
+    .director-box {
+      margin-top: 1.2rem;
+      padding: 0.9rem 1rem;
+      border-radius: 16px;
+      background: #fff4d2;
+      border: 2px dashed #2d2620;
+      font-size: 0.86rem;
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <div class="top-bar">
+      <span class="tag">恐龙真假小侦探 · 翻翻卡</span>
+      <span class="score" id="score-box">识破勋章：0 / 5</span>
+    </div>
+
+    <div class="card-face">
+      <span class="card-num" id="num-tag">第 1 张卡片</span>
+      <p class="statement" id="claim-text"></p>
+    </div>
+
+    <div class="btn-row" id="choice-row">
+      <button type="button" class="btn-true" id="pick-true">真有这门科学！</button>
+      <button type="button" class="btn-fake" id="pick-fake">抓到啦，是瞎编幻觉！</button>
+    </div>
+
+    <div id="reveal-area"></div>
+
+    <div class="director-box">
+      <strong>给小导演的改版小主意（存进空文件夹让 Coding Agent 帮你改）：</strong><br/>
+      • “帮我把这 5 张恐龙卡换成【八大行星真假秘密翻翻卡】！”<br/>
+      • “答对的时候在卡片顶上洒一把彩色小纸片动画！”
+    </div>
+  </div>
+
+  <script>
+    const CARDS = [
+      {
+        claim: '“小盗龙不光前爪长羽毛，连两条后腿上也长着飞羽，就像长了四只翅膀一样能在树林间滑翔！”',
+        isReal: true,
+        note: '真有其事！科学家在我国辽宁发现的顾氏小盗龙化石证明，它真的长着“四翼”羽毛，是恐龙飞向蓝天的重要证据（卡片出处：《中国古生物图鉴》）。'
+      },
+      {
+        claim: '“白垩纪的闪电草莓霸王龙全身长满甜草莓斑点，头顶三根发光天线能跟外星飞碟发报！”',
+        isReal: false,
+        note: '纯属瞎编幻觉！化石记录里从来没有草莓斑点和发光天线恐龙，这是没立规矩的接龙转盘顺着童话词瞎编出来的！'
+      },
+      {
+        claim: '“副栉龙脑袋后面那根长长的空心骨头冠，里面像弯弯曲曲的铜管乐器，吹气能发出低沉洪亮的号角声！”',
+        isReal: true,
+        note: '真有其事！古生物学家用 CT 扫描副栉龙的头冠化石并还原声音，发现它真的像一把天然大号角，用来跟远处的同伴联络。'
+      },
+      {
+        claim: '“三角龙肚子饿的时候会从鼻孔里喷出三百度高温的火焰，把松果烤熟了再吃！”',
+        isReal: false,
+        note: '抓到瞎编啦！地球上没有任何恐龙会喷火，三角龙是安安静静用鹦鹉嘴一样的喙啃植物的植食恐龙。'
+      },
+      {
+        claim: '“霸王龙虽然两条前臂短得够不着自己的嘴巴，但每条小短胳膊上的肌肉力气大得能举起两百多斤重物！”',
+        isReal: true,
+        note: '真有其事！别看霸王龙手臂短，骨骼上的肌肉附着痕迹表明它的肱二头肌力量惊人，绝不是没用的摆设。'
+      }
+    ];
+
+    let idx = 0;
+    let rightCount = 0;
+    let answered = false;
+
+    function drawCard() {
+      const c = CARDS[idx];
+      document.getElementById('num-tag').textContent = `第 ${idx + 1} / ${CARDS.length} 张档案卡`;
+      document.getElementById('claim-text').textContent = c.claim;
+      document.getElementById('score-box').textContent = `识破勋章：${rightCount} / ${CARDS.length}`;
+      document.getElementById('reveal-area').innerHTML = '';
+      answered = false;
+    }
+
+    function pick(val) {
+      if (answered) return;
+      answered = true;
+      const c = CARDS[idx];
+      const ok = val === c.isReal;
+      if (ok) rightCount += 1;
+      document.getElementById('score-box').textContent = `识破勋章：${rightCount} / ${CARDS.length}`;
+      const isLast = idx === CARDS.length - 1;
+      document.getElementById('reveal-area').innerHTML = `
+        <div class="reveal" style="background:${ok ? '#e8fbea' : '#fff0e6'}">
+          <strong>${ok ? '火眼金睛猜对啦！' : '哈哈，差点被接龙大王骗过去！'}</strong>
+          <p style="margin:0.4rem 0 0">${c.note}</p>
+          <button type="button" class="btn-next" id="next-btn">${isLast ? '再玩一轮（从第 1 张重新洗牌）' : '翻开下一张档案卡'}</button>
+        </div>
+      `;
+      document.getElementById('next-btn').onclick = () => {
+        idx = isLast ? 0 : idx + 1;
+        if (isLast) rightCount = 0;
+        drawCard();
+      };
+    }
+
+    document.getElementById('pick-true').onclick = () => pick(true);
+    document.getElementById('pick-fake').onclick = () => pick(false);
+    drawCard();
+  </script>
+</body>
+</html>

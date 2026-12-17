@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" role="img" aria-labelledby="pa-title pa-desc">
+  <title id="pa-title">Personal Agent 个人智能体六合一总装图纸</title>
+  <desc id="pa-desc">把清醒课桌管理、四色便条、干净短卡柜、三站传送带、技能卡带与双刹车沙盒总装为专属智能搭档。</desc>
+  <defs>
+    <style>
+      .f { font-family: "Quicksand", "Nunito", "Hiragino Maru Gothic ProN", "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="880" height="460" rx="24" fill="#FFF9E6" stroke="#2D2620" stroke-width="3"/>
+
+  <text x="440" y="44" text-anchor="middle" class="f" font-size="22" font-weight="900" fill="#2D2620">毕业总装图纸：六块积木扣成你的「Personal Agent 专属搭档」</text>
+  <text x="440" y="70" text-anchor="middle" class="f" font-size="14" font-weight="700" fill="#5C5146">外加一张你能随时打开修改的《个人偏好档案卡》，让它越用越懂你</text>
+
+  <!-- Connector Lines -->
+  <line x1="274" y1="148" x2="346" y2="206" stroke="#2D2620" stroke-width="3" stroke-dasharray="6 4"/>
+  <line x1="274" y1="252" x2="342" y2="252" stroke="#2D2620" stroke-width="3" stroke-dasharray="6 4"/>
+  <line x1="274" y1="354" x2="346" y2="298" stroke="#2D2620" stroke-width="3" stroke-dasharray="6 4"/>
+
+  <line x1="606" y1="148" x2="534" y2="206" stroke="#2D2620" stroke-width="3" stroke-dasharray="6 4"/>
+  <line x1="606" y1="252" x2="538" y2="252" stroke="#2D2620" stroke-width="3" stroke-dasharray="6 4"/>
+  <line x1="606" y1="354" x2="534" y2="298" stroke="#2D2620" stroke-width="3" stroke-dasharray="6 4"/>
+
+  <!-- Center Robot Buddy Hub -->
+  <g transform="translate(338, 166)">
+    <rect x="6" y="6" width="204" height="168" rx="24" fill="#2D2620"/>
+    <rect width="204" height="168" rx="24" fill="#FFE066" stroke="#2D2620" stroke-width="3"/>
+    <!-- Cute inline robot face -->
+    <circle cx="102" cy="20" r="5" fill="#74B9FF" stroke="#2D2620" stroke-width="2.2"/>
+    <line x1="102" y1="25" x2="102" y2="32" stroke="#2D2620" stroke-width="2.5"/>
+    <rect x="70" y="32" width="64" height="44" rx="16" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.6"/>
+    <rect x="80" y="42" width="44" height="20" rx="8" fill="#1E293B"/>
+    <circle cx="93" cy="52" r="3.5" fill="#38BDF8"/>
+    <circle cx="111" cy="52" r="3.5" fill="#38BDF8"/>
+    <text x="102" y="104" text-anchor="middle" class="f" font-size="16" font-weight="900" fill="#2D2620">专属数字小搭档</text>
+    <text x="102" y="125" text-anchor="middle" class="f" font-size="12" font-weight="800" fill="#5C5146">Personal Agent</text>
+    <rect x="20" y="135" width="164" height="22" rx="11" fill="#FFFFFF" stroke="#2D2620" stroke-width="1.8"/>
+    <text x="102" y="150" text-anchor="middle" class="f" font-size="11" font-weight="900" fill="#2D2620">人类船长掌管目标与拍板</text>
+  </g>
+
+  <!-- Left 3 -->
+  <g transform="translate(36, 104)">
+    <rect x="3" y="4" width="238" height="84" rx="14" fill="#2D2620"/>
+    <rect width="238" height="84" rx="14" fill="#E6F7FB" stroke="#2D2620" stroke-width="2.4"/>
+    <text x="16" y="28" class="f" font-size="13.5" font-weight="900" fill="#2D2620">1. 清醒课桌与档案卡（第 1 关）</text>
+    <text x="16" y="50" class="f" font-size="12" font-weight="700" fill="#4A4036">短期一事一新窗，长期偏好写进</text>
+    <text x="16" y="69" class="f" font-size="12" font-weight="700" fill="#4A4036">你随时能增删的透明小档案</text>
+  </g>
+
+  <g transform="translate(36, 208)">
+    <rect x="3" y="4" width="238" height="84" rx="14" fill="#2D2620"/>
+    <rect width="238" height="84" rx="14" fill="#EAFCF7" stroke="#2D2620" stroke-width="2.4"/>
+    <text x="16" y="28" class="f" font-size="13.5" font-weight="900" fill="#2D2620">2. 四色沟通契约（第 2 关）</text>
+    <text x="16" y="50" class="f" font-size="12" font-weight="700" fill="#4A4036">角色 + 原料 + 禁区 + 1 行真样例；</text>
+    <text x="16" y="69" class="f" font-size="12" font-weight="700" fill="#4A4036">条件没齐主动先提 3 个问题问你</text>
+  </g>
+
+  <g transform="translate(36, 312)">
+    <rect x="3" y="4" width="238" height="84" rx="14" fill="#2D2620"/>
+    <rect width="238" height="84" rx="14" fill="#F9EEFF" stroke="#2D2620" stroke-width="2.4"/>
+    <text x="16" y="28" class="f" font-size="13.5" font-weight="900" fill="#2D2620">3. 私房短卡片柜（第 3 关）</text>
+    <text x="16" y="50" class="f" font-size="12" font-weight="700" fill="#4A4036">错题秘密卡 &amp; 两百字组件规范卡；</text>
+    <text x="16" y="69" class="f" font-size="12" font-weight="700" fill="#4A4036">有据必报卡号，无据老实拒答</text>
+  </g>
+
+  <!-- Right 3 -->
+  <g transform="translate(606, 104)">
+    <rect x="3" y="4" width="238" height="84" rx="14" fill="#2D2620"/>
+    <rect width="238" height="84" rx="14" fill="#FFF3E6" stroke="#2D2620" stroke-width="2.4"/>
+    <text x="16" y="28" class="f" font-size="13.5" font-weight="900" fill="#2D2620">4. 三站清爽传送带（第 4 关）</text>
+    <text x="16" y="50" class="f" font-size="12" font-weight="700" fill="#4A4036">先择十行短清单 → 人花 10 秒剔错</text>
+    <text x="16" y="69" class="f" font-size="12" font-weight="700" fill="#4A4036">→ 送下一站套模具，慢模型也稳</text>
+  </g>
+
+  <g transform="translate(606, 208)">
+    <rect x="3" y="4" width="238" height="84" rx="14" fill="#2D2620"/>
+    <rect width="238" height="84" rx="14" fill="#EAFBF0" stroke="#2D2620" stroke-width="2.4"/>
+    <text x="16" y="28" class="f" font-size="13.5" font-weight="900" fill="#2D2620">5. 拿手技能卡带匣（第 5 关）</text>
+    <text x="16" y="50" class="f" font-size="12" font-weight="700" fill="#4A4036">错题小侦探卡 &amp; 原型漏项体检卡；</text>
+    <text x="16" y="69" class="f" font-size="12" font-weight="700" fill="#4A4036">一卡一绝活，每月打补丁越养越灵</text>
+  </g>
+
+  <g transform="translate(606, 312)">
+    <rect x="3" y="4" width="238" height="84" rx="14" fill="#2D2620"/>
+    <rect width="238" height="84" rx="14" fill="#FFE3E3" stroke="#2D2620" stroke-width="2.4"/>
+    <text x="16" y="28" class="f" font-size="13.5" font-weight="900" fill="#2D2620">6. 双刹车与沙盒锁（第 6-7 关）</text>
+    <text x="16" y="50" class="f" font-size="12" font-weight="700" fill="#4A4036">空夹子造作品 + 最多三圈刹车；</text>
+    <text x="16" y="69" class="f" font-size="12" font-weight="900" fill="#8F1D1D">隐私不发、作业不代、涉密先脱敏</text>
+  </g>
+
+  <rect x="104" y="414" width="680" height="34" rx="17" fill="#2D2620"/>
+  <rect x="100" y="410" width="680" height="34" rx="17" fill="#88E97A" stroke="#2D2620" stroke-width="2.2"/>
+  <text x="440" y="432" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">机器替你跑腿搬砖，好奇心、审美眼光与最后拍板的担当永远属于你自己！</text>
+</svg>

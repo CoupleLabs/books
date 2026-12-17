@@ -24,6 +24,7 @@
 
 | 书名 | 读者与主题 |
 |---|---|
+| [《你好，智能搭档》](ai-family-handbook/README.md) | 零基础家庭读者（小学生与产品/UI 设计师）；从 AI 基础、Prompt、RAG、Workflow、Skills 到 Loop、Coding Agent 与 Personal Agent 的图解互动指南 |
 | [《AI 时代个人提升指南》](ai-personal-growth/README.md) | 普通知识工作者、学生、创作者和程序员；学习、工作、创作与职业成长 |
 | [《AI Agent 最佳实践指南》](ai-agent-best-practices/README.md) | 开发者和技术负责人；Agent 架构、工具、评估、部署与安全 |
 | [《技术卡片随身宝典》](tech-cards-handbook/README.md) | 日常开发；按语言和工程问题查找短卡片 |
@@ -45,6 +46,8 @@
 
 | 改动 | 检查 |
 |---|---|
+| 家庭互动科普书结构、插图、相对链接与交互沙盒契约 | `python3 scripts/verify_ai_family_handbook.py`（构建站点后加 `--check-dist`） |
+| 家庭互动科普书 GitHub Pages 静态站点构建 | `npm --prefix site run build` |
 | 分页与轨迹练习的输入、脚本或答案 | `python3 scripts/test_reader_exercises.py`（Python 3.10+，需 PyYAML） |
 | 普通文案 | 审读修改段落，运行 `git diff --check -- <paths>` |
 | 两本书任一本的发布决定前事实基线 | `python3 scripts/verify_release_readiness.py`（单入口：自测回归 + 书稿检查 + 导出渲染 smoke；加 `--online` 附带个人成长书外链巡检） |

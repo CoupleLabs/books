@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" role="img" aria-labelledby="rag-title rag-desc">
+  <title id="rag-title">RAG 开卷答题法：先打手电筒抽两张短卡片，再照着卡片回答</title>
+  <desc id="rag-desc">把厚手册剪成带年份标签的两百字短卡，提问时打手电筒只抽最相关的两张摆上小课桌，有据报卡号，无据老实说不知道。</desc>
+  <defs>
+    <style>
+      .f { font-family: "Quicksand", "Nunito", "Hiragino Maru Gothic ProN", "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    </style>
+    <marker id="rag-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#2D2620"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="440" rx="24" fill="#FFF9E6" stroke="#2D2620" stroke-width="3"/>
+
+  <text x="440" y="46" text-anchor="middle" class="f" font-size="22" font-weight="900" fill="#2D2620">RAG 开卷答题三步法：不搬整座书架，只抽最对口的两张短卡</text>
+
+  <rect x="42" y="66" width="804" height="42" rx="14" fill="#2D2620"/>
+  <rect x="38" y="62" width="804" height="42" rx="14" fill="#FFE3E3" stroke="#2D2620" stroke-width="2.5"/>
+  <text x="440" y="89" text-anchor="middle" class="f" font-size="13.5" font-weight="800" fill="#7A1C1C">硬塞吃大亏：把 50 页设计手册或整本错题全粘进窗口 → 小课桌当场卡死，新旧规定搅成一锅粥</text>
+
+  <!-- Step 1 -->
+  <g transform="translate(38, 124)">
+    <rect x="4" y="5" width="242" height="232" rx="18" fill="#2D2620"/>
+    <rect width="242" height="232" rx="18" fill="#EBF6FF" stroke="#2D2620" stroke-width="2.6"/>
+    <rect x="16" y="15" width="210" height="28" rx="14" fill="#74B9FF" stroke="#2D2620" stroke-width="2"/>
+    <text x="121" y="34" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">第 1 步：平时剪成干净短卡</text>
+
+    <rect x="18" y="56" width="206" height="46" rx="10" fill="#FFFFFF" stroke="#2D2620" stroke-width="2"/>
+    <text x="28" y="76" class="f" font-size="12" font-weight="900" fill="#2D2620">卡 01 · 按钮色号 (2026版)</text>
+    <text x="28" y="94" class="f" font-size="11" font-weight="700" fill="#5C5146">主按钮深海蓝，删除按钮警示红</text>
+
+    <rect x="18" y="110" width="206" height="46" rx="10" fill="#FFFFFF" stroke="#2D2620" stroke-width="2"/>
+    <text x="28" y="130" class="f" font-size="12" font-weight="900" fill="#2D2620">卡 02 · 双空态区分 (2026版)</text>
+    <text x="28" y="148" class="f" font-size="11" font-weight="700" fill="#5C5146">搜索无结果必给清空筛选按钮</text>
+
+    <rect x="18" y="164" width="206" height="52" rx="10" fill="#FFE3E3" stroke="#2D2620" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="28" y="184" class="f" font-size="12" font-weight="900" fill="#8F1D1D">随手清掉过期旧废稿！</text>
+    <text x="28" y="202" class="f" font-size="11" font-weight="700" fill="#5C5146">废卡留柜里 = 有据可查地胡说</text>
+  </g>
+
+  <line x1="286" y1="240" x2="312" y2="240" stroke="#2D2620" stroke-width="2.8" marker-end="url(#rag-arr)"/>
+
+  <!-- Step 2 -->
+  <g transform="translate(318, 124)">
+    <rect x="4" y="5" width="244" height="232" rx="18" fill="#2D2620"/>
+    <rect width="244" height="232" rx="18" fill="#FFF2DC" stroke="#2D2620" stroke-width="2.6"/>
+    <rect x="16" y="15" width="212" height="28" rx="14" fill="#FF9F43" stroke="#2D2620" stroke-width="2"/>
+    <text x="122" y="34" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">第 2 步：手电筒打光找卡</text>
+
+    <rect x="18" y="58" width="208" height="48" rx="10" fill="#FFFFFF" stroke="#2D2620" stroke-width="2"/>
+    <text x="122" y="79" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">提问：“提交按钮涂什么色号？”</text>
+    <text x="122" y="97" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#5C5146">关键词标签 + 近义意思双重配对</text>
+
+    <polygon points="122,110 44,162 200,162" fill="#FFE066" stroke="#2D2620" stroke-width="1.8" stroke-linejoin="round"/>
+    <text x="122" y="150" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">光束锁定【卡 01】</text>
+
+    <rect x="18" y="164" width="208" height="52" rx="10" fill="#D3F9D8" stroke="#2D2620" stroke-width="2"/>
+    <text x="122" y="185" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">只抽这 1～2 张薄卡送上桌</text>
+    <text x="122" y="203" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#1B6D3E">省掉八成桌面，内网慢模型秒回</text>
+  </g>
+
+  <line x1="568" y1="240" x2="594" y2="240" stroke="#2D2620" stroke-width="2.8" marker-end="url(#rag-arr)"/>
+
+  <!-- Step 3 -->
+  <g transform="translate(600, 124)">
+    <rect x="4" y="5" width="242" height="232" rx="18" fill="#2D2620"/>
+    <rect width="242" height="232" rx="18" fill="#EAFBF0" stroke="#2D2620" stroke-width="2.6"/>
+    <rect x="16" y="15" width="210" height="28" rx="14" fill="#88E97A" stroke="#2D2620" stroke-width="2"/>
+    <text x="121" y="34" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">第 3 步：照卡回答 + 报出处</text>
+
+    <rect x="18" y="58" width="206" height="74" rx="10" fill="#FFFFFF" stroke="#2D2620" stroke-width="2"/>
+    <text x="28" y="80" class="f" font-size="12" font-weight="900" fill="#1B6D3E">柜里有依据 → 照答并标卡号</text>
+    <text x="28" y="100" class="f" font-size="11.5" font-weight="700" fill="#2D2620">“主按钮请用深海蓝 #2563EB”</text>
+    <text x="28" y="119" class="f" font-size="11" font-weight="900" fill="#1D4ED8">来源：【卡 01 · 按钮色号】</text>
+
+    <rect x="18" y="144" width="206" height="72" rx="10" fill="#FFF9DB" stroke="#2D2620" stroke-width="2"/>
+    <text x="28" y="166" class="f" font-size="12" font-weight="900" fill="#9C4200">柜里没这张 → 大方说不知道</text>
+    <text x="28" y="186" class="f" font-size="11.5" font-weight="700" fill="#2D2620">“卡片柜未查到直播打赏规范，</text>
+    <text x="28" y="203" class="f" font-size="11.5" font-weight="700" fill="#2D2620">绝不瞎编，请先补充新卡片。”</text>
+  </g>
+
+  <rect x="42" y="380" width="804" height="42" rx="14" fill="#2D2620"/>
+  <rect x="38" y="376" width="804" height="42" rx="14" fill="#FFE066" stroke="#2D2620" stroke-width="2.5"/>
+  <text x="440" y="403" text-anchor="middle" class="f" font-size="14" font-weight="900" fill="#2D2620">一句话记牢 RAG：不是给机器人做手术换脑子，而是每次答题前替它翻开自家笔记的正确那一页！</text>
+</svg>

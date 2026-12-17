@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" role="img" aria-labelledby="loop-title loop-desc">
+  <title id="loop-title">Loop 循环原理：装上方向盘和双保险刹车的智能导航车</title>
+  <desc id="loop-desc">展示动手尝试、工具检查观察、判断终点旗、照报错修正四步闭环，以及圈数上限与高危动作人工锁两块刹车片。</desc>
+  <defs>
+    <style>
+      .f { font-family: "Quicksand", "Nunito", "Hiragino Maru Gothic ProN", "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    </style>
+    <marker id="lp-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#2D2620"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="450" rx="24" fill="#FFF9E6" stroke="#2D2620" stroke-width="3"/>
+
+  <text x="440" y="44" text-anchor="middle" class="f" font-size="22" font-weight="900" fill="#2D2620">智能体的心跳：会看尺子报错自己改，但必须装好两块刹车片</text>
+  <text x="440" y="70" text-anchor="middle" class="f" font-size="14" font-weight="700" fill="#5C5146">大脑只管出主意，外骨骼手脚（Harness 与工具）负责真去量尺寸并把报错单递回桌面</text>
+
+  <!-- Left Loop Box -->
+  <g transform="translate(38, 92)">
+    <rect x="5" y="5" width="496" height="284" rx="20" fill="#2D2620"/>
+    <rect width="496" height="284" rx="20" fill="#FFF2DC" stroke="#2D2620" stroke-width="2.6"/>
+    <rect x="18" y="14" width="244" height="28" rx="14" fill="#FF9F43" stroke="#2D2620" stroke-width="2"/>
+    <text x="140" y="33" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">Agent Loop 自我修正四步圈</text>
+
+    <!-- Act -->
+    <rect x="32" y="64" width="186" height="68" rx="14" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.2"/>
+    <text x="125" y="89" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#1D4ED8">1. 先动手搭一版</text>
+    <text x="125" y="112" text-anchor="middle" class="f" font-size="11.5" font-weight="700" fill="#4A4036">写出初版网页或往前探一步</text>
+
+    <line x1="224" y1="98" x2="272" y2="98" stroke="#2D2620" stroke-width="2.6" marker-end="url(#lp-arr)"/>
+
+    <!-- Observe -->
+    <rect x="280" y="64" width="186" height="68" rx="14" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.2"/>
+    <text x="373" y="89" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#9C4200">2. 拿工具尺子量反馈</text>
+    <text x="373" y="112" text-anchor="middle" class="f" font-size="11.5" font-weight="700" fill="#4A4036">抓出漏了空状态或窄屏超宽</text>
+
+    <line x1="373" y1="138" x2="373" y2="174" stroke="#2D2620" stroke-width="2.6" marker-end="url(#lp-arr)"/>
+
+    <!-- Check -->
+    <rect x="280" y="182" width="186" height="74" rx="14" fill="#EAFBF0" stroke="#2D2620" stroke-width="2.2"/>
+    <text x="373" y="207" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#1B6D3E">3. 碰着终点旗了吗？</text>
+    <text x="373" y="228" text-anchor="middle" class="f" font-size="11.5" font-weight="800" fill="#1B6D3E">全过关 → 立马熄火交卷！</text>
+    <text x="373" y="245" text-anchor="middle" class="f" font-size="11.5" font-weight="700" fill="#9E1C1C">还没过且未超圈数 → 去修补</text>
+
+    <line x1="274" y1="219" x2="226" y2="219" stroke="#2D2620" stroke-width="2.6" marker-end="url(#lp-arr)"/>
+
+    <!-- Fix -->
+    <rect x="32" y="182" width="186" height="74" rx="14" fill="#F9EEFF" stroke="#2D2620" stroke-width="2.2"/>
+    <text x="125" y="207" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#6C3483">4. 照着报错单修歪墙</text>
+    <text x="125" y="228" text-anchor="middle" class="f" font-size="11.5" font-weight="700" fill="#4A4036">哪行报错只改哪行，不乱推翻</text>
+    <text x="125" y="245" text-anchor="middle" class="f" font-size="11" font-weight="800" fill="#6C3483">送回第 1 步再验一圈</text>
+
+    <line x1="125" y1="176" x2="125" y2="140" stroke="#2D2620" stroke-width="2.6" marker-end="url(#lp-arr)"/>
+  </g>
+
+  <!-- Right Safety Brakes -->
+  <g transform="translate(556, 92)">
+    <rect x="5" y="5" width="286" height="284" rx="20" fill="#2D2620"/>
+    <rect width="286" height="284" rx="20" fill="#FFE3E3" stroke="#2D2620" stroke-width="2.6"/>
+    <rect x="18" y="14" width="250" height="28" rx="14" fill="#FF6B6B" stroke="#2D2620" stroke-width="2"/>
+    <text x="143" y="33" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">缺一不可的两块保命刹车片</text>
+
+    <rect x="18" y="56" width="250" height="98" rx="14" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.2"/>
+    <text x="30" y="80" class="f" font-size="13" font-weight="900" fill="#9E1C1C">第一块：圈数封顶（防鬼打墙）</text>
+    <text x="30" y="102" class="f" font-size="12" font-weight="700" fill="#4A4036">绝不下“改到完美为止”糊涂令！</text>
+    <text x="30" y="122" class="f" font-size="12" font-weight="700" fill="#4A4036">定死最多自动重修 2～3 圈，</text>
+    <text x="30" y="141" class="f" font-size="12" font-weight="900" fill="#2D2620">还修不好就停下报卡点喊人。</text>
+
+    <rect x="18" y="168" width="250" height="98" rx="14" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.2"/>
+    <text x="30" y="192" class="f" font-size="13" font-weight="900" fill="#9E1C1C">第二块：高危动作人工确认锁</text>
+    <text x="30" y="214" class="f" font-size="12" font-weight="700" fill="#4A4036">查卡片、改练习草稿可自己转圈；</text>
+    <text x="30" y="234" class="f" font-size="12" font-weight="700" fill="#4A4036">删文件、发外网、花钱、动正式库</text>
+    <text x="30" y="253" class="f" font-size="12" font-weight="900" fill="#2D2620">一律急刹弹窗，等主人点头！</text>
+  </g>
+
+  <rect x="42" y="396" width="804" height="38" rx="12" fill="#2D2620"/>
+  <rect x="38" y="392" width="804" height="38" rx="12" fill="#88E97A" stroke="#2D2620" stroke-width="2.4"/>
+  <text x="440" y="416" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">等式记心间：会干活的智能体 = 大脑 + 外骨骼工具手脚 + Loop 改错循环 + 双保险刹车</text>
+</svg>
