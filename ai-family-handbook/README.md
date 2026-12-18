@@ -49,6 +49,7 @@ ai-family-handbook/
 │   ├── 08-personal-agent.md
 │   └── appendix.md
 ├── .drafts/
+│   ├── curriculum-charter.md
 │   ├── outline.md
 │   └── visual-style-guide.md
 └── resources/
@@ -66,7 +67,7 @@ ai-family-handbook/
 ```
 
 - `chapters/`：已进入正式书稿结构的 Markdown 章节，保持纯正标准 Markdown 与离线可读兜底文本。
-- `.drafts/`：全书分镜大纲、角色与视觉风格设定卡、后续章节草稿（构建站点时自动排除，不对外发布）。
+- `.drafts/`：知识演进路线与九维写作宪章（`curriculum-charter.md`）、全书分镜大纲、角色与视觉风格设定卡、后续章节草稿（构建站点时自动排除，不对外发布）。
 - `resources/`：绘本插画与矢量 SVG 原理图（`illustrations/`）、读者可复制实战卡片（`samples/`）与网页交互组件逻辑（`widgets/`）。
 
 ## 交互阅读站预览、构建与验证
