@@ -343,6 +343,44 @@ body {
   font-size: 0.82rem;
 }
 
+.origin-story {
+  position: relative;
+  margin: 1.45rem 0;
+  padding: 1rem 1.25rem;
+  border-radius: 20px;
+  background: #fff6e5;
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 5px 0 var(--shadow-tan);
+}
+.origin-story strong:first-child {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  padding: 0.16rem 0.75rem;
+  background: #ffcc80;
+  border: 1.8px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.82rem;
+}
+
+.thinking-card {
+  position: relative;
+  margin: 1.5rem 0;
+  padding: 1.05rem 1.25rem;
+  border-radius: 20px;
+  background: #ebfaf5;
+  border: 2.6px solid var(--ink);
+  box-shadow: 4px 5px 0 var(--ink);
+}
+.thinking-card strong:first-child {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  padding: 0.16rem 0.78rem;
+  background: #80cbc4;
+  border: 1.8px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.82rem;
+}
+
 /* Friendly Cartoon Tables */
 .vp-doc table {
   display: block;
@@ -490,11 +528,13 @@ body {
   font-size: 0.78rem;
   font-weight: 900;
 }
-.track-section[data-track="designer"] {
+.track-section[data-track="designer"],
+.track-section[data-track="adult"] {
   background: #f8f2ff;
 }
-.track-section[data-track="designer"]::before {
-  content: "产品与设计实战站";
+.track-section[data-track="designer"]::before,
+.track-section[data-track="adult"]::before {
+  content: "成人进阶实战站";
   display: inline-block;
   margin-top: 0.4rem;
   padding: 0.2rem 0.75rem;
@@ -510,7 +550,8 @@ html[data-reader-track="kid"] .vp-doc li {
   font-size: 1.15rem;
   line-height: 2;
 }
-html[data-reader-track="kid"] .track-section[data-track="designer"] {
+html[data-reader-track="kid"] .track-section[data-track="designer"],
+html[data-reader-track="kid"] .track-section[data-track="adult"] {
   display: none;
 }
 html[data-reader-track="designer"] .track-section[data-track="kid"] {
@@ -654,6 +695,29 @@ html[data-reader-track="designer"] .track-section[data-track="kid"] {
   font-size: 1.38rem;
   font-weight: 900;
 }
+.ch-island-group {
+  margin-bottom: 1.35rem;
+}
+.ch-island-badge {
+  display: inline-block;
+  margin-bottom: 0.7rem;
+  padding: 0.24rem 0.88rem;
+  border-radius: 999px;
+  border: 2.2px solid var(--ink);
+  background: #ffe89e;
+  font-size: 0.88rem;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.ch-island-badge.is-i1 { background: #b8dcff; }
+.ch-island-badge.is-i2 { background: #a8f0a8; }
+.ch-island-badge.is-i3 { background: #ffd194; }
+.ch-island-badge.is-i4 { background: #dfc5fe; }
+
+.tone-pink .ch-level-num { background: #f8bbd0; }
+.tone-cyan .ch-level-num { background: #81ecec; }
+.tone-red .ch-level-num { background: #ff8a80; }
+
 .ch-level-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));

@@ -6,16 +6,44 @@ const emit = defineEmits<{
   (e: 'pick-track', track: 'all' | 'kid' | 'designer'): void
 }>()
 
-const levels = [
-  { num: '序', title: '欢迎来到 AI 游乐园', sub: '一家三口与 Ollie 登场，3 道直觉题热身出发', color: 'cream', link: '/chapters/00-preface.html' },
-  { num: '01', title: '超级接龙王与小课桌', sub: 'AI 基础：转动概率大转盘，抓住瞎编小尾巴', color: 'blue', link: '/chapters/01-ai-basics.html' },
-  { num: '02', title: '四色积木委托单', sub: 'Prompt：扣上紫色样例积木，慢模型也开窍', color: 'yellow', link: '/chapters/02-prompt.html' },
-  { num: '03', title: '手电筒开卷资料柜', sub: 'RAG：只抽两张干净短卡，没写就老实说不知道', color: 'green', link: '/chapters/03-rag.html' },
-  { num: '04', title: '三工位清爽流水线', sub: 'Workflow：告别一锅乱炖，半路花 10 秒剔除杂音', color: 'orange', link: '/chapters/04-workflow.html' },
-  { num: '05', title: '即插即用技能卡带', sub: 'Skills：把拿手好戏封进卡带，一句话召唤高手', color: 'purple', link: '/chapters/05-skills.html' },
-  { num: '06', title: '会改错的导航小车', sub: 'Loop：撞墙自己打方向盘，但一定要装双刹车', color: 'coral', link: '/chapters/06-loop.html' },
-  { num: '07', title: '沙盒小导演造真作品', sub: 'Coding Agent：爸爸圈好沙盒，捏出真游戏与真原型', color: 'teal', link: '/chapters/07-coding-agent.html' },
-  { num: '08', title: '总装专属数字搭档', sub: 'Personal Agent：通过三卡压力考，领上岗出生证', color: 'gold', link: '/chapters/08-personal-agent.html' }
+const islands = [
+  {
+    id: 'i1',
+    name: '第一岛 · 唤醒大脑与感官（第 1～3 关）',
+    items: [
+      { num: '序', title: '欢迎来到 AI 游乐园', sub: '一家三口与 Ollie 登场，3 道直觉题热身出发', color: 'cream', link: '/chapters/00-preface.html' },
+      { num: '01', title: '语言大脑与小课桌', sub: 'LLM 基础：香农猜字母起源、概率求证与幻觉显形', color: 'blue', link: '/chapters/01-ai-basics.html' },
+      { num: '02', title: '四色积木委托单', sub: 'Prompt：少样本与思维链起源，一行样例救慢模型', color: 'yellow', link: '/chapters/02-prompt.html' },
+      { num: '03', title: '多模态眼睛与耳朵', sub: 'Multimodal：16×16 视觉切块、语音与跨媒介转换', color: 'cyan', link: '/chapters/03-multimodal.html' }
+    ]
+  },
+  {
+    id: 'i2',
+    name: '第二岛 · 外挂记忆与手脚（第 4～5 关）',
+    items: [
+      { num: '04', title: '开卷资料柜与记忆分层', sub: 'RAG & Memory：三明治短卡外脑 + 长期偏好手账', color: 'green', link: '/chapters/04-rag-memory.html' },
+      { num: '05', title: '工具调用与 MCP 插座', sub: 'Tool Use & MCP：借计算器算准数，只读放行删改挂红锁', color: 'orange', link: '/chapters/05-tool-use-mcp.html' }
+    ]
+  },
+  {
+    id: 'i3',
+    name: '第三岛 · 工序、经验与标尺（第 6～8 关）',
+    items: [
+      { num: '06', title: '单工位清爽流水线', sub: 'Workflow：Unix 管道分治思维，半路十秒剔除杂音', color: 'orange', link: '/chapters/06-workflow.html' },
+      { num: '07', title: '即插即用技能卡带', sub: 'Skills：游戏卡带 SOP 资产化，厘清工具硬件 vs 手艺', color: 'purple', link: '/chapters/07-skills.html' },
+      { num: '08', title: '黄金评测与护栏门禁', sub: 'Eval & Guardrails：航空检查单思想，红线一票否决', color: 'red', link: '/chapters/08-eval-guardrails.html' }
+    ]
+  },
+  {
+    id: 'i4',
+    name: '第四岛 · 自主闭环与伙伴协作（第 9～12 关）',
+    items: [
+      { num: '09', title: '会改错的导航小车', sub: 'Agent Loop：ReAct 反馈闭环，装齐终点旗与三圈刹车', color: 'coral', link: '/chapters/09-loop.html' },
+      { num: '10', title: '沙盒小导演造真作品', sub: 'Coding Agent：零代码三步造单文件小游戏与日常小工具', color: 'teal', link: '/chapters/10-coding-agent.html' },
+      { num: '11', title: '写审分离多智能体', sub: 'Multi-Agent：明斯基心智社会，运动员绝不当自己裁判', color: 'pink', link: '/chapters/11-multi-agent.html' },
+      { num: '12', title: '终局总装专属搭档', sub: 'Personal Agent：十二关合体过压测，人类掌舵 AI 划桨', color: 'gold', link: '/chapters/12-personal-agent.html' }
+    ]
+  }
 ]
 </script>
 
@@ -43,7 +71,7 @@ const levels = [
             class="ch-toy-btn is-purple"
             @click="emit('pick-track', 'designer')"
           >
-            我是设计师 / 产品创作者（驯服慢模型）
+            我是大人 / 成人进阶（生活职场拆解与驯服慢模型）
           </a>
         </div>
       </div>
@@ -84,7 +112,7 @@ const levels = [
         </div>
         <div>
           <strong>妈妈</strong>
-          <p>网页与 App 设计师兼产品原型，用一行真样例、两百字微卡片与四站流水线把单位内网慢模型调教得服服帖帖。</p>
+          <p>偏爱创意与审美，手边总带着一本速写本，擅长把零散想法理顺成好懂的清单、表格与可视化方案，也能把轻量慢模型调教得服服帖帖。</p>
         </div>
       </div>
 
@@ -126,23 +154,26 @@ const levels = [
       </div>
     </section>
 
-    <!-- 9 Clickable Adventure Island Level Cards -->
+    <!-- Four Islands × Twelve Levels Adventure Map -->
     <section class="ch-map-section">
-      <h2 class="ch-section-heading">八关冒险岛地图（点任意一关直接开玩）</h2>
-      <div class="ch-level-grid">
-        <a
-          v-for="lv in levels"
-          :key="lv.num"
-          :href="withBase(lv.link)"
-          class="ch-level-card"
-          :class="`tone-${lv.color}`"
-        >
-          <span class="ch-level-num">{{ lv.num }}</span>
-          <div class="ch-level-body">
-            <h3>{{ lv.title }}</h3>
-            <p>{{ lv.sub }}</p>
-          </div>
-        </a>
+      <h2 class="ch-section-heading">四岛十二关冒险地图（点任意一关直接开玩）</h2>
+      <div v-for="island in islands" :key="island.id" class="ch-island-group">
+        <div class="ch-island-badge" :class="`is-${island.id}`">{{ island.name }}</div>
+        <div class="ch-level-grid">
+          <a
+            v-for="lv in island.items"
+            :key="lv.num"
+            :href="withBase(lv.link)"
+            class="ch-level-card"
+            :class="`tone-${lv.color}`"
+          >
+            <span class="ch-level-num">{{ lv.num }}</span>
+            <div class="ch-level-body">
+              <h3>{{ lv.title }}</h3>
+              <p>{{ lv.sub }}</p>
+            </div>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -150,7 +181,7 @@ const levels = [
     <section class="ch-showcase-box">
       <div>
         <h2>先玩三件造好的真作品！</h2>
-        <p>第 7 关里一行代码不写捏出来的单文件网页作品，点开就能全屏体验：</p>
+        <p>第 10 关里一行代码不写捏出来的单文件网页作品，点开就能全屏体验：</p>
       </div>
       <div class="ch-role-row">
         <a :href="withBase('/resources/samples/kid-space-math-game.html')" target="_blank" class="ch-toy-btn is-yellow">

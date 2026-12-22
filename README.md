@@ -24,7 +24,7 @@
 
 | 书名 | 读者与主题 |
 |---|---|
-| [《AI 游乐园》](ai-family-handbook/README.md) | 零基础家庭读者（小学生与产品/UI 设计师）；从 AI 基础、Prompt、RAG、Workflow、Skills 到 Loop、Coding Agent 与 Personal Agent 的图解互动指南 |
+| [《AI 游乐园》](ai-family-handbook/README.md) | 零基础家庭读者（小学生与普通成人/家长）；四岛十二关图解互动指南，覆盖语言大脑、Prompt、多模态、RAG 与记忆、Tool Use/MCP、Workflow、Skills、Eval 护栏、Loop、Coding Agent、Multi-Agent 与 Personal Agent |
 | [《AI 时代个人提升指南》](ai-personal-growth/README.md) | 普通知识工作者、学生、创作者和程序员；学习、工作、创作与职业成长 |
 | [《AI Agent 最佳实践指南》](ai-agent-best-practices/README.md) | 开发者和技术负责人；Agent 架构、工具、评估、部署与安全 |
 | [《技术卡片随身宝典》](tech-cards-handbook/README.md) | 日常开发；按语言和工程问题查找短卡片 |

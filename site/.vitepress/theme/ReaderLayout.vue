@@ -116,7 +116,7 @@ watch(
             :class="{ 'is-active': track === 'designer' }"
             @click="setTrack('designer')"
           >
-            设计师实战版
+            成人进阶版
           </button>
         </div>
 
@@ -146,10 +146,10 @@ watch(
         </div>
 
         <div v-if="track === 'kid'" class="reader-mode-tip is-kid">
-          已切到<strong>少年大字闯关版</strong>：字变大啦，大人上班看的复杂表格也帮你收起来了！
+          已切到<strong>少年大字闯关版</strong>：字变大啦，已收起成人进阶站，专注小探险家动手闯关！
         </div>
         <div v-else-if="track === 'designer'" class="reader-mode-tip is-designer">
-          已切到<strong>设计师与产品原型版</strong>：聚焦内网慢模型（38B / Flash）驯服技巧与 DSH 实战卡。
+          已切到<strong>成人进阶版</strong>：已收起少年动手站，聚焦通用生活职场任务拆解与轻量/慢模型驯服技巧。
         </div>
       </div>
     </template>

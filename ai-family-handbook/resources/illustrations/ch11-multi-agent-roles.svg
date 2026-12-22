@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" role="img" aria-labelledby="ma-title ma-desc">
+  <title id="ma-title">多智能体分工原理图：单兵既当运动员又当裁判 vs 写审分离小队</title>
+  <desc id="ma-desc">对比单一过载智能体自我确认偏误，展示创作者、独立挑刺审查官与人类总指挥的分工制衡协作架构。</desc>
+  <defs>
+    <style>
+      .f { font-family: "Quicksand", "Nunito", "Hiragino Maru Gothic ProN", "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    </style>
+    <marker id="arr-ma" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#2D2620"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="440" rx="24" fill="#FFF9E6" stroke="#2D2620" stroke-width="3"/>
+  <text x="440" y="42" text-anchor="middle" class="f" font-size="21" font-weight="900" fill="#2D2620">Multi-Agent 分工制衡：为什么“运动员绝不当自己的裁判”？</text>
+  <text x="440" y="66" text-anchor="middle" class="f" font-size="13.5" font-weight="700" fill="#5C5146">明斯基《心智社会》启示：几个桌面干净、职责专一的小帮手互相把关，胜过一个塞爆脑子的全能怪</text>
+
+  <!-- Left: Overloaded Solo Agent -->
+  <g transform="translate(32, 92)">
+    <rect x="4" y="5" width="320" height="316" rx="20" fill="#2D2620"/>
+    <rect width="320" height="316" rx="20" fill="#FFF1F2" stroke="#2D2620" stroke-width="2.6"/>
+    <rect x="18" y="16" width="240" height="28" rx="14" fill="#FCA5A5" stroke="#2D2620" stroke-width="2"/>
+    <text x="138" y="35" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">单体全能怪（又写又审）</text>
+
+    <rect x="24" y="64" width="272" height="106" rx="16" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.2"/>
+    <text x="160" y="90" text-anchor="middle" class="f" font-size="14.5" font-weight="900" fill="#B91C1C">同一张塞爆的课桌</text>
+    <text x="160" y="114" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#4A4036">写作提示 + 审查规范 + 20 个工具</text>
+    <text x="160" y="136" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#4A4036">刚才自己写嗨了的思路全挤在一块</text>
+    <text x="160" y="158" text-anchor="middle" class="f" font-size="12.5" font-weight="900" fill="#B91C1C">顺着惯性越看自己越顺眼！</text>
+
+    <rect x="24" y="192" width="272" height="102" rx="16" fill="#FEE2E2" stroke="#2D2620" stroke-width="2"/>
+    <text x="160" y="218" text-anchor="middle" class="f" font-size="14" font-weight="900" fill="#991B1B">结果：自我确认偏误</text>
+    <text x="38" y="244" class="f" font-size="12.5" font-weight="700" fill="#2D2620">✗ 自己给自己打 98 分</text>
+    <text x="38" y="266" class="f" font-size="12.5" font-weight="700" fill="#2D2620">✗ 预算超支、时间冲突全没发现</text>
+    <text x="38" y="286" class="f" font-size="12.5" font-weight="700" fill="#2D2620">✗ 慢模型桌面撑爆直接乱答</text>
+  </g>
+
+  <!-- Right: Multi-Agent Team + Human Conductor -->
+  <g transform="translate(376, 92)">
+    <rect x="4" y="5" width="472" height="316" rx="20" fill="#2D2620"/>
+    <rect width="472" height="316" rx="20" fill="#F0FDF4" stroke="#2D2620" stroke-width="2.6"/>
+    <rect x="18" y="16" width="274" height="28" rx="14" fill="#86EFAC" stroke="#2D2620" stroke-width="2"/>
+    <text x="155" y="35" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">写审分离小队 + 人类总指挥</text>
+
+    <!-- Human Conductor Top -->
+    <rect x="116" y="56" width="240" height="58" rx="16" fill="#FFE066" stroke="#2D2620" stroke-width="2.4"/>
+    <text x="236" y="81" text-anchor="middle" class="f" font-size="14.5" font-weight="900" fill="#2D2620">人类总指挥（定目标与终审拍板）</text>
+    <text x="236" y="102" text-anchor="middle" class="f" font-size="12" font-weight="700" fill="#5C5146">派发清晰任务 + 裁决分歧 + 守底线</text>
+
+    <!-- Arrows down -->
+    <line x1="172" y1="116" x2="122" y2="148" stroke="#2D2620" stroke-width="2.4" marker-end="url(#arr-ma)"/>
+    <line x1="300" y1="116" x2="350" y2="148" stroke="#2D2620" stroke-width="2.4" marker-end="url(#arr-ma)"/>
+
+    <!-- Agent A: Creator -->
+    <rect x="20" y="156" width="194" height="106" rx="16" fill="#E0F2FE" stroke="#2D2620" stroke-width="2.2"/>
+    <text x="117" y="182" text-anchor="middle" class="f" font-size="14" font-weight="900" fill="#0369A1">A. 创作者小助手</text>
+    <text x="32" y="206" class="f" font-size="12.5" font-weight="700" fill="#2D2620">• 专注发散构思写初稿</text>
+    <text x="32" y="226" class="f" font-size="12.5" font-weight="700" fill="#2D2620">• 上下文干净轻巧</text>
+    <text x="32" y="246" class="f" font-size="12.5" font-weight="700" fill="#2D2620">• 只交成果，不自己打分</text>
+
+    <!-- Arrow A -> B and B -> A -->
+    <line x1="216" y1="196" x2="254" y2="196" stroke="#2D2620" stroke-width="2.4" marker-end="url(#arr-ma)"/>
+    <line x1="254" y1="226" x2="216" y2="226" stroke="#EA580C" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#arr-ma)"/>
+
+    <!-- Agent B: Independent Reviewer -->
+    <rect x="260" y="156" width="194" height="106" rx="16" fill="#FFEDD5" stroke="#2D2620" stroke-width="2.2"/>
+    <text x="357" y="182" text-anchor="middle" class="f" font-size="14" font-weight="900" fill="#C2410C">B. 独立挑刺审查官</text>
+    <text x="272" y="206" class="f" font-size="12.5" font-weight="700" fill="#2D2620">• 全新空白上下文开审</text>
+    <text x="272" y="226" class="f" font-size="12.5" font-weight="700" fill="#2D2620">• 对照第 8 关尺子找破绽</text>
+    <text x="272" y="246" class="f" font-size="12.5" font-weight="700" fill="#2D2620">• 退回具体清单限 2 轮修</text>
+
+    <!-- Bottom rule -->
+    <rect x="20" y="274" width="434" height="30" rx="12" fill="#FFFFFF" stroke="#2D2620" stroke-width="1.8"/>
+    <text x="237" y="294" text-anchor="middle" class="f" font-size="12.5" font-weight="800" fill="#166534">原则：一个角色搞得定绝不硬拆；只有需要“左右互搏”才分两顶帽！</text>
+  </g>
+</svg>

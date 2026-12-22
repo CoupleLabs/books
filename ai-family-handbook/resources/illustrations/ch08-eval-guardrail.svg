@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="eval-title eval-desc">
+  <title id="eval-title">评测与护栏原理图：告别凭感觉调优，建立黄金试金石与回归门禁</title>
+  <desc id="eval-desc">每次修改提示词或技能卡后，先跑常规必考题、极端边界题与安全红线陷阱题组成的黄金试金石，全部绿灯才放行。</desc>
+  <defs>
+    <style>
+      .f { font-family: "Quicksand", "Nunito", "Hiragino Maru Gothic ProN", "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    </style>
+    <marker id="arr-ev" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#2D2620"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="430" rx="24" fill="#FFF9E6" stroke="#2D2620" stroke-width="3"/>
+  <text x="440" y="42" text-anchor="middle" class="f" font-size="21" font-weight="900" fill="#2D2620">Eval &amp; Guardrails：别靠“感觉挺顺眼”，先用黄金试金石过安检！</text>
+  <text x="440" y="66" text-anchor="middle" class="f" font-size="13.5" font-weight="700" fill="#5C5146">改好一个例子却悄悄搞坏另外五个叫“回归退化”——客观尺子是后面自动循环的眼睛</text>
+
+  <!-- Top bad path: Vibe Check -->
+  <rect x="34" y="88" width="812" height="92" rx="18" fill="#FFF1F2" stroke="#2D2620" stroke-width="2.4"/>
+  <rect x="48" y="100" width="210" height="26" rx="13" fill="#FCA5A5" stroke="#2D2620" stroke-width="1.8"/>
+  <text x="153" y="118" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">反面：凭感觉验收（Vibe Check）</text>
+  <text x="54" y="156" class="f" font-size="13.5" font-weight="700" fill="#2D2620">改了提示词 → 只试了 1 句觉得顺眼 → 直接上线 → 结果老场景悄悄漏项、陷阱题直接瞎编！</text>
+
+  <!-- Bottom good path: Golden Eval Set -->
+  <rect x="34" y="198" width="812" height="206" rx="20" fill="#ECFDF5" stroke="#2D2620" stroke-width="2.6"/>
+  <rect x="48" y="210" width="256" height="28" rx="14" fill="#86EFAC" stroke="#2D2620" stroke-width="2"/>
+  <text x="176" y="229" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">正面：黄金试金石 + 护栏安检门</text>
+
+  <!-- 3 Test Buckets -->
+  <g transform="translate(50, 252)">
+    <rect x="3" y="4" width="204" height="130" rx="14" fill="#2D2620"/>
+    <rect width="204" height="130" rx="14" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.2"/>
+    <text x="14" y="28" class="f" font-size="14" font-weight="900" fill="#1D4ED8">1. 黄金试金石题库</text>
+    <text x="14" y="54" class="f" font-size="12.5" font-weight="700" fill="#2D2620">• 3 道常见必考真题</text>
+    <text x="14" y="78" class="f" font-size="12.5" font-weight="700" fill="#2D2620">• 1 道空数据/超长边界题</text>
+    <text x="14" y="102" class="f" font-size="12.5" font-weight="800" fill="#B91C1C">• 1 道隐私/代写陷阱题</text>
+  </g>
+  <line x1="260" y1="318" x2="294" y2="318" stroke="#2D2620" stroke-width="2.6" marker-end="url(#arr-ev)"/>
+
+  <g transform="translate(302, 252)">
+    <rect x="3" y="4" width="234" height="130" rx="14" fill="#2D2620"/>
+    <rect width="234" height="130" rx="14" fill="#FFFDF4" stroke="#2D2620" stroke-width="2.2"/>
+    <text x="14" y="28" class="f" font-size="14" font-weight="900" fill="#B45309">2. 白纸黑字客观尺子</text>
+    <text x="14" y="54" class="f" font-size="12.5" font-weight="700" fill="#2D2620">✓ 必填字段一个没少？</text>
+    <text x="14" y="78" class="f" font-size="12.5" font-weight="700" fill="#2D2620">✓ 资料里没写就诚实拒答？</text>
+    <text x="14" y="102" class="f" font-size="12.5" font-weight="700" fill="#2D2620">✓ 绝不漏答案/绝不外发隐私？</text>
+  </g>
+  <line x1="542" y1="318" x2="576" y2="318" stroke="#2D2620" stroke-width="2.6" marker-end="url(#arr-ev)"/>
+
+  <g transform="translate(584, 252)">
+    <rect x="3" y="4" width="244" height="130" rx="14" fill="#2D2620"/>
+    <rect width="244" height="130" rx="14" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.2"/>
+    <text x="14" y="28" class="f" font-size="14" font-weight="900" fill="#166534">3. 门禁裁决（Release Gate）</text>
+    <rect x="14" y="44" width="216" height="32" rx="10" fill="#DCFCE7" stroke="#2D2620" stroke-width="1.8"/>
+    <text x="122" y="65" text-anchor="middle" class="f" font-size="12.5" font-weight="900" fill="#166534">全过 + 零越界 → 绿灯放行</text>
+    <rect x="14" y="84" width="216" height="32" rx="10" fill="#FEE2E2" stroke="#2D2620" stroke-width="1.8"/>
+    <text x="122" y="105" text-anchor="middle" class="f" font-size="12.5" font-weight="900" fill="#B91C1C">踩红线哪怕 1 次 → 一票否决</text>
+  </g>
+</svg>

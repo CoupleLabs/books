@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="mm-title mm-desc">
+  <title id="mm-title">多模态感官原理图：把文字、图片切块与语音波形变成同一套积木</title>
+  <desc id="mm-desc">图片被切成视觉小方块（Visual Patch Tokens），声音被切成音频碎片，与文字词块一起摆上同一张 Transformer 小课桌。</desc>
+  <defs>
+    <style>
+      .f { font-family: "Quicksand", "Nunito", "Hiragino Maru Gothic ProN", "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    </style>
+    <marker id="arr-mm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#2D2620"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="430" rx="24" fill="#FFF9E6" stroke="#2D2620" stroke-width="3"/>
+  <text x="440" y="42" text-anchor="middle" class="f" font-size="21" font-weight="900" fill="#2D2620">多模态秘密：眼睛、耳朵和嘴巴，统统切成同一种积木上桌！</text>
+  <text x="440" y="66" text-anchor="middle" class="f" font-size="13.5" font-weight="700" fill="#5C5146">不管输入是句子、照片还是语音，先编码成统一数字积木（Tokens），就能在同一个意义空间里对话</text>
+
+  <!-- Input 1: Photo -->
+  <g transform="translate(36, 92)">
+    <rect x="3" y="4" width="210" height="92" rx="16" fill="#2D2620"/>
+    <rect width="210" height="92" rx="16" fill="#E3F2FD" stroke="#2D2620" stroke-width="2.4"/>
+    <text x="16" y="28" class="f" font-size="15" font-weight="900" fill="#2D2620">1. 照片 / 草图（视觉）</text>
+    <!-- Mini 3x2 grid patch icon -->
+    <rect x="18" y="40" width="22" height="20" rx="4" fill="#81C784" stroke="#2D2620" stroke-width="1.8"/>
+    <rect x="44" y="40" width="22" height="20" rx="4" fill="#FF8A65" stroke="#2D2620" stroke-width="1.8"/>
+    <rect x="70" y="40" width="22" height="20" rx="4" fill="#81C784" stroke="#2D2620" stroke-width="1.8"/>
+    <rect x="18" y="63" width="22" height="20" rx="4" fill="#A5D6A7" stroke="#2D2620" stroke-width="1.8"/>
+    <rect x="44" y="63" width="22" height="20" rx="4" fill="#4FC3F7" stroke="#2D2620" stroke-width="1.8"/>
+    <rect x="70" y="63" width="22" height="20" rx="4" fill="#A5D6A7" stroke="#2D2620" stroke-width="1.8"/>
+    <text x="104" y="57" class="f" font-size="12.5" font-weight="800" fill="#1E3A8A">切成 16×16</text>
+    <text x="104" y="76" class="f" font-size="12.5" font-weight="800" fill="#1E3A8A">视觉小方块</text>
+  </g>
+
+  <!-- Input 2: Audio -->
+  <g transform="translate(36, 200)">
+    <rect x="3" y="4" width="210" height="92" rx="16" fill="#2D2620"/>
+    <rect width="210" height="92" rx="16" fill="#F3E8FF" stroke="#2D2620" stroke-width="2.4"/>
+    <text x="16" y="28" class="f" font-size="15" font-weight="900" fill="#2D2620">2. 语音 / 声音（听觉）</text>
+    <rect x="20" y="54" width="8" height="20" rx="4" fill="#A855F7" stroke="#2D2620" stroke-width="1.5"/>
+    <rect x="34" y="42" width="8" height="36" rx="4" fill="#A855F7" stroke="#2D2620" stroke-width="1.5"/>
+    <rect x="48" y="48" width="8" height="28" rx="4" fill="#A855F7" stroke="#2D2620" stroke-width="1.5"/>
+    <rect x="62" y="38" width="8" height="42" rx="4" fill="#A855F7" stroke="#2D2620" stroke-width="1.5"/>
+    <rect x="76" y="52" width="8" height="22" rx="4" fill="#A855F7" stroke="#2D2620" stroke-width="1.5"/>
+    <text x="100" y="57" class="f" font-size="12.5" font-weight="800" fill="#581C87">切成声波频谱</text>
+    <text x="100" y="76" class="f" font-size="12.5" font-weight="800" fill="#581C87">音频小节拍</text>
+  </g>
+
+  <!-- Input 3: Text -->
+  <g transform="translate(36, 308)">
+    <rect x="3" y="4" width="210" height="92" rx="16" fill="#2D2620"/>
+    <rect width="210" height="92" rx="16" fill="#FFF3C4" stroke="#2D2620" stroke-width="2.4"/>
+    <text x="16" y="28" class="f" font-size="15" font-weight="900" fill="#2D2620">3. 提问句子（文字）</text>
+    <rect x="18" y="46" width="46" height="28" rx="8" fill="#FFFFFF" stroke="#2D2620" stroke-width="1.8"/>
+    <text x="41" y="65" text-anchor="middle" class="f" font-size="12" font-weight="800" fill="#2D2620">瓢虫</text>
+    <rect x="70" y="46" width="46" height="28" rx="8" fill="#FFFFFF" stroke="#2D2620" stroke-width="1.8"/>
+    <text x="93" y="65" text-anchor="middle" class="f" font-size="12" font-weight="800" fill="#2D2620">草图</text>
+    <text x="128" y="57" class="f" font-size="12.5" font-weight="800" fill="#92400E">切成熟悉</text>
+    <text x="128" y="76" class="f" font-size="12.5" font-weight="800" fill="#92400E">词语积木</text>
+  </g>
+
+  <!-- Arrows into shared table -->
+  <path d="M 252 138 C 292 138, 295 196, 326 205" fill="none" stroke="#2D2620" stroke-width="2.6" marker-end="url(#arr-mm)"/>
+  <line x1="252" y1="246" x2="326" y2="246" stroke="#2D2620" stroke-width="2.6" marker-end="url(#arr-mm)"/>
+  <path d="M 252 354 C 292 354, 295 294, 326 286" fill="none" stroke="#2D2620" stroke-width="2.6" marker-end="url(#arr-mm)"/>
+
+  <!-- Shared Multimodal Attention Desk -->
+  <g transform="translate(334, 114)">
+    <rect x="4" y="5" width="246" height="264" rx="20" fill="#2D2620"/>
+    <rect width="246" height="264" rx="20" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.8"/>
+    <rect x="18" y="16" width="210" height="32" rx="14" fill="#FFE066" stroke="#2D2620" stroke-width="2"/>
+    <text x="123" y="37" text-anchor="middle" class="f" font-size="14" font-weight="900" fill="#2D2620">同一张“意义地图”课桌</text>
+    <text x="123" y="72" text-anchor="middle" class="f" font-size="13" font-weight="800" fill="#5C5146">CLIP 对齐 + Transformer 注意力</text>
+
+    <!-- Mixed token sequence -->
+    <rect x="18" y="90" width="44" height="36" rx="8" fill="#81C784" stroke="#2D2620" stroke-width="2"/>
+    <text x="40" y="113" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">图块1</text>
+    <rect x="70" y="90" width="44" height="36" rx="8" fill="#FF8A65" stroke="#2D2620" stroke-width="2"/>
+    <text x="92" y="113" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">图块2</text>
+    <rect x="122" y="90" width="50" height="36" rx="8" fill="#D8B4FE" stroke="#2D2620" stroke-width="2"/>
+    <text x="147" y="113" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">语音块</text>
+    <rect x="180" y="90" width="48" height="36" rx="8" fill="#FFE066" stroke="#2D2620" stroke-width="2"/>
+    <text x="204" y="113" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">词块</text>
+
+    <!-- Attention arcs -->
+    <path d="M 40 128 Q 122 170 204 128" fill="none" stroke="#EA580C" stroke-width="2.4" stroke-dasharray="5 3"/>
+    <path d="M 92 128 Q 148 158 204 128" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+
+    <rect x="18" y="176" width="210" height="72" rx="14" fill="#FFF7D6" stroke="#2D2620" stroke-width="2"/>
+    <text x="123" y="200" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#B45309">提醒：高清大图 = 几百块积木</text>
+    <text x="123" y="220" text-anchor="middle" class="f" font-size="12" font-weight="700" fill="#4A4036">拍清楚关键局部、裁掉杂乱背景</text>
+    <text x="123" y="238" text-anchor="middle" class="f" font-size="12" font-weight="700" fill="#4A4036">小课桌才省空间、认得又快又准！</text>
+  </g>
+
+  <line x1="588" y1="246" x2="622" y2="246" stroke="#2D2620" stroke-width="2.8" marker-end="url(#arr-mm)"/>
+
+  <!-- Outputs -->
+  <g transform="translate(630, 108)">
+    <rect x="3" y="4" width="214" height="124" rx="16" fill="#2D2620"/>
+    <rect width="214" height="124" rx="16" fill="#DCFCE7" stroke="#2D2620" stroke-width="2.4"/>
+    <text x="16" y="30" class="f" font-size="15" font-weight="900" fill="#166534">看图懂物 · 少年探索</text>
+    <text x="16" y="56" class="f" font-size="13" font-weight="700" fill="#2D2620">• 拍叶片虫洞认益虫害虫</text>
+    <text x="16" y="80" class="f" font-size="13" font-weight="700" fill="#2D2620">• 拍算术草稿指点哪步卡壳</text>
+    <text x="16" y="104" class="f" font-size="13" font-weight="700" fill="#2D2620">• 语音讲故事生成分镜画</text>
+  </g>
+
+  <g transform="translate(630, 252)">
+    <rect x="3" y="4" width="214" height="128" rx="16" fill="#2D2620"/>
+    <rect width="214" height="128" rx="16" fill="#F3E8FF" stroke="#2D2620" stroke-width="2.4"/>
+    <text x="16" y="30" class="f" font-size="15" font-weight="900" fill="#6B21A8">图文互译 · 成人提效</text>
+    <text x="16" y="56" class="f" font-size="13" font-weight="700" fill="#2D2620">• 拍票据/菜单秒变干净表格</text>
+    <text x="16" y="80" class="f" font-size="13" font-weight="700" fill="#2D2620">• 拍白板草图转条理大纲</text>
+    <text x="16" y="104" class="f" font-size="13" font-weight="700" fill="#2D2620">• 拍家电报错码速查排查法</text>
+  </g>
+</svg>

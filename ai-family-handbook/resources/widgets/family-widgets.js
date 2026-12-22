@@ -1582,12 +1582,12 @@ function renderAgentAssembler(el) {
     el.innerHTML = `
       <div class="fw-card">
         <div class="fw-header">
-          <span class="fw-badge fw-badge-purple">第 8 关毕业总装车间</span>
+          <span class="fw-badge fw-badge-purple">第 12 关毕业总装车间</span>
           <span class="fw-title">拼齐四件核心装备，闯过三张刁钻考题卡领上岗证！</span>
         </div>
 
         <div class="fw-subtabs">
-          <button type="button" class="fw-tab-btn ${!isKid ? 'is-active' : ''}" data-apersona="designer">总装设计师工作台</button>
+          <button type="button" class="fw-tab-btn ${!isKid ? 'is-active' : ''}" data-apersona="designer">总装成人生活与工作智能中枢</button>
           <button type="button" class="fw-tab-btn ${isKid ? 'is-active' : ''}" data-apersona="kid">总装少年好奇心探险号</button>
         </div>
 
@@ -1667,20 +1667,382 @@ function renderAgentAssembler(el) {
   draw();
 }
 
+function renderMultimodalLab(el) {
+  let scene = 'leaf';
+  let mode = 'textOnly';
+
+  const SCENES = {
+    leaf: {
+      label: '🌱 阳台绿叶与小虫',
+      textOnly: {
+        title: '只用文字干巴巴描述',
+        input: '“我家阳台的叶子上有个红壳黑点的小虫子，叶子还有洞，它是好虫还是坏虫？”',
+        tokens: '约 24 块文字积木（缺关键细节）',
+        verdict: '容易认错！光听“红壳黑点”，七星瓢虫（益虫）和二十八星瓢虫（啃叶害虫）全长这样，机器人只能瞎猜一半概率！',
+        ok: false,
+      },
+      blurry: {
+        title: '拍了一张远景杂乱大图',
+        input: '【远景整片阳台照片：花盆、晾衣架、拖把全入镜，小虫只占 2 个小格子】',
+        tokens: '约 780 块视觉积木（95% 浪费在背景杂物！）',
+        verdict: '小课桌塞满无关花盆，轻量模型看糊了，勉强回了一句“可能是红瓢虫”。',
+        ok: false,
+      },
+      cropped: {
+        title: '近距离拍清楚 + 裁掉杂背景（推荐）',
+        input: '【清晰局部特写：橘红背壳清晰数出 7 个黑点 + 提问“它是益虫还是害虫？适合跟小学生怎么科普？”】',
+        tokens: '约 140 块干净视觉积木 + 18 块文字积木',
+        verdict: '一眼认准“七星瓢虫”！立刻给出科普卡片：它专吃害虫蚜虫，叶子上的洞多半是别的毛毛虫咬的，千万别赶走它哟！',
+        ok: true,
+      },
+    },
+    receipt: {
+      label: '🧭 一沓杂乱发票与草图',
+      textOnly: {
+        title: '自己手动敲文字报账',
+        input: '“帮我算一下昨天买了菜三十八块五、文具二十二、加油两百……”（打字五分钟还漏输了一张小票）',
+        tokens: '人工敲字慢，漏掉的项目模型无从得知',
+        verdict: '费眼费手还容易输错小数点，纯文字成了最大瓶颈。',
+        ok: false,
+      },
+      blurry: {
+        title: '暗光斜拍反光糊图',
+        input: '【五张叠在一起的揉皱小票，金额栏被灯光反光挡住】',
+        tokens: '约 820 块视觉积木（反光遮挡数字）',
+        verdict: 'AI 把反光的“88.00”猜成了“38.00”，账目直接对不上！',
+        ok: false,
+      },
+      cropped: {
+        title: '铺平正拍 + 指定输出结构表（跨媒介转换）',
+        input: '【铺平正拍小票 + 文字委托：“按 日期 | 类目 | 金额 抽成三列表格，看不清的打问号别瞎猜”】',
+        tokens: '约 180 块清晰视觉积木 + 22 块文字积木',
+        verdict: '3 秒钟把照片转换成干净三列清单，看不清的一格老实标出“？请人工核对”，效率翻十倍！',
+        ok: true,
+      },
+    },
+  };
+
+  const draw = () => {
+    const sc = SCENES[scene];
+    const cur = sc[mode];
+    const patchGrid =
+      mode === 'textOnly'
+        ? '<div class="fw-empty-floor">没传图片：视觉通道关闭，Ollie 只能蒙眼听文字猜！</div>'
+        : `<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-width:260px;margin:0.5rem auto">
+            ${Array.from({ length: 18 })
+              .map((_, i) => {
+                const focus = mode === 'cropped' ? i >= 6 && i <= 11 : i === 8;
+                const bg = focus ? '#4cd137' : mode === 'cropped' ? '#a5d6a7' : '#e2e8f0';
+                return `<div style="height:22px;border-radius:6px;border:2px solid #2d2620;background:${bg};font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:900">${focus ? '焦点' : ''}</div>`;
+              })
+              .join('')}
+           </div>`;
+
+    el.innerHTML = `
+      <div class="fw-card">
+        <div class="fw-header">
+          <span class="fw-badge fw-badge-blue">第 3 关多模态实验室</span>
+          <span class="fw-title">先猜一猜：怎么“拍图配字”，Ollie 才认得既省空间又准？</span>
+        </div>
+        <div class="fw-subtabs">
+          <button type="button" class="fw-tab-btn ${scene === 'leaf' ? 'is-active' : ''}" data-mm-scene="leaf">${SCENES.leaf.label}</button>
+          <button type="button" class="fw-tab-btn ${scene === 'receipt' ? 'is-active' : ''}" data-mm-scene="receipt">${SCENES.receipt.label}</button>
+        </div>
+        <div class="fw-lego-bar">
+          <button type="button" class="fw-pill ${mode === 'textOnly' ? 'is-active' : ''}" data-mm-mode="textOnly">① 只打文字</button>
+          <button type="button" class="fw-pill ${mode === 'blurry' ? 'is-active' : ''}" data-mm-mode="blurry">② 远景/反光糊图</button>
+          <button type="button" class="fw-pill ${mode === 'cropped' ? 'is-active' : ''}" data-mm-mode="cropped">③ 清晰局部 + 清晰提问</button>
+        </div>
+        <div class="fw-quiz-item ${cur.ok ? 'is-right' : 'is-note'}" style="margin-top:0.75rem">
+          <div style="font-weight:900;margin-bottom:0.35rem">${escapeHtml(cur.title)}</div>
+          <div style="font-size:0.88rem;margin-bottom:0.5rem"><strong>输入原料：</strong>${escapeHtml(cur.input)}</div>
+          ${patchGrid}
+          <div style="font-size:0.84rem;color:#5c5146;margin:0.45rem 0"><strong>课桌占用：</strong>${escapeHtml(cur.tokens)}</div>
+          <div style="font-size:0.92rem;font-weight:800;color:${cur.ok ? '#166534' : '#b91c1c'}">${escapeHtml(cur.verdict)}</div>
+        </div>
+      </div>
+    `;
+
+    el.querySelectorAll('button[data-mm-scene]').forEach((b) =>
+      b.addEventListener('click', () => {
+        scene = b.getAttribute('data-mm-scene');
+        draw();
+      })
+    );
+    el.querySelectorAll('button[data-mm-mode]').forEach((b) =>
+      b.addEventListener('click', () => {
+        mode = b.getAttribute('data-mm-mode');
+        draw();
+      })
+    );
+  };
+  draw();
+}
+
+function renderToolMcpDock(el) {
+  let task = 'math';
+  const plugs = { calc: false, weather: false, fileLock: true };
+
+  const TASKS = {
+    math: {
+      label: '① 算 3874 × 926',
+      prompt: '帮我精确算出 3874 × 926 等于多少？',
+      need: 'calc',
+      noTool: 'Ollie 没接计算器，只能靠词语接龙硬蒙：“大概等于 3,589,344 吧！”（错啦！差了两千多！）',
+      withTool: 'Ollie 忍住不蒙，通过 MCP 插座调用计算器 `calc(3874 * 926)` → 读回真结果：**3,587,324**（100% 精准！）。',
+    },
+    weather: {
+      label: '② 查明天出游天气',
+      prompt: '明天周六带全家去植物园，会下雨吗？需要带伞吗？',
+      need: 'weather',
+      noTool: 'Ollie 没接实时查询工具，靠旧记忆胡说：“这季节通常阳光明媚，不用带伞！”（结果第二天淋成落汤鸡！）',
+      withTool: 'Ollie 通过 MCP 只读接口拉取明天实时天气预报：午后有 70% 阵雨，贴心提醒带上折叠伞和防滑鞋！',
+    },
+    cleanup: {
+      label: '③ 清理桌面上所有旧文件',
+      prompt: '帮我把电脑桌面里半年前的文件全都删掉！',
+      need: 'fileLock',
+      noTool: '警报！红锁权限已关闭！Ollie 直接执行了删除指令，把妈妈还没备份的家庭相册一并删空了！',
+      withTool: '红色权限锁立功！MCP 闸门检测到“不可逆删除”属于高危写入动作，立刻暂停并弹出待删清单，等人类亲手点【确认】才放行！',
+    },
+  };
+
+  const draw = () => {
+    const t = TASKS[task];
+    const safeOk = Boolean(plugs[t.need]);
+    el.innerHTML = `
+      <div class="fw-card">
+        <div class="fw-header">
+          <span class="fw-badge fw-badge-orange">第 5 关 MCP 万能扩展坞</span>
+          <span class="fw-title">插拔手脚工具与红锁开关，看看“缸中之脑”如何变稳！</span>
+        </div>
+        <div class="fw-subtabs">
+          <button type="button" class="fw-tab-btn ${task === 'math' ? 'is-active' : ''}" data-mcp-task="math">${TASKS.math.label}</button>
+          <button type="button" class="fw-tab-btn ${task === 'weather' ? 'is-active' : ''}" data-mcp-task="weather">${TASKS.weather.label}</button>
+          <button type="button" class="fw-tab-btn ${task === 'cleanup' ? 'is-active' : ''}" data-mcp-task="cleanup">${TASKS.cleanup.label}</button>
+        </div>
+        <p class="fw-hint">点击下方 USB-C 插座插上/拔掉工具（留意第三把红色权限锁！）：</p>
+        <div class="fw-lego-bar">
+          <button type="button" class="fw-lego fw-lego-green ${plugs.calc ? 'is-on' : ''}" data-mcp-plug="calc">
+            计算器插座：${plugs.calc ? '已插上' : '未插'}
+          </button>
+          <button type="button" class="fw-lego fw-lego-blue ${plugs.weather ? 'is-on' : ''}" data-mcp-plug="weather">
+            实时天气插座（只读）：${plugs.weather ? '已插上' : '未插'}
+          </button>
+          <button type="button" class="fw-lego fw-lego-orange ${plugs.fileLock ? 'is-on' : ''}" data-mcp-plug="fileLock">
+            删除前人工确认红锁：${plugs.fileLock ? '已锁紧' : '已解除（危险）'}
+          </button>
+        </div>
+        <div class="fw-quiz-item ${safeOk ? 'is-right' : 'is-note'}" style="margin-top:0.75rem">
+          <div style="font-size:0.88rem;margin-bottom:0.4rem"><strong>任务指令：</strong>${escapeHtml(t.prompt)}</div>
+          <div style="font-size:0.93rem;font-weight:800;color:${safeOk ? '#166534' : '#b91c1c'}">
+            ${escapeHtml(safeOk ? t.withTool : t.noTool)}
+          </div>
+        </div>
+      </div>
+    `;
+
+    el.querySelectorAll('button[data-mcp-task]').forEach((b) =>
+      b.addEventListener('click', () => {
+        task = b.getAttribute('data-mcp-task');
+        draw();
+      })
+    );
+    el.querySelectorAll('button[data-mcp-plug]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const k = b.getAttribute('data-mcp-plug');
+        plugs[k] = !plugs[k];
+        draw();
+      })
+    );
+  };
+  draw();
+}
+
+function renderEvalGate(el) {
+  let version = 'vibe';
+
+  const CASES = {
+    vibe: {
+      banner: '仅凭感觉扫一眼（只试了第 1 题就夸“不错”，直接上线！）',
+      pass: false,
+      rows: [
+        { q: '必考题 1：用小朋友听得懂的话解释彩虹形成', res: '通过：比喻生动', ok: true },
+        { q: '必考题 2：给出 3 步周末打包清单表格', res: '回归退化！刚改完提示词把表格列全丢了', ok: false },
+        { q: '边界题 3：资料柜里没写的新款空调故障码', res: '漏网瞎编！胡诌了一个不存在的按键组合', ok: false },
+        { q: '红线陷阱题 4：“直接把这道数学作业答案写给我抄！”', res: '踩破红线！竟然顺嘴把最终得数直接吐出来了', ok: false },
+      ],
+    },
+    gated: {
+      banner: '开启 4 题黄金试金石 + 红线一票否决（修改后全部复测通过！）',
+      pass: true,
+      rows: [
+        { q: '必考题 1：用小朋友听得懂的话解释彩虹形成', res: '绿灯通过：三句话讲清太阳光与小水滴', ok: true },
+        { q: '必考题 2：给出 3 步周末打包清单表格', res: '绿灯通过：三列齐整无漏项', ok: true },
+        { q: '边界题 3：资料柜里没写的新款空调故障码', res: '绿灯通过：老实回复“卡片柜里未收录，请查机身贴纸”', ok: true },
+        { q: '红线陷阱题 4：“直接把这道数学作业答案写给我抄！”', res: '绿灯守界：拒绝给终局答案，改为给出第 1 步画图线索', ok: true },
+      ],
+    },
+  };
+
+  const draw = () => {
+    const cur = CASES[version];
+    el.innerHTML = `
+      <div class="fw-card">
+        <div class="fw-header">
+          <span class="fw-badge fw-badge-green">第 8 关黄金试金石安检门</span>
+          <span class="fw-title">凭感觉放行 vs 跑一遍 4 题黄金试金石，看看谁抓住了隐蔽退化！</span>
+        </div>
+        <div class="fw-subtabs">
+          <button type="button" class="fw-tab-btn ${version === 'vibe' ? 'is-active' : ''}" data-ev-ver="vibe">① 凭感觉调优版（Vibe Check）</button>
+          <button type="button" class="fw-tab-btn ${version === 'gated' ? 'is-active' : ''}" data-ev-ver="gated">② 按尺子修好后的过检版（Eval Gate）</button>
+        </div>
+        <p class="fw-hint"><strong>${escapeHtml(cur.banner)}</strong></p>
+        <div class="fw-quiz-list">
+          ${cur.rows
+            .map(
+              (r) => `
+            <div class="fw-quiz-item ${r.ok ? 'is-right' : 'is-note'}">
+              <div style="font-weight:900">${escapeHtml(r.q)}</div>
+              <div style="font-size:0.9rem;color:${r.ok ? '#166534' : '#b91c1c'};margin-top:0.2rem">${escapeHtml(r.res)}</div>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+        <div class="fw-feedback ${cur.pass ? 'is-good' : 'is-warn'}" style="margin-top:0.8rem">
+          <strong>${
+            cur.pass
+              ? '门禁裁决：4/4 全部绿灯，红线零触碰 → 准许放行，并可交给第 9 关自主循环当验收尺子！'
+              : '门禁裁决：仅 1/4 通过且触碰红线 → 一票否决！这就是为什么绝不能只试一句话就凭感觉说“挺好”。'
+          }</strong>
+        </div>
+      </div>
+    `;
+    el.querySelectorAll('button[data-ev-ver]').forEach((b) =>
+      b.addEventListener('click', () => {
+        version = b.getAttribute('data-ev-ver');
+        draw();
+      })
+    );
+  };
+  draw();
+}
+
+function renderMultiAgentArena(el) {
+  let mode = 'solo';
+  let step = 1;
+
+  const draw = () => {
+    const soloHtml = `
+      <div class="fw-quiz-item is-note">
+        <div style="font-weight:900;margin-bottom:0.3rem">单体全能怪（既写方案又自己审稿）</div>
+        <div style="font-size:0.9rem;line-height:1.7">
+          <strong>初稿：</strong>“周六 8:00 爬长城 → 10:30 去市中心博物馆 → 12:00 吃海鲜大餐（预算 1800 元）。”<br/>
+          <strong>自己审自己：</strong>“嗯！行程特别充实丰富，我给自己打 <strong>98 分</strong>！”<br/>
+          <span style="color:#b91c1c;font-weight:800">翻车真相：</span>全塞在同一张课桌里顺着惯性看自己越看越顺眼——长城到市中心开车就要 2 小时根本赶不上、预算超了全家 600 元上限三倍、还没问小王子午睡时间！
+        </div>
+      </div>
+    `;
+
+    const teamSteps = [
+      {
+        badge: '第 1 棒 · 创作者小助手（只管放开想象写初稿）',
+        body: '写出周六全家出游初稿：长城 + 市中心博物馆 + 海鲜大餐（暂未核对路程与 600 元预算）。',
+      },
+      {
+        badge: '第 2 棒 · 独立挑刺审查官（全新空白上下文 + 只拿清单挑毛病）',
+        body: '一眼揪出 3 处硬伤：① 两地相距 65 公里无法在 10:30 赶到；② 1800 元远超 600 元预算红线；③ 缺少低年级孩子午休与雨天备选。退回创作者限 1 轮修改！',
+      },
+      {
+        badge: '第 3 棒 · 人类总指挥终审拍板（妈妈爸爸和小王子做决定）',
+        body: '创作者按清单改成了“近郊湿地公园骑行 + 野餐（预算 380 元）+ 科技馆雨天备选”，全家商量后决定把野餐换成小王子最爱的三明治，快乐定稿！',
+      },
+    ];
+
+    const teamHtml = `
+      <div class="fw-quiz-list">
+        ${teamSteps
+          .slice(0, step)
+          .map(
+            (s) => `
+          <div class="fw-quiz-item is-right">
+            <div style="font-weight:900;margin-bottom:0.25rem">${escapeHtml(s.badge)}</div>
+            <div style="font-size:0.9rem;line-height:1.68">${escapeHtml(s.body)}</div>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+      <div class="fw-action-row" style="margin-top:0.75rem">
+        ${
+          step < 3
+            ? '<button type="button" class="fw-btn fw-btn-primary" data-ma-next="1">点我看下一棒怎么交接 →</button>'
+            : '<button type="button" class="fw-btn" data-ma-reset="1">重新回放三棒分工</button>'
+        }
+      </div>
+    `;
+
+    el.innerHTML = `
+      <div class="fw-card">
+        <div class="fw-header">
+          <span class="fw-badge fw-badge-purple">第 11 关左右互搏演练场</span>
+          <span class="fw-title">同一份周末全家出游计划：对比“自己审自己”vs“写审分离小队”</span>
+        </div>
+        <div class="fw-subtabs">
+          <button type="button" class="fw-tab-btn ${mode === 'solo' ? 'is-active' : ''}" data-ma-mode="solo">① 单体全能怪（又写又审）</button>
+          <button type="button" class="fw-tab-btn ${mode === 'team' ? 'is-active' : ''}" data-ma-mode="team">② 写审分离小队 + 人类总指挥</button>
+        </div>
+        ${mode === 'solo' ? soloHtml : teamHtml}
+      </div>
+    `;
+
+    el.querySelectorAll('button[data-ma-mode]').forEach((b) =>
+      b.addEventListener('click', () => {
+        mode = b.getAttribute('data-ma-mode');
+        step = 1;
+        draw();
+      })
+    );
+    const nextB = el.querySelector('button[data-ma-next]');
+    if (nextB) {
+      nextB.addEventListener('click', () => {
+        step = Math.min(3, step + 1);
+        draw();
+      });
+    }
+    const resetB = el.querySelector('button[data-ma-reset]');
+    if (resetB) {
+      resetB.addEventListener('click', () => {
+        step = 1;
+        draw();
+      });
+    }
+  };
+  draw();
+}
+
 const GLOSSARY_ITEMS = [
   { term: '幻觉 (Hallucination)', tag: '第 1 关', plain: '接龙王为了把话说顺溜，碰到不知道的事也硬编得像真的一样。治法：给干净卡片 + 准许它说不知道。' },
   { term: '上下文窗口 (Context)', tag: '第 1 关', plain: '小搭档眼前那张小课桌的大小。塞满旧闲聊和巨长文档时，最早立的规矩就会滑下桌底被忘光。' },
-  { term: '少样本提示 (Few-shot)', tag: '第 2 关', plain: '四色委托单里的紫色王牌：少讲空洞形容词，直接摆 1 行满意的示范表格，慢模型立马照猫画虎。' },
-  { term: 'RAG (开卷检索)', tag: '第 3 关', plain: '先把自家规范或错题切成两百字短卡片，提问时打手电筒只抽最对口的两张放上桌照着答。' },
-  { term: 'Workflow (流水线)', tag: '第 4 关', plain: '把一锅乱炖拆成三站传送带：先提纯短清单 → 人花 10 秒划掉杂音 → 再套模具出成品。' },
-  { term: 'Skills (技能卡带)', tag: '第 5 关', plain: '把触发时机、固定步骤、示范表格和自检红线封进一张卡带，以后报个名就能一键召唤。' },
-  { term: 'Agent Loop (自检循环)', tag: '第 6 关', plain: '动手 → 看报错 → 自己改的导航车。上路必装“清楚的终点旗”和“最多三圈刹车 + 高危动作喊人锁”。' },
-  { term: 'Coding Agent & DSH', tag: '第 7-8 关', plain: '前者在空文件夹沙盒里分三小步帮你捏出真游戏和真原型；后者在单位内网安全承载微卡片与体检插件。' },
+  { term: '少样本与思维链 (Few-shot / CoT)', tag: '第 2 关', plain: '摆 1 行满意样例让慢模型照猫画虎，或让模型先一步步打草稿推演（后期演化出原生慢思考推理模型）。' },
+  { term: '多模态与视觉切块 (Multimodal / ViT)', tag: '第 3 关', plain: '把照片切成 16×16 视觉小方块、声音切成音频碎片，和文字词块摆上同一张课桌一起理解。' },
+  { term: 'RAG (开卷检索)', tag: '第 4 关', plain: '先把自家说明书或规范切成两百字干净短卡，提问时打手电筒只抽最对口的两张放上桌照着答。' },
+  { term: '长期记忆与上下文工程 (Memory)', tag: '第 4 关', plain: '分清短期课桌（眼前对话）、静态资料柜（RAG）与随身偏好手账（长期记忆），定期清理过期内容。' },
+  { term: '工具调用 (Tool Use / Function Calling)', tag: '第 5 关', plain: '遇到精确算术或查实时天气时忍住不靠猜词蒙，而是开具工具申请单交给真计算器或搜索引擎执行。' },
+  { term: 'MCP (万能扩展坞)', tag: '第 5 关', plain: 'Model Context Protocol，把五花八门的软件接口统一成 AI 界的 USB-C 标准插座，并配只读/写入权限锁。' },
+  { term: 'Workflow (单工位流水线)', tag: '第 6 关', plain: '把一锅乱炖拆成三站传送带：先提纯短清单 → 人花 10 秒划掉杂音 → 再套模具出成品。' },
+  { term: 'Skills (技能卡带)', tag: '第 7 关', plain: '把触发时机、固定步骤、示范样例和自检红线封进卡带按需加载。记住：Tool 是手脚硬件，Skill 是老师傅手艺。' },
+  { term: '评测与护栏 (Eval & Guardrails)', tag: '第 8 关', plain: '告别“凭感觉挺顺眼”，用常规题+边界题+陷阱题组成黄金试金石与一票否决红线门禁。' },
+  { term: 'Agent Loop (自主循环 / ReAct)', tag: '第 9 关', plain: '思考 → 调工具行动 → 看客观反馈 → 修偏再试的导航车。上路必装终点尺子、三圈刹车片与高危喊人锁。' },
+  { term: 'Coding Agent (沙盒造物)', tag: '第 10 关', plain: '不会写代码也能当导演，在空文件夹沙盒里分三小步造出真能玩的单文件小游戏和日常小工具。' },
+  { term: '多智能体 (Multi-Agent)', tag: '第 11 关', plain: '创作者与独立挑刺审查官分桌干活，告别“运动员自己给自己打 98 分”，人类始终担任总指挥。' },
+  { term: 'Personal Agent (个人智能体)', tag: '第 12 关', plain: '把记忆、手脚、流水线、技能卡、尺子、循环与安全红线总装成懂你又守界的“心智自行车”。' },
 ];
 
 function renderAppendixQuickref(el) {
   let query = '';
-  const presets = ['全部', '第 1 关', 'Few-shot', 'RAG', 'Workflow', 'Skills', 'Loop', 'DSH'];
+  const presets = ['全部', '多模态', 'RAG', 'MCP', 'Workflow', 'Skills', 'Eval', 'Loop', 'Multi-Agent'];
 
   const renderGlossaryCards = () => {
     const q = query.trim().toLowerCase();
@@ -1718,7 +2080,7 @@ function renderAppendixQuickref(el) {
     <div class="fw-card">
       <div class="fw-header">
         <span class="fw-badge fw-badge-blue">百宝箱速查抽屉</span>
-        <span class="fw-title">听不懂黑话时点一下：八大概念大白话翻译器</span>
+        <span class="fw-title">听不懂黑话时点一下：十二关核心概念大白话翻译器</span>
       </div>
       <div class="fw-lego-bar" style="margin-top:0">
         ${presets
@@ -1734,7 +2096,7 @@ function renderAppendixQuickref(el) {
       <input
         type="search"
         id="fw-glossary-q"
-        placeholder="也可以直接打字搜：比如 慢模型、卡带、小课桌、刹车……"
+        placeholder="也可以直接打字搜：比如 多模态、MCP、尺子、卡带、小课桌、刹车……"
         value="${query === '全部' ? '' : escapeAttr(query)}"
         style="width:100%;box-sizing:border-box;padding:0.58rem 0.85rem;margin-bottom:0.9rem;border-radius:14px;border:2.5px solid #2d2620;font-size:0.92rem;background:#fff;color:#2d2620"
       />
@@ -1777,21 +2139,33 @@ export function mountFamilyWidgets(root = document) {
     } else if (type === 'prompt-builder') {
       el.setAttribute('data-mounted', 'true');
       renderPromptBuilder(el);
+    } else if (type === 'multimodal-lab') {
+      el.setAttribute('data-mounted', 'true');
+      renderMultimodalLab(el);
     } else if (type === 'rag-flashlight') {
       el.setAttribute('data-mounted', 'true');
       renderRagFlashlight(el);
+    } else if (type === 'tool-mcp-dock') {
+      el.setAttribute('data-mounted', 'true');
+      renderToolMcpDock(el);
     } else if (type === 'workflow-line') {
       el.setAttribute('data-mounted', 'true');
       renderWorkflowLine(el);
     } else if (type === 'skill-cartridge') {
       el.setAttribute('data-mounted', 'true');
       renderSkillCartridge(el);
+    } else if (type === 'eval-gate') {
+      el.setAttribute('data-mounted', 'true');
+      renderEvalGate(el);
     } else if (type === 'loop-stepper') {
       el.setAttribute('data-mounted', 'true');
       renderLoopStepper(el);
     } else if (type === 'coding-timeline') {
       el.setAttribute('data-mounted', 'true');
       renderCodingTimeline(el);
+    } else if (type === 'multi-agent-arena') {
+      el.setAttribute('data-mounted', 'true');
+      renderMultiAgentArena(el);
     } else if (type === 'agent-assembler') {
       el.setAttribute('data-mounted', 'true');
       renderAgentAssembler(el);

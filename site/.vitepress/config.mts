@@ -86,9 +86,9 @@ export default defineConfig({
         items: [
           { text: '四色传声筒填空卡（少年版）', link: '/resources/samples/kid-prompt-blocks-card' },
           { text: '错题侦探技能卡（少年版）', link: '/resources/samples/kid-detective-skill-card' },
-          { text: 'DSH 页面五态委托卡（设计版）', link: '/resources/samples/dsh-ui-states-prompt-card' },
-          { text: 'DSH 漏项体检技能卡（设计版）', link: '/resources/samples/dsh-prd-checklist-skill' },
-          { text: 'DSH 四站原型接力包（设计版）', link: '/resources/samples/dsh-4step-prototype-workflow' }
+          { text: '行业扩展卡 · 页面五态委托卡', link: '/resources/samples/dsh-ui-states-prompt-card' },
+          { text: '行业扩展卡 · 漏项体检技能卡', link: '/resources/samples/dsh-prd-checklist-skill' },
+          { text: '行业扩展卡 · 四站原型接力包', link: '/resources/samples/dsh-4step-prototype-workflow' }
         ]
       }
     ],
@@ -101,21 +101,35 @@ export default defineConfig({
         ]
       },
       {
-        text: '第一岛 · 攒齐五块积木',
+        text: '第一岛 · 唤醒大脑与感官',
         items: [
-          { text: '第 1 关 · 接龙王与小课桌', link: '/chapters/01-ai-basics' },
+          { text: '第 1 关 · 语言大脑与小课桌', link: '/chapters/01-ai-basics' },
           { text: '第 2 关 · 四色积木委托单', link: '/chapters/02-prompt' },
-          { text: '第 3 关 · 手电筒开卷资料柜', link: '/chapters/03-rag' },
-          { text: '第 4 关 · 三工位清爽流水线', link: '/chapters/04-workflow' },
-          { text: '第 5 关 · 即插即用技能卡带', link: '/chapters/05-skills' }
+          { text: '第 3 关 · 多模态眼睛与耳朵', link: '/chapters/03-multimodal' }
         ]
       },
       {
-        text: '第二岛 · 唤醒智能小搭档',
+        text: '第二岛 · 外挂记忆与手脚',
         items: [
-          { text: '第 6 关 · 会改错的导航小车', link: '/chapters/06-loop' },
-          { text: '第 7 关 · 沙盒小导演造真作品', link: '/chapters/07-coding-agent' },
-          { text: '第 8 关 · 拼出专属数字搭档', link: '/chapters/08-personal-agent' },
+          { text: '第 4 关 · 开卷资料柜与记忆分层', link: '/chapters/04-rag-memory' },
+          { text: '第 5 关 · 工具调用与 MCP 插座', link: '/chapters/05-tool-use-mcp' }
+        ]
+      },
+      {
+        text: '第三岛 · 工序、经验与标尺',
+        items: [
+          { text: '第 6 关 · 三工位清爽流水线', link: '/chapters/06-workflow' },
+          { text: '第 7 关 · 即插即用技能卡带', link: '/chapters/07-skills' },
+          { text: '第 8 关 · 黄金评测与护栏门禁', link: '/chapters/08-eval-guardrails' }
+        ]
+      },
+      {
+        text: '第四岛 · 自主闭环与伙伴协作',
+        items: [
+          { text: '第 9 关 · 会改错的导航小车', link: '/chapters/09-loop' },
+          { text: '第 10 关 · 沙盒小导演造真作品', link: '/chapters/10-coding-agent' },
+          { text: '第 11 关 · 写审分离多智能体', link: '/chapters/11-multi-agent' },
+          { text: '第 12 关 · 终局总装专属搭档', link: '/chapters/12-personal-agent' },
           { text: '百宝箱 · 急救处方与双公约', link: '/chapters/appendix' }
         ]
       },
@@ -124,9 +138,9 @@ export default defineConfig({
         items: [
           { text: '少年版 · 四色传声筒卡', link: '/resources/samples/kid-prompt-blocks-card' },
           { text: '少年版 · 错题小侦探卡', link: '/resources/samples/kid-detective-skill-card' },
-          { text: '设计版 · DSH 五态委托卡', link: '/resources/samples/dsh-ui-states-prompt-card' },
-          { text: '设计版 · DSH 漏项体检卡', link: '/resources/samples/dsh-prd-checklist-skill' },
-          { text: '设计版 · DSH 四站原型包', link: '/resources/samples/dsh-4step-prototype-workflow' }
+          { text: '扩展卡 · 五态委托示例', link: '/resources/samples/dsh-ui-states-prompt-card' },
+          { text: '扩展卡 · 漏项体检示例', link: '/resources/samples/dsh-prd-checklist-skill' },
+          { text: '扩展卡 · 四站接力示例', link: '/resources/samples/dsh-4step-prototype-workflow' }
         ]
       }
     ],

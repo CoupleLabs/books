@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 760" role="img" aria-labelledby="roadmap12-title roadmap12-desc">
+  <title id="roadmap12-title">全书四岛十二关全景升级地图</title>
+  <desc id="roadmap12-desc">从第一岛大脑与感官、第二岛记忆与手脚、第三岛工序与标尺，一路进化到第四岛自主闭环与伙伴协作。</desc>
+  <defs>
+    <style>
+      .f { font-family: "Quicksand", "Nunito", "Hiragino Maru Gothic ProN", "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    </style>
+    <marker id="arr12" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#2D2620"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="760" rx="26" fill="#FFF9E6" stroke="#2D2620" stroke-width="3"/>
+  <text x="440" y="46" text-anchor="middle" class="f" font-size="22" font-weight="900" fill="#2D2620">四岛十二关全景路线图：上一关撞墙，逼出下一关新发明</text>
+  <text x="440" y="72" text-anchor="middle" class="f" font-size="14" font-weight="700" fill="#5C5146">每一步带齐起源故事、人类思维模型与免账号微实验，从第一次对话进化到专属搭档</text>
+
+  <!-- Island 1: Brain & Senses (Levels 1-3) -->
+  <rect x="28" y="92" width="824" height="148" rx="20" fill="#EBF6FF" stroke="#2D2620" stroke-width="2.6"/>
+  <rect x="42" y="104" width="250" height="28" rx="14" fill="#74B9FF" stroke="#2D2620" stroke-width="2"/>
+  <text x="167" y="123" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">第一岛 · 唤醒大脑与感官</text>
+
+  <g transform="translate(42, 142)">
+    <rect x="3" y="4" width="244" height="84" rx="14" fill="#2D2620"/>
+    <rect width="244" height="84" rx="14" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.2"/>
+    <circle cx="24" cy="24" r="13" fill="#90CAF9" stroke="#2D2620" stroke-width="2"/>
+    <text x="24" y="29" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">01</text>
+    <text x="44" y="29" class="f" font-size="15" font-weight="900" fill="#2D2620">语言大脑 · LLM 基础</text>
+    <text x="14" y="53" class="f" font-size="12.5" font-weight="700" fill="#4A4036">接龙转盘与小课桌记性</text>
+    <text x="14" y="72" class="f" font-size="12" font-weight="800" fill="#1D4ED8">思维：概率求证，流利≠真实</text>
+  </g>
+  <line x1="292" y1="184" x2="312" y2="184" stroke="#2D2620" stroke-width="2.5" marker-end="url(#arr12)"/>
+
+  <g transform="translate(318, 142)">
+    <rect x="3" y="4" width="244" height="84" rx="14" fill="#2D2620"/>
+    <rect width="244" height="84" rx="14" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.2"/>
+    <circle cx="24" cy="24" r="13" fill="#FFE066" stroke="#2D2620" stroke-width="2"/>
+    <text x="24" y="29" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">02</text>
+    <text x="44" y="29" class="f" font-size="15" font-weight="900" fill="#2D2620">提问契约 · Prompt</text>
+    <text x="14" y="53" class="f" font-size="12.5" font-weight="700" fill="#4A4036">四色委托单 + 1 行样例</text>
+    <text x="14" y="72" class="f" font-size="12" font-weight="800" fill="#9A3412">思维：契约沟通与榜样示范</text>
+  </g>
+  <line x1="568" y1="184" x2="588" y2="184" stroke="#2D2620" stroke-width="2.5" marker-end="url(#arr12)"/>
+
+  <g transform="translate(594, 142)">
+    <rect x="3" y="4" width="244" height="84" rx="14" fill="#2D2620"/>
+    <rect width="244" height="84" rx="14" fill="#FFFDF4" stroke="#2D2620" stroke-width="2.2"/>
+    <circle cx="24" cy="24" r="13" fill="#81ECEC" stroke="#2D2620" stroke-width="2"/>
+    <text x="24" y="29" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">03</text>
+    <text x="44" y="29" class="f" font-size="15" font-weight="900" fill="#2D2620">多模态感官（新）</text>
+    <text x="14" y="53" class="f" font-size="12.5" font-weight="700" fill="#4A4036">视觉切块、语音听觉与画笔</text>
+    <text x="14" y="72" class="f" font-size="12" font-weight="800" fill="#0F766E">思维：跨媒介图文表征转换</text>
+  </g>
+
+  <!-- Island 2: Memory & Hands (Levels 4-5) -->
+  <rect x="28" y="254" width="824" height="148" rx="20" fill="#ECFAEE" stroke="#2D2620" stroke-width="2.6"/>
+  <rect x="42" y="266" width="250" height="28" rx="14" fill="#88E97A" stroke="#2D2620" stroke-width="2"/>
+  <text x="167" y="285" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">第二岛 · 外挂记忆与手脚</text>
+
+  <g transform="translate(42, 304)">
+    <rect x="3" y="4" width="378" height="84" rx="14" fill="#2D2620"/>
+    <rect width="378" height="84" rx="14" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.2"/>
+    <circle cx="24" cy="24" r="13" fill="#A5D6A7" stroke="#2D2620" stroke-width="2"/>
+    <text x="24" y="29" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">04</text>
+    <text x="46" y="29" class="f" font-size="15" font-weight="900" fill="#2D2620">外部知识与记忆分层 · RAG &amp; Memory</text>
+    <text x="16" y="53" class="f" font-size="12.5" font-weight="700" fill="#4A4036">打手电筒抽三明治短卡 + 区分短期课桌与长期偏好手账</text>
+    <text x="16" y="72" class="f" font-size="12" font-weight="800" fill="#166534">思维：外脑构建与卢曼卡片盒（垃圾进必垃圾出）</text>
+  </g>
+  <line x1="426" y1="346" x2="452" y2="346" stroke="#2D2620" stroke-width="2.5" marker-end="url(#arr12)"/>
+
+  <g transform="translate(458, 304)">
+    <rect x="3" y="4" width="380" height="84" rx="14" fill="#2D2620"/>
+    <rect width="380" height="84" rx="14" fill="#FFFDF4" stroke="#2D2620" stroke-width="2.2"/>
+    <circle cx="24" cy="24" r="13" fill="#FDCB6E" stroke="#2D2620" stroke-width="2"/>
+    <text x="24" y="29" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">05</text>
+    <text x="46" y="29" class="f" font-size="15" font-weight="900" fill="#2D2620">工具调用与万能插座 · Tool Use &amp; MCP（新）</text>
+    <text x="16" y="53" class="f" font-size="12.5" font-weight="700" fill="#4A4036">忍住不蒙大数乘法，接上计算器/搜索/MCP 扩展坞与权限锁</text>
+    <text x="16" y="72" class="f" font-size="12" font-weight="800" fill="#B45309">思维：能力边界认知与“善假于物”（只读与写入分权）</text>
+  </g>
+
+  <!-- Island 3: Process, Skills & Ruler (Levels 6-8) -->
+  <rect x="28" y="416" width="824" height="148" rx="20" fill="#FFF2E0" stroke="#2D2620" stroke-width="2.6"/>
+  <rect x="42" y="428" width="250" height="28" rx="14" fill="#FF9F43" stroke="#2D2620" stroke-width="2"/>
+  <text x="167" y="447" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">第三岛 · 工序、经验与标尺</text>
+
+  <g transform="translate(42, 466)">
+    <rect x="3" y="4" width="244" height="84" rx="14" fill="#2D2620"/>
+    <rect width="244" height="84" rx="14" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.2"/>
+    <circle cx="24" cy="24" r="13" fill="#FFCC80" stroke="#2D2620" stroke-width="2"/>
+    <text x="24" y="29" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">06</text>
+    <text x="44" y="29" class="f" font-size="15" font-weight="900" fill="#2D2620">工作流拆解 · Workflow</text>
+    <text x="14" y="53" class="f" font-size="12.5" font-weight="700" fill="#4A4036">告别一锅乱炖，三站流水线</text>
+    <text x="14" y="72" class="f" font-size="12" font-weight="800" fill="#C2410C">思维：分治法与工序交接契约</text>
+  </g>
+  <line x1="292" y1="508" x2="312" y2="508" stroke="#2D2620" stroke-width="2.5" marker-end="url(#arr12)"/>
+
+  <g transform="translate(318, 466)">
+    <rect x="3" y="4" width="244" height="84" rx="14" fill="#2D2620"/>
+    <rect width="244" height="84" rx="14" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.2"/>
+    <circle cx="24" cy="24" r="13" fill="#CE93D8" stroke="#2D2620" stroke-width="2"/>
+    <text x="24" y="29" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">07</text>
+    <text x="44" y="29" class="f" font-size="15" font-weight="900" fill="#2D2620">技能封装 · Skills</text>
+    <text x="14" y="53" class="f" font-size="12.5" font-weight="700" fill="#4A4036">即插即用卡带（手艺≠工具）</text>
+    <text x="14" y="72" class="f" font-size="12" font-weight="800" fill="#6B21A8">思维：经验沉淀与 SOP 资产化</text>
+  </g>
+  <line x1="568" y1="508" x2="588" y2="508" stroke="#2D2620" stroke-width="2.5" marker-end="url(#arr12)"/>
+
+  <g transform="translate(594, 466)">
+    <rect x="3" y="4" width="244" height="84" rx="14" fill="#2D2620"/>
+    <rect width="244" height="84" rx="14" fill="#FFFDF4" stroke="#2D2620" stroke-width="2.2"/>
+    <circle cx="24" cy="24" r="13" fill="#FF8A80" stroke="#2D2620" stroke-width="2"/>
+    <text x="24" y="29" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">08</text>
+    <text x="44" y="29" class="f" font-size="15" font-weight="900" fill="#2D2620">评测与护栏 · Eval（新）</text>
+    <text x="14" y="53" class="f" font-size="12.5" font-weight="700" fill="#4A4036">黄金试金石题库与红线门禁</text>
+    <text x="14" y="72" class="f" font-size="12" font-weight="800" fill="#B91C1C">思维：以终为始，先立尺子</text>
+  </g>
+
+  <!-- Island 4: Autonomous Agents & Teamwork (Levels 9-12) -->
+  <rect x="28" y="578" width="824" height="162" rx="20" fill="#F5EEFF" stroke="#2D2620" stroke-width="2.6"/>
+  <rect x="42" y="590" width="290" height="28" rx="14" fill="#D6B4FC" stroke="#2D2620" stroke-width="2"/>
+  <text x="187" y="609" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">第四岛 · 自主闭环与伙伴协作</text>
+
+  <g transform="translate(42, 628)">
+    <rect x="3" y="4" width="184" height="96" rx="14" fill="#2D2620"/>
+    <rect width="184" height="96" rx="14" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.2"/>
+    <circle cx="22" cy="22" r="12" fill="#FFAB91" stroke="#2D2620" stroke-width="2"/>
+    <text x="22" y="27" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">09</text>
+    <text x="40" y="27" class="f" font-size="14" font-weight="900" fill="#2D2620">自主循环 Loop</text>
+    <text x="12" y="52" class="f" font-size="12" font-weight="700" fill="#4A4036">想→做→看反馈→修偏</text>
+    <text x="12" y="72" class="f" font-size="11.5" font-weight="800" fill="#B91C1C">思维：科学闭环与止损</text>
+  </g>
+  <line x1="231" y1="676" x2="245" y2="676" stroke="#2D2620" stroke-width="2.4" marker-end="url(#arr12)"/>
+
+  <g transform="translate(250, 628)">
+    <rect x="3" y="4" width="184" height="96" rx="14" fill="#2D2620"/>
+    <rect width="184" height="96" rx="14" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.2"/>
+    <circle cx="22" cy="22" r="12" fill="#80CBC4" stroke="#2D2620" stroke-width="2"/>
+    <text x="22" y="27" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">10</text>
+    <text x="40" y="27" class="f" font-size="14" font-weight="900" fill="#2D2620">Coding Agent</text>
+    <text x="12" y="52" class="f" font-size="12" font-weight="700" fill="#4A4036">沙盒造小游戏与小工具</text>
+    <text x="12" y="72" class="f" font-size="11.5" font-weight="800" fill="#0F766E">思维：MVP 小步快跑</text>
+  </g>
+  <line x1="439" y1="676" x2="453" y2="676" stroke="#2D2620" stroke-width="2.4" marker-end="url(#arr12)"/>
+
+  <g transform="translate(458, 628)">
+    <rect x="3" y="4" width="184" height="96" rx="14" fill="#2D2620"/>
+    <rect width="184" height="96" rx="14" fill="#FFFDF4" stroke="#2D2620" stroke-width="2.2"/>
+    <circle cx="22" cy="22" r="12" fill="#F48FB1" stroke="#2D2620" stroke-width="2"/>
+    <text x="22" y="27" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">11</text>
+    <text x="40" y="27" class="f" font-size="14" font-weight="900" fill="#2D2620">多智能体（新）</text>
+    <text x="12" y="52" class="f" font-size="12" font-weight="700" fill="#4A4036">写审分离，人类总指挥</text>
+    <text x="12" y="72" class="f" font-size="11.5" font-weight="800" fill="#9D174D">思维：视角分离与制衡</text>
+  </g>
+  <line x1="647" y1="676" x2="661" y2="676" stroke="#2D2620" stroke-width="2.4" marker-end="url(#arr12)"/>
+
+  <g transform="translate(666, 628)">
+    <rect x="3" y="4" width="172" height="96" rx="14" fill="#2D2620"/>
+    <rect width="172" height="96" rx="14" fill="#FFF8D6" stroke="#2D2620" stroke-width="2.4"/>
+    <circle cx="22" cy="22" r="12" fill="#FFE066" stroke="#2D2620" stroke-width="2"/>
+    <text x="22" y="27" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">12</text>
+    <text x="40" y="27" class="f" font-size="14" font-weight="900" fill="#2D2620">Personal Agent</text>
+    <text x="12" y="52" class="f" font-size="12" font-weight="700" fill="#4A4036">终局总装与三卡压测</text>
+    <text x="12" y="72" class="f" font-size="11.5" font-weight="800" fill="#6B21A8">思维：系统整合与主体性</text>
+  </g>
+</svg>

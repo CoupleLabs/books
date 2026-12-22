@@ -48,7 +48,7 @@ WIDGET_MOUNT_RE = re.compile(
     r'<div\s+class="family-widget-mount"\s+data-widget="([a-z0-9-]+)"\s*>(.*?)</div>',
     re.DOTALL,
 )
-TRACK_RE = re.compile(r'<div\s+class="track-section"\s+data-track="(kid|designer)"\s*>')
+TRACK_RE = re.compile(r'<div\s+class="track-section"\s+data-track="(kid|designer|adult)"\s*>')
 
 
 def strip_fenced_blocks(lines: list[str]) -> list[tuple[int, str]]:
@@ -200,11 +200,12 @@ def verify_chapters_contract(errors: list[str]) -> None:
                     f"{rel}: widget '{widget_id}' must include meaningful offline Markdown fallback"
                 )
 
-        # Dual-track sections check
+        # Dual-track sections check (kid + adult/designer)
         tracks = set(TRACK_RE.findall(content))
-        for required_track in ("kid", "designer"):
-            if required_track not in tracks:
-                errors.append(f"{rel}: missing dual-track section data-track=\"{required_track}\"")
+        if "kid" not in tracks:
+            errors.append(f'{rel}: missing dual-track section data-track="kid"')
+        if "adult" not in tracks and "designer" not in tracks:
+            errors.append(f'{rel}: missing dual-track section data-track="adult" (or legacy "designer")')
 
 
 def verify_dist(errors: list[str]) -> None:
