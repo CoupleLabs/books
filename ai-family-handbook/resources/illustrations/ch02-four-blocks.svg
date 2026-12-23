@@ -14,7 +14,7 @@
   <!-- Bad example comic strip bar -->
   <rect x="42" y="66" width="800" height="44" rx="14" fill="#2D2620"/>
   <rect x="38" y="62" width="800" height="44" rx="14" fill="#FFE3E3" stroke="#2D2620" stroke-width="2.5"/>
-  <text x="438" y="90" text-anchor="middle" class="f" font-size="14" font-weight="800" fill="#7A1C1C">最吃亏的问法：“帮我讲个分数故事” / “帮我画个申请页” —— 没头没尾，小模型只能瞎蒙套话</text>
+  <text x="438" y="90" text-anchor="middle" class="f" font-size="14" font-weight="800" fill="#7A1C1C">最吃亏的问法：“帮我讲个分数故事” / “帮我整理这段聊天” —— 没头没尾，小模型只能瞎蒙套话</text>
 
   <!-- Block 1: Blue -->
   <g transform="translate(38, 130)">
@@ -25,7 +25,7 @@
     <rect x="16" y="15" width="174" height="28" rx="10" fill="#82CCDD" stroke="#2D2620" stroke-width="2"/>
     <text x="103" y="34" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">1. 他是谁 + 讲给谁听</text>
     <text x="18" y="65" class="f" font-size="13" font-weight="700" fill="#2D2620">少年版：“当森林闯关教练，讲给小学生听得懂”</text>
-    <text x="18" y="89" class="f" font-size="13" font-weight="700" fill="#2D2620">设计版：“当资深交互设计师，写给开发评审看”</text>
+    <text x="18" y="89" class="f" font-size="13" font-weight="700" fill="#2D2620">成人版：“当条理清晰的会议与生活整理助手”</text>
   </g>
 
   <!-- Block 2: Green -->
@@ -37,7 +37,7 @@
     <rect x="16" y="15" width="164" height="28" rx="10" fill="#9AECDB" stroke="#2D2620" stroke-width="2"/>
     <text x="98" y="34" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">2. 手里有什么原料</text>
     <text x="18" y="65" class="f" font-size="13" font-weight="700" fill="#2D2620">少年版：“题目是分松果，我刚学乘法还不熟除法”</text>
-    <text x="18" y="89" class="f" font-size="13" font-weight="700" fill="#2D2620">设计版：“页面含物品列表、归还日期和提交按钮”</text>
+    <text x="18" y="89" class="f" font-size="13" font-weight="700" fill="#2D2620">成人版：“附上脱敏后的群聊原话与预算人数”</text>
   </g>
 
   <!-- Block 3: Orange -->
@@ -49,7 +49,7 @@
     <rect x="16" y="15" width="164" height="28" rx="10" fill="#F8C291" stroke="#2D2620" stroke-width="2"/>
     <text x="98" y="34" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">3. 要求与禁区红线</text>
     <text x="18" y="65" class="f" font-size="13" font-weight="700" fill="#2D2620">少年版：“绝不许直接说得数！每次只给一条线索”</text>
-    <text x="18" y="89" class="f" font-size="13" font-weight="700" fill="#2D2620">设计版：“只画五态表格，别写开场白和空洞套话”</text>
+    <text x="18" y="89" class="f" font-size="13" font-weight="700" fill="#2D2620">成人版：“只出四列待办表，禁写开场白和套话”</text>
   </g>
 
   <!-- Block 4: Purple -->
@@ -61,7 +61,7 @@
     <rect x="16" y="15" width="234" height="28" rx="10" fill="#D6A2E8" stroke="#2D2620" stroke-width="2"/>
     <text x="133" y="34" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">4. 摆 1 个真样例（慢模型救星）</text>
     <text x="18" y="65" class="f" font-size="13" font-weight="700" fill="#2D2620">少年版：“像这样问我：先每只发 1 颗会用掉几颗？”</text>
-    <text x="18" y="89" class="f" font-size="13" font-weight="700" fill="#2D2620">设计版：“直接附 1 行示范表，小机器人照猫画虎”</text>
+    <text x="18" y="89" class="f" font-size="13" font-weight="700" fill="#2D2620">成人版：“直接附 1 行示范表，小机器人照猫画虎”</text>
   </g>
 
   <!-- Bottom Sticky Tip -->

@@ -16,7 +16,7 @@
 
   <rect x="42" y="66" width="804" height="42" rx="14" fill="#2D2620"/>
   <rect x="38" y="62" width="804" height="42" rx="14" fill="#FFE3E3" stroke="#2D2620" stroke-width="2.5"/>
-  <text x="440" y="89" text-anchor="middle" class="f" font-size="13.5" font-weight="800" fill="#7A1C1C">硬塞吃大亏：把 50 页设计手册或整本错题全粘进窗口 → 小课桌当场卡死，新旧规定搅成一锅粥</text>
+  <text x="440" y="89" text-anchor="middle" class="f" font-size="13.5" font-weight="800" fill="#7A1C1C">硬塞吃大亏：把 50 页家电/制度手册或整本错题全粘进窗口 → 小课桌当场卡死，新旧规定搅成一锅粥</text>
 
   <!-- Step 1 -->
   <g transform="translate(38, 124)">
@@ -26,12 +26,12 @@
     <text x="121" y="34" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">第 1 步：平时剪成干净短卡</text>
 
     <rect x="18" y="56" width="206" height="46" rx="10" fill="#FFFFFF" stroke="#2D2620" stroke-width="2"/>
-    <text x="28" y="76" class="f" font-size="12" font-weight="900" fill="#2D2620">卡 01 · 按钮色号 (2026版)</text>
-    <text x="28" y="94" class="f" font-size="11" font-weight="700" fill="#5C5146">主按钮深海蓝，删除按钮警示红</text>
+    <text x="28" y="76" class="f" font-size="12" font-weight="900" fill="#2D2620">卡 01 · 餐补报销 (2026版)</text>
+    <text x="28" y="94" class="f" font-size="11" font-weight="700" fill="#5C5146">每日上限 120 元，25 日前提交</text>
 
     <rect x="18" y="110" width="206" height="46" rx="10" fill="#FFFFFF" stroke="#2D2620" stroke-width="2"/>
-    <text x="28" y="130" class="f" font-size="12" font-weight="900" fill="#2D2620">卡 02 · 双空态区分 (2026版)</text>
-    <text x="28" y="148" class="f" font-size="11" font-weight="700" fill="#5C5146">搜索无结果必给清空筛选按钮</text>
+    <text x="28" y="130" class="f" font-size="12" font-weight="900" fill="#2D2620">卡 02 · 空调静音 (2026版)</text>
+    <text x="28" y="148" class="f" font-size="11" font-weight="700" fill="#5C5146">长按小月亮键 3 秒开启睡眠风</text>
 
     <rect x="18" y="164" width="206" height="52" rx="10" fill="#FFE3E3" stroke="#2D2620" stroke-width="2" stroke-dasharray="5 3"/>
     <text x="28" y="184" class="f" font-size="12" font-weight="900" fill="#8F1D1D">随手清掉过期旧废稿！</text>
@@ -48,7 +48,7 @@
     <text x="122" y="34" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">第 2 步：手电筒打光找卡</text>
 
     <rect x="18" y="58" width="208" height="48" rx="10" fill="#FFFFFF" stroke="#2D2620" stroke-width="2"/>
-    <text x="122" y="79" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">提问：“提交按钮涂什么色号？”</text>
+    <text x="122" y="79" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">提问：“出差餐补上限多少？”</text>
     <text x="122" y="97" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#5C5146">关键词标签 + 近义意思双重配对</text>
 
     <polygon points="122,110 44,162 200,162" fill="#FFE066" stroke="#2D2620" stroke-width="1.8" stroke-linejoin="round"/>
@@ -70,12 +70,12 @@
 
     <rect x="18" y="58" width="206" height="74" rx="10" fill="#FFFFFF" stroke="#2D2620" stroke-width="2"/>
     <text x="28" y="80" class="f" font-size="12" font-weight="900" fill="#1B6D3E">柜里有依据 → 照答并标卡号</text>
-    <text x="28" y="100" class="f" font-size="11.5" font-weight="700" fill="#2D2620">“主按钮请用深海蓝 #2563EB”</text>
-    <text x="28" y="119" class="f" font-size="11" font-weight="900" fill="#1D4ED8">来源：【卡 01 · 按钮色号】</text>
+    <text x="28" y="100" class="f" font-size="11.5" font-weight="700" fill="#2D2620">“每日上限 120 元，25 日前交”</text>
+    <text x="28" y="119" class="f" font-size="11" font-weight="900" fill="#1D4ED8">来源：【卡 01 · 餐补报销】</text>
 
     <rect x="18" y="144" width="206" height="72" rx="10" fill="#FFF9DB" stroke="#2D2620" stroke-width="2"/>
     <text x="28" y="166" class="f" font-size="12" font-weight="900" fill="#9C4200">柜里没这张 → 大方说不知道</text>
-    <text x="28" y="186" class="f" font-size="11.5" font-weight="700" fill="#2D2620">“卡片柜未查到直播打赏规范，</text>
+    <text x="28" y="186" class="f" font-size="11.5" font-weight="700" fill="#2D2620">“卡片柜未查到太空舱报销标准，</text>
     <text x="28" y="203" class="f" font-size="11.5" font-weight="700" fill="#2D2620">绝不瞎编，请先补充新卡片。”</text>
   </g>
 

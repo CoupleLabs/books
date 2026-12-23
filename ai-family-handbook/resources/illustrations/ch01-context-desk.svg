@@ -23,15 +23,15 @@
 
     <rect x="36" y="72" width="98" height="56" rx="10" fill="#FFE066" stroke="#2D2620" stroke-width="2"/>
     <text x="85" y="95" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">第一条规矩</text>
-    <text x="85" y="114" text-anchor="middle" class="f" font-size="11.5" font-weight="700" fill="#2D2620">禁用大红按钮</text>
+    <text x="85" y="114" text-anchor="middle" class="f" font-size="11.5" font-weight="700" fill="#2D2620">预算不超600</text>
 
     <rect x="145" y="72" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#2D2620" stroke-width="2"/>
-    <text x="194" y="95" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">页面字段纸</text>
-    <text x="194" y="114" text-anchor="middle" class="f" font-size="11.5" fill="#4A4036">四个必填项</text>
+    <text x="194" y="95" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">成员与忌口</text>
+    <text x="194" y="114" text-anchor="middle" class="f" font-size="11.5" fill="#4A4036">不吃花生香菜</text>
 
     <rect x="254" y="72" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#2D2620" stroke-width="2"/>
-    <text x="303" y="95" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">配色参考纸</text>
-    <text x="303" y="114" text-anchor="middle" class="f" font-size="11.5" fill="#4A4036">深海蓝主色</text>
+    <text x="303" y="95" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">出行时段纸</text>
+    <text x="303" y="114" text-anchor="middle" class="f" font-size="11.5" fill="#4A4036">留出孩子午休</text>
 
     <rect x="36" y="140" width="150" height="56" rx="10" fill="#FFFFFF" stroke="#2D2620" stroke-width="2"/>
     <text x="111" y="163" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#2D2620">前三轮聊天记录</text>
@@ -49,13 +49,13 @@
     <rect x="5" y="5" width="388" height="268" rx="20" fill="#2D2620"/>
     <rect width="388" height="268" rx="20" fill="#FFF0DB" stroke="#2D2620" stroke-width="2.8"/>
     <rect x="18" y="16" width="268" height="30" rx="15" fill="#FF9F43" stroke="#2D2620" stroke-width="2.2"/>
-    <text x="152" y="36" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">内网轻量模型（38B / Flash）：小课桌</text>
+    <text x="152" y="36" text-anchor="middle" class="f" font-size="13.5" font-weight="900" fill="#2D2620">轻量模型（免费 / 内网慢模）：小课桌</text>
 
     <!-- Fallen card -->
     <g transform="translate(16, 136) rotate(-12)">
       <rect width="106" height="64" rx="10" fill="#FFD6D6" stroke="#2D2620" stroke-width="2.2" stroke-dasharray="5 3"/>
       <text x="53" y="25" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#9E1C1C">掉下桌底啦！</text>
-      <text x="53" y="44" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#2D2620">第一条禁红规矩</text>
+      <text x="53" y="44" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#2D2620">预算上限规矩</text>
       <text x="53" y="58" text-anchor="middle" class="f" font-size="10.5" fill="#5C5146">（看不见了）</text>
     </g>
 
@@ -72,12 +72,12 @@
 
     <rect x="150" y="150" width="206" height="52" rx="9" fill="#FFE3E3" stroke="#2D2620" stroke-width="2"/>
     <text x="253" y="171" text-anchor="middle" class="f" font-size="12" font-weight="900" fill="#9E1C1C">硬塞第 4 张纸后立刻翻车</text>
-    <text x="253" y="190" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#2D2620">规矩掉地上，直接画了个大红按钮！</text>
+    <text x="253" y="190" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#2D2620">规矩掉地上，乱推超支花生大餐！</text>
 
     <text x="194" y="244" text-anchor="middle" class="f" font-size="13" font-weight="800" fill="#2D2620">塞得越满转圈越慢，还容易忘头忘尾</text>
   </g>
 
   <rect x="40" y="384" width="808" height="42" rx="14" fill="#2D2620"/>
   <rect x="36" y="380" width="808" height="42" rx="14" fill="#88E97A" stroke="#2D2620" stroke-width="2.5"/>
-  <text x="440" y="407" text-anchor="middle" class="f" font-size="14.5" font-weight="900" fill="#2D2620">护桌秘诀：换新页面或新话题就开新窗口；桌面上永远只摆眼下这一步真要用到的两张纸！</text>
+  <text x="440" y="407" text-anchor="middle" class="f" font-size="14.5" font-weight="900" fill="#2D2620">护桌秘诀：换新任务或新话题就开新窗口；桌面上永远只摆眼下这一步真要用到的两张纸！</text>
 </svg>

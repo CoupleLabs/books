@@ -168,48 +168,48 @@ const SOLITAIRE_SCENARIOS = {
     ],
   },
   designer: {
-    prefix: '用户点击“提交领用申请”按钮后，界面应当',
+    prefix: '开完周会整理好行动清单后，发到工作群之前应当',
     steps: [
       {
         calm: [
-          { word: '立即将按钮置为加载态', prob: 62 },
-          { word: '先检查必填项是否填完', prob: 24 },
-          { word: '弹出二次确认提示', prob: 10 },
-          { word: '满屏放烟花庆祝', prob: 4 },
+          { word: '逐条核对负责人与截止日期', prob: 62 },
+          { word: '先隐去外部客户的敏感手机号', prob: 24 },
+          { word: '把待确认事项单独标在最下方', prob: 10 },
+          { word: '先附一首五言绝句助助兴', prob: 4 },
         ],
         wild: [
-          { word: '满屏放五彩烟花并大转盘抽奖', prob: 33 },
-          { word: '立刻跳进三维太空大厅', prob: 29 },
-          { word: '立即将按钮置为加载态', prob: 22 },
-          { word: '随机换一套荧光粉配色', prob: 16 },
+          { word: '满屏放五彩烟花并搞大转盘抽奖', prob: 33 },
+          { word: '立刻邀请全员去火星开茶话会', prob: 29 },
+          { word: '逐条核对负责人与截止日期', prob: 22 },
+          { word: '把预算单位全改成巧克力金币', prob: 16 },
         ],
       },
       {
         calm: [
-          { word: '，防止连点重复提交', prob: 65 },
-          { word: '，并临时锁住输入框', prob: 21 },
-          { word: '，等待后台返回结果', prob: 11 },
+          { word: '，避免遗漏无人认领的任务', prob: 65 },
+          { word: '，方便大家十秒内扫完重点', prob: 21 },
+          { word: '，确保关键节点一目了然', prob: 11 },
           { word: '，同时播放铜管进行曲', prob: 3 },
         ],
         wild: [
-          { word: '，顺便帮用户多订三把椅子', prob: 36 },
-          { word: '，把按钮变成旋转风车', prob: 28 },
-          { word: '，防止连点重复提交', prob: 21 },
-          { word: '，先弹一道脑筋急转弯考用户', prob: 15 },
+          { word: '，顺便替同事多订三百杯奶茶', prob: 36 },
+          { word: '，把周会记录改写成武侠小说', prob: 28 },
+          { word: '，避免遗漏无人认领的任务', prob: 21 },
+          { word: '，先弹一道脑筋急转弯考老板', prob: 15 },
         ],
       },
       {
         calm: [
-          { word: '；满 10 秒未响应则提示重试。', prob: 68 },
-          { word: '；成功后跳往申请单详情页。', prob: 22 },
-          { word: '；失败时保留刚才填好的文字。', prob: 8 },
-          { word: '；自动连上不存在的量子接口。', prob: 2 },
+          { word: '；未定事项统一标“待确认”绝不瞎编。', prob: 68 },
+          { word: '；并在文末留出大家补充修正的窗口。', prob: 22 },
+          { word: '；同时存一份干净短卡方便下周复用。', prob: 8 },
+          { word: '；自动编造一条不存在的财务新规。', prob: 2 },
         ],
         wild: [
-          { word: '；并调用根本不存在的 /api/v99/magic 接口！', prob: 41 },
-          { word: '；失败了就把用户辛辛苦苦填的字全清空！', prob: 27 },
-          { word: '；满 10 秒未响应则提示重试。', prob: 19 },
-          { word: '；最后颁发一张电子好市民奖状！', prob: 13 },
+          { word: '；并顺手编造一条“下周五全员放假发金条”的新规定！', prob: 41 },
+          { word: '；把没听清的截止日期随便填成公元 3026 年！', prob: 27 },
+          { word: '；未定事项统一标“待确认”绝不瞎编。', prob: 19 },
+          { word: '；最后给每位参会者颁发一张太空驾照！', prob: 13 },
         ],
       },
     ],
@@ -228,32 +228,32 @@ const DESK_NOTES = {
     bugReply: 'Ollie 闯祸啦：奇奇肚子咕咕叫，开心地大口咬起了【花生酱夹心饼干】！（第 1 张过敏铁律被新纸条挤下小课桌，它忘得一干二净啦！）',
   },
   designer: {
-    rule: '第一张规范纸条：政务主按钮必须用【深海蓝 #2563EB】，严禁拿大红色做普通提交按钮！',
+    rule: '第一张铁律纸条：周末全家出游预算严控【600 元以内】，且绝不安排爬陡山！',
     fillers: [
-      '第二张纸条：随手粘进一大段上周的会议闲聊记录……',
-      '第三张纸条：又粘进别的页面三十个无关旧字段……',
-      '第四张纸条：来回追问了四次页脚字号和图标圆角……',
+      '第二张纸条：随手粘进一大段上周的群聊闲话记录……',
+      '第三张纸条：又贴进一篇两千字的网红打卡长攻略……',
+      '第四张纸条：来回追问了四次穿搭配色和拍照滤镜……',
     ],
-    safeReply: '发条小机器人输出：底部“提交申请”主按钮采用规范指定的【深海蓝 #2563EB】。（桌面清爽，规范牢牢生效！）',
-    bugReply: '发条小机器人翻车：为了醒目喜庆，底部“提交申请”按钮采用【正红色 #FF0000 满宽样式】！（最早那张规范纸条已经被长对话挤下桌底啦！）',
+    safeReply: '发条小机器人输出：为您推荐【近郊平坦湿地公园 + 野餐，总花费 380 元】。（桌面清爽，预算与不爬山铁律牢牢生效！）',
+    bugReply: '发条小机器人翻车：推荐您包车去【高山悬崖景区 + 人均 500 元豪华大餐】！（最早那张预算与不爬山铁律已经被长对话挤下桌底啦！）',
   },
 };
 
 const PROMPT_LAB_DATA = {
   designer: {
-    barePrompt: '帮我写一下物资领用申请页面的交互状态说明。',
+    barePrompt: '帮我整理一下周六活动筹备的群聊记录。',
     blocks: {
-      role: '【我是谁 / 给谁看】你是资深 Web/App 交互设计师，输出直接放进原型评审稿，供前端与测试逐条核对。',
-      context: '【页面手头原料】移动端“物资领用申请页”，包含物品列表、归还日期、用途输入框和底部“提交申请”按钮。',
-      rules: '【要求与禁区】只输出表格，覆盖默认、加载、空数据、报错、字数上限 5 种状态；别写开场白和“注意美观”之类的空话。',
-      sample: '【照这 1 行样例写】\n| 状态 | 触发条件 | 画面变化 | 屏幕上的真实文案 | 用户下一步能干嘛 |\n|---|---|---|---|---|\n| 提交中 | 点提交超 300ms | 按钮置灰转圈，锁死输入 | 正在提交… | 等待，超 10 秒可点重试 |',
+      role: '【我是谁 / 给谁看】你是条理清晰的家庭与职场整理助手，输出直接发进群里供大家按表照办。',
+      context: '【手头原料】周六亲子/团队户外活动群聊：包含订大巴、采购餐食饮水、买意外险和雨天备选，预算上限 600 元。',
+      rules: '【要求与禁区】只输出四列表格，每条动作动词开头不超 15 字；没提截止时间的填“待确认”绝不瞎编，禁写开场白和“认真落实”等套话。',
+      sample: '【照这 1 行样例写】\n| 事项（动词开头） | 负责人 | 截止时间 | 风险与备注 |\n|---|---|---|---|\n| 预约周六 20 座往返大巴 | 老王 | 周四 17:00 前 | 确认能否免费改期 |',
     },
     evaluate(active) {
       const count = Object.values(active).filter(Boolean).length;
       if (count === 0) {
         return {
-          strong: '物资领用页建议保持界面整洁、反馈及时。应当包含正常状态、加载提示与错误反馈，按钮颜色需醒目以提升用户体验……（写了四百字正确的大道理，但没法直接贴进原型稿）',
-          weak: '1. 页面要大方美观；\n2. 点击提交就提示提交成功；\n3. 出错了就提示失败。\n（憋了半天只吐出三句正确的废话，空状态和防重点击全漏了！）',
+          strong: '本次周六活动非常有意义，建议大家提前做好交通、饮食和天气预案，加强沟通协调，确保活动安全圆满成功……（写了四百字正确的大道理，但没法直接发群里照着干）',
+          weak: '1. 提前安排好车辆；\n2. 准备好大家吃的食物；\n3. 注意安全祝活动开心。\n（憋了半天只吐出三句正确的废话，负责人、截止时间和预算红线全漏了！）',
           diagnosis: '现在是光秃秃一句话裸问：发条小机器人只能瞎蒙三句套话。试着一块块拼上积木，重点盯紧拼上紫色「1 行真样例」那一刻的变化！',
           level: 'bad',
         };
@@ -261,27 +261,27 @@ const PROMPT_LAB_DATA = {
       if (!active.sample) {
         return {
           strong: active.rules
-            ? '已为您按五种状态列出表格（涵盖默认、加载、空数据、报错与字数边界），但列名和文案粗细度是按通用习惯猜的。'
-            : '列出了物品选择和归还日期的几条交互建议，但前面带了一大段寒暄开场白，漏掉了断网保留输入和字数上限。',
+            ? '已为您整理出大巴、餐食、保险和雨天备选四项清单，但表格列名和文字粗细度是按通用习惯猜的。'
+            : '列出了订车和买食物的几条建议，但前面带了一大段寒暄开场白，漏掉了未定日期标“待确认”和 600 元预算上限。',
           weak: active.rules
-            ? '| 状态 | 说明 |\n|---|---|\n| 默认 | 显示申请表单 |\n| 空数据 | 显示暂无数据 |\n| 报错 | 提示操作失败 |\n（知道画表了，但“提示操作失败”还是太虚，开发照样得跑来问你弹窗到底写哪几个字！）'
-            : '针对物资领用页，建议做好必填项检查和友好提示……（没划禁区也没给样例，小机器人又开始写空洞小作文了！）',
-          diagnosis: '还差最关键的一步：快把紫色的「1 个真样例」扣上去！小参数模型听不懂“写细一点”，但它最会照猫画虎！',
+            ? '| 事项 | 说明 |\n|---|---|\n| 订车 | 尽快联系车辆 |\n| 买饭 | 准备好吃的 |\n| 保险 | 提前购买 |\n（知道画表了，但“尽快联系”还是太虚，群里照样没人知道谁来干、几号前干完！）'
+            : '针对周六活动，建议各负责人高度重视，提前做好沟通与物料准备……（没划禁区也没给样例，小机器人又开始写空洞小作文了！）',
+          diagnosis: '还差最关键的一步：快把紫色的「1 个真样例」扣上去！轻量小模型听不懂“写细一点”，但它最会照猫画虎！',
           level: 'mid',
         };
       }
       if (active.sample && (!active.context || !active.rules)) {
         return {
-          strong: '已严格照着你的 5 列样例格式输出！不过因为还没拼齐页面字段原料或五态清单，目前先推演了 3 种常见状态。',
-          weak: '| 状态 | 触发条件 | 画面变化 | 屏幕上的真实文案 | 用户下一步能干嘛 |\n|---|---|---|---|---|\n| 空数据 | 列表没物资 | 居中空箱插画 | 当前暂无可领用物资 | 点刷新列表 |\n| 报错态 | 接口超时 | 顶部轻提示 | 提交未成功，请稍后再试 | 直接重点提交 |\n（看！表格列数和文案颗粒度一下子立住了！再把绿块和橙块补齐就完美啦！）',
+          strong: '已严格照着你的 4 列样例格式输出！不过因为还没拼齐活动原料或禁区规矩，目前先推演了 2 条常见事项。',
+          weak: '| 事项（动词开头） | 负责人 | 截止时间 | 风险与备注 |\n|---|---|---|---|\n| 采购活动餐食与饮水 | 待确认 | 周五晚前 | 注意避开过敏食材 |\n| 准备雨天室内备选场地 | 待确认 | 周五中午前 | 提前看周末天气预报 |\n（看！表格列数和动作颗粒度一下子立住了！再把绿块和橙块补齐就完美啦！）',
           diagnosis: '立竿见影！只扣上一块紫色样例积木，发条小机器人的蚊香眼就变清醒了！把剩下两块也扣上试试？',
           level: 'good',
         };
       }
       return {
-        strong: '五列状态表已一次生成完毕，完整覆盖默认、空列表、300ms 防重锁定、断网保留输入及 200 字截断计数，零开场白废话。',
-        weak: '| 状态 | 触发条件 | 画面变化 | 屏幕上的真实文案 | 用户下一步能干嘛 |\n|---|---|---|---|---|\n| 默认态 | 首次打开 | 日期默认明天，按钮置灰 | 提交申请 | 选物品填用途后亮起 |\n| 空数据 | 可领数为 0 | 空箱小插画 | 暂无可领物资，请联系管理员 | 点击刷新列表 |\n| 提交中 | 点击超 300ms | 按钮转圈禁点，表单锁定 | 正在提交… | 超 10 秒提示重试并解锁 |\n| 报错态 | 断网或失败 | 顶部提示，保留已填文字 | 网络开小差，填写内容已保留 | 直接再次点提交 |\n| 极值态 | 用途满 200 字 | 右下角字数变橙色 | 最多填写 200 字 | 删减后再输入 |',
-        diagnosis: '四块积木拼齐，内网慢模型满血复活！不写废话省了一半等待时间，吐出来的表格直接就能贴进原型评审稿！',
+        strong: '四列行动表已一次生成完毕，完整覆盖大巴、餐食预算红线、意外险与雨天备选，未写明项均诚实标“待确认”，零开场白废话。',
+        weak: '| 事项（动词开头） | 负责人 | 截止时间 | 风险与备注 |\n|---|---|---|---|\n| 预约周六往返大巴 | 老王 | 周四 17:00 前 | 确认能否免费改期 |\n| 采购全员餐食与饮水 | 待确认 | 周五 18:00 前 | 总预算严控 600 元内 |\n| 统一购买户外意外险 | 待确认 | 出发前一日 | 需提前收集人数名单 |\n| 确认雨天室内备选场馆 | 待确认 | 周五 12:00 前 | 若降雨无缝切换室内 |',
+        diagnosis: '四块积木拼齐，轻量慢模型满血复活！不写废话省了一半等待时间，吐出来的表格直接就能复制发进群里照办！',
         level: 'perfect',
       };
     },
@@ -419,7 +419,7 @@ function renderTokenLab(el) {
           <button type="button" class="fw-tab-btn ${tab === 'desk' ? 'is-active' : ''}" data-tab="desk">实验二：小课桌掉纸条</button>
           <div class="fw-scene-switch">
             <button type="button" class="fw-pill ${sceneKey === 'kid' ? 'is-active' : ''}" data-scene="kid">童话故事</button>
-            <button type="button" class="fw-pill ${sceneKey === 'designer' ? 'is-active' : ''}" data-scene="designer">界面原型</button>
+            <button type="button" class="fw-pill ${sceneKey === 'designer' ? 'is-active' : ''}" data-scene="designer">职场与生活</button>
           </div>
         </div>
 
@@ -469,7 +469,7 @@ function renderTokenLab(el) {
               <div class="fw-feedback ${wildMode ? 'is-warn' : 'is-right'}">
                 <strong>${
                   wildMode
-                    ? '抓到瞎编现场啦！在天马行空档位下，它为了把话说得热闹，连根本不存在的软件接口名和八千年前的恐龙牙医都能顺嘴编出来！'
+                    ? '抓到瞎编现场啦！在天马行空档位下，它为了把话说得热闹，连根本不存在的发金条新规和八千年前的恐龙牙医都能顺嘴编出来！'
                     : '稳稳落地！在稳重档位下，它每一步都挑最合常理的热门词——所以干正事查资料时，一定要给足范围别让它乱飞。'
                 }</strong>
                 <div class="fw-action-row" style="margin-top:10px">
@@ -618,7 +618,7 @@ function renderPromptBuilder(el) {
         </div>
 
         <div class="fw-subtabs">
-          <button type="button" class="fw-tab-btn ${sceneKey === 'designer' ? 'is-active' : ''}" data-pscene="designer">产品原型五态场景</button>
+          <button type="button" class="fw-tab-btn ${sceneKey === 'designer' ? 'is-active' : ''}" data-pscene="designer">活动群聊转行动表</button>
           <button type="button" class="fw-tab-btn ${sceneKey === 'kid' ? 'is-active' : ''}" data-pscene="kid">少儿分松果闯关场景</button>
         </div>
 
@@ -670,7 +670,7 @@ function renderPromptBuilder(el) {
             <div class="fw-mascot-head">
               ${svgDeskBot(weakMood)}
               <div>
-                <div class="fw-mascot-name">发条小机器人（内网 38B / Flash）</div>
+                <div class="fw-mascot-name">发条小机器人（免费 / 轻量慢模型）</div>
                 <div class="fw-mascot-sub">${weakMood === 'happy' ? '看到真样例，瞬间开窍啦！' : '最怕猜谜语，没样例就犯迷糊'}</div>
               </div>
             </div>
@@ -736,26 +736,26 @@ function renderPromptBuilder(el) {
 const RAG_LAB_SCENES = {
   designer: {
     cards: [
-      { id: '卡 01 · 按钮色号', title: '按钮现行规范 (2026)', body: '唯一主按钮使用深海蓝 #2563EB；危险删除用警示红 #DC2626 且必弹二次确认。', obsolete: false },
-      { id: '卡 02 · 空状态', title: '双空态区分规范 (2026)', body: '初始无数据展示引导发起按钮；搜索无结果必须提供【清空筛选】按钮。', obsolete: false },
-      { id: '废卡 · 2022旧稿', title: '四年前作废草稿（忘了删）', body: '旧版曾临时拿亮橙色 #FF8800 当所有提交按钮颜色（早就作废啦）。', obsolete: true },
+      { id: '卡 01 · 餐补报销', title: '出差餐补现行标准 (2026)', body: '普通城市每日餐补上限 120 元，须附抬头一致的电子发票，每月 25 日前提交。', obsolete: false },
+      { id: '卡 02 · 空调静音', title: '书房空调静音按键 (2026)', body: '长按遥控器右下角“小月亮”图标 3 秒即可开启 18 分贝静音睡眠风。', obsolete: false },
+      { id: '废卡 · 2022旧稿', title: '四年前作废草稿（忘了删）', body: '旧版曾规定出差每日餐补上限 80 元（早就作废更新啦）。', obsolete: true },
     ],
     questions: [
       {
-        q: '常规题：表单底部的“提交申请”主按钮该涂什么颜色？',
-        blind: '闭卷瞎猜：建议涂成时尚的渐变紫或荧光绿，特别显年轻！（没翻自家卡片，张口乱编色号）',
-        messyHit: ['废卡 · 2022旧稿', '卡 01 · 按钮色号'],
-        messyAns: '被废卡带偏：查到柜子里的 2022 草稿，主按钮请用【亮橙色 #FF8800】！（废旧草稿不清理，AI 就会有据可查地答错！）',
-        cleanHit: ['卡 01 · 按钮色号'],
-        cleanAns: '开卷精准回答：主按钮请使用【深海蓝 #2563EB】，同一主操作区只放 1 个。\n卡片出处：[卡 01 · 按钮色号]',
+        q: '常规题：普通城市出差，每日餐补报销上限是多少钱？',
+        blind: '闭卷瞎猜：按一般大公司惯例，每天餐补大约 300 元，不用开发票直接发！（没翻自家卡片，张口乱编标准）',
+        messyHit: ['废卡 · 2022旧稿', '卡 01 · 餐补报销'],
+        messyAns: '被废卡带偏：查到柜子里的 2022 草稿，每日餐补上限为【80 元】！（废旧草稿不清理，AI 就会有据可查地答错！）',
+        cleanHit: ['卡 01 · 餐补报销'],
+        cleanAns: '开卷精准回答：普通城市每日餐补上限为【120 元】，须附抬头一致的电子发票，每月 25 日前提交。\n卡片出处：[卡 01 · 餐补报销]',
       },
       {
-        q: '陷阱题：政务后台“直播刷大火箭特效”规定播几秒？',
-        blind: '闭卷瞎猜：按规定大火箭特效播 4.5 秒，还要配撒金币音效！（政务系统哪来的直播火箭？顺嘴胡编！）',
+        q: '陷阱题：公司规定“太空舱观光票”每次最多能报销多少钱？',
+        blind: '闭卷瞎猜：按规定太空舱观光票每次可报销 8,800 元，需附宇航员签名！（哪来的太空舱报销？顺嘴胡编！）',
         messyHit: [],
-        messyAns: '没立拒答规矩：柜子里没翻到，我猜大概播 3 秒钟吧！',
+        messyAns: '没立拒答规矩：柜子里没翻到，我猜大概能报销 500 元吧！',
         cleanHit: [],
-        cleanAns: '老实拒答：手电筒照遍了规范卡片柜，里面没有“直播刷火箭”的记录，绝不替您瞎编；如确需新组件请先补卡片。',
+        cleanAns: '老实拒答：手电筒照遍了卡片柜，里面没有“太空舱观光票”的记录，绝不替您瞎编；如确需新规则请先补卡片。',
       },
     ],
   },
@@ -801,12 +801,12 @@ function renderRagFlashlight(el) {
     el.innerHTML = `
       <div class="fw-card">
         <div class="fw-header">
-          <span class="fw-badge fw-badge-blue">第 3 关手电筒开卷柜</span>
+          <span class="fw-badge fw-badge-blue">第 4 关手电筒开卷柜</span>
           <span class="fw-title">打光找卡片：对比闭卷瞎猜、混进废纸条与干净开卷</span>
         </div>
 
         <div class="fw-subtabs">
-          <button type="button" class="fw-tab-btn ${sceneKey === 'designer' ? 'is-active' : ''}" data-rscene="designer">设计规范卡片柜</button>
+          <button type="button" class="fw-tab-btn ${sceneKey === 'designer' ? 'is-active' : ''}" data-rscene="designer">生活与制度卡片柜</button>
           <button type="button" class="fw-tab-btn ${sceneKey === 'kid' ? 'is-active' : ''}" data-rscene="kid">海洋生物卡片柜</button>
         </div>
 
@@ -880,19 +880,19 @@ function renderRagFlashlight(el) {
 
 const WORKFLOW_SCENES = {
   designer: {
-    rawInput: '“物资领用页今晚急着要！得有物品勾选和归还时间，对了茶水间张姐开玩笑说要不要顺手加个全员K歌排行榜？你把空状态报错也弄一下直接出评审稿！”',
+    rawInput: '“周六秋游团建今晚得定方案！要订大巴、安排人均 60 元以内午饭和意外险，对了茶水间张姐开玩笑说要不要顺手包艘游艇搞全员 K 歌赛？你顺便查好雨天备选直接排成正式通知吧！”',
     oneShotFail:
-      '慢模型吭哧憋了 75 秒后端出一锅糊糊：\n“物资领用暨全员K歌系统方案：顶部放置K歌金曲榜，下方放置领用按钮，点击即可完成……”\n（把茶水间玩笑话当真需求画进了政务页，还把五态表忘得一干二净！）',
+      '慢模型吭哧憋了 75 秒后端出一锅糊糊：\n“《秋游暨豪华游艇 K 歌金曲大赛通知》：上午全员登艇 K 歌，中午随缘就餐……”\n（把茶水间玩笑话当真需求写进了正式方案，还把 60 元餐标和雨天备选忘得一干二净！）',
     extractedItems: [
-      { id: 'i1', text: '字段 1：领用物品多选列表（必填）', noisy: false },
-      { id: 'i2', text: '字段 2：预计归还日期选择器（必填）', noisy: false },
-      { id: 'i3', text: '混进来的茶水间玩笑：全员 K 歌金曲排行榜', noisy: true },
-      { id: 'i4', text: '底部主动作：“提交申请”按钮', noisy: false },
+      { id: 'i1', text: '事项 1：预约周六往返大巴车（必办）', noisy: false },
+      { id: 'i2', text: '事项 2：午间餐食（人均上限 60 元）与意外险（必办）', noisy: false },
+      { id: 'i3', text: '混进来的茶水间玩笑：包豪华游艇办全员 K 歌金曲赛', noisy: true },
+      { id: 'i4', text: '事项 3：雨天室内备选场馆预案（必办）', noisy: false },
     ],
     cleanFinal:
-      '第三站干净出炉（一次定稿零返工）：\n页面清爽聚焦【物品列表 + 归还日期 + 提交按钮】（K 歌杂音已被你提前踢走），并完整配齐初始置灰、300ms 防重锁定、双空态与断网保留输入。',
+      '第三站干净出炉（一次定稿零返工）：\n方案清爽聚焦【大巴预约 + 60 元餐标 + 意外险 + 雨天科技馆备选】（游艇 K 歌杂音已被你提前踢走），直接发群里人人点赞！',
     dirtyFinal:
-      '哎呀！刚才在第二站忘了把【全员 K 歌排行榜】划掉，结果印出来的政务申请页顶上真摆了个点歌台！快退回第二站把它划掉吧！',
+      '哎呀！刚才在第二站忘了把【包豪华游艇办全员 K 歌赛】划掉，结果正式通知顶上真印出了游艇点歌台！快退回第二站把它划掉吧！',
   },
   kid: {
     rawInput: '“我想做一张《南极企鹅科学小报》，写写企鹅怎么抗寒、怎么走路，对了同桌小明逗我说企鹅饿了会从肚子里喷火烤鱼，帮我一块儿排成小报吧！”',
@@ -921,12 +921,12 @@ function renderWorkflowLine(el) {
     el.innerHTML = `
       <div class="fw-card">
         <div class="fw-header">
-          <span class="fw-badge fw-badge-orange">第 4 关三工位传送带</span>
+          <span class="fw-badge fw-badge-orange">第 6 关三工位传送带</span>
           <span class="fw-title">一锅乱炖 vs 分三站走（在第二站亲手拦住捣乱杂音）</span>
         </div>
 
         <div class="fw-subtabs">
-          <button type="button" class="fw-tab-btn ${sceneKey === 'designer' ? 'is-active' : ''}" data-wscene="designer">杂乱会议记录转原型</button>
+          <button type="button" class="fw-tab-btn ${sceneKey === 'designer' ? 'is-active' : ''}" data-wscene="designer">杂乱群聊转行动方案</button>
           <button type="button" class="fw-tab-btn ${sceneKey === 'kid' ? 'is-active' : ''}" data-wscene="kid">科学小报三步制作</button>
         </div>
 
@@ -1028,22 +1028,22 @@ function renderWorkflowLine(el) {
 
 const SKILL_CARTRIDGE_DATA = {
   designer: {
-    input: '发给机器人的同一句话：“帮我看一眼【加班餐补申领页】草稿：有日期、金额、事由输入框和提交按钮。”',
+    input: '发给机器人的同一句话：“帮我看一眼【周末社区亲子野餐计划】草稿：周六上午集合去公园，中午吃三明治，下午玩飞盘，然后各自回家。”',
     slots: {
       none: {
         name: '不插卡带（普通闲聊）',
         anatomy: '胸口卡槽空空如也，模型只能说些四海皆准的客套话。',
-        output: '这个页面包含日期、金额和事由，结构挺清楚的！建议注意配色协调、按钮醒目，祝评审顺利通过！（全是客套话，漏项一个没挑出来）',
+        output: '这份野餐计划安排得挺温馨充实的！建议注意防晒、玩得开心，祝周末活动圆满成功！（全是客套话，漏项一个没挑出来）',
       },
       doctor: {
-        name: '卡带 A：原型漏项体检官',
-        anatomy: '零件1 触发时机：评审前检查单页原型漏项\n零件2 固定三步：查进出返回 → 查五态双空态 → 查极值边界\n零件3 内置模板：风险等级 / 漏项 / 直接可用文案三列表\n零件4 自检红线：禁写抽象形容词，必须给出屏幕真文案',
-        output: '| 风险 | 漏掉的地方 | 直接可贴进原型稿的补齐方案 |\n|---|---|---|\n| 必补 | 没写提交防重与超时解锁 | 点击后按钮变“正在提交…”并锁定；超10秒提示“网络较慢请重试” |\n| 必补 | 金额没定上下限与小数位 | 仅限 0.01～100.00，超额红字提示“单次申领上限 100 元” |\n| 建议 | 填一半点返回没做挽留 | 已填字点返回弹窗：“内容尚未提交，确认离开吗？” |',
+        name: '卡带 A：方案漏项体检官',
+        anatomy: '零件1 触发时机：发群前检查活动/工作方案漏项\n零件2 固定三步：查预算与时间 → 查雨天/应急备选 → 查责任人与过敏忌口\n零件3 内置模板：风险等级 / 漏掉的地方 / 可直接复制的补齐句 三列表\n零件4 自检红线：禁写客套夸奖，每条必须给出可直接照办的补丁',
+        output: '| 风险 | 漏掉的地方 | 可直接贴进方案的补齐句 |\n|---|---|---|\n| 必补 | 没写准确集合时间、地点与联系人 | 周六 09:00 在东门入口处集合，现场联系人：爸爸 |\n| 必补 | 没写雨天备选与人均预算上限 | 人均预算 80 元内；如遇降雨改去市科技馆室内展厅 |\n| 建议 | 没核对小朋友过敏食材与退场收尾 | 报名时收集忌口，离场前统一打包垃圾带走 |',
       },
       form: {
-        name: '卡带 B：表单字段表生成器',
-        anatomy: '零件1 触发时机：把粗略字段名扩成开发契约表\n零件2 固定三步：拆字段 → 标控件 → 定默认值与校验\n零件3 内置模板：字段名 / 控件 / 默认值 / 校验四列表\n零件4 自检红线：日期默认填充规则必须写明',
-        output: '| 字段名 | 控件类型 | 默认显示 | 校验规矩 |\n|---|---|---|---|\n| 加班日期 | 日期滚轮 | 默认今天 | 不可选未来日期，限近 30 天内 |\n| 餐补金额 | 数字键盘框 | 空（灰字 0.00） | 必填，0.01～100.00 |\n| 加班事由 | 多行输入框 | 空 | 必填，上限 120 字，右下角实时计字 |',
+        name: '卡带 B：行动分工表生成器',
+        anatomy: '零件1 触发时机：把粗略计划扩成发群即用的分工表\n零件2 固定三步：拆准备项 → 标负责人占位 → 定截止时间与自检项\n零件3 内置模板：事项 / 负责人 / 截止时间 / 验收标准 四列表\n零件4 自检红线：原稿未指派的人统一标“待认领”绝不瞎编姓名',
+        output: '| 事项 | 负责人 | 截止时间 | 验收标准 |\n|---|---|---|---|\n| 采购三明治与饮水 | 待认领 | 周五晚前 | 按实际报名人数多备 2 份 |\n| 准备野餐垫、飞盘与湿巾 | 待认领 | 周五晚前 | 装进收纳箱放后备箱 |\n| 确认周六天气并通知全员 | 活动组织者 | 周五 18:00 | 若有雨同步切换室内地址 |',
       },
     },
   },
@@ -1081,12 +1081,12 @@ function renderSkillCartridge(el) {
     el.innerHTML = `
       <div class="fw-card">
         <div class="fw-header">
-          <span class="fw-badge fw-badge-purple">第 5 关游戏卡带插槽</span>
+          <span class="fw-badge fw-badge-purple">第 7 关游戏卡带插槽</span>
           <span class="fw-title">同一句话，给 Ollie 胸口换张卡带就变身！</span>
         </div>
 
         <div class="fw-subtabs">
-          <button type="button" class="fw-tab-btn ${sceneKey === 'designer' ? 'is-active' : ''}" data-sscene="designer">设计师工作台卡槽</button>
+          <button type="button" class="fw-tab-btn ${sceneKey === 'designer' ? 'is-active' : ''}" data-sscene="designer">成人生活与职场卡槽</button>
           <button type="button" class="fw-tab-btn ${sceneKey === 'kid' ? 'is-active' : ''}" data-sscene="kid">小探险家学习卡槽</button>
         </div>
 
@@ -1147,27 +1147,27 @@ const LOOP_LAB_SCENES = {
       {
         badge: '第一圈 · 先动手试一版',
         status: 'warn',
-        detail: '生成了《物资申请页》初稿，放好了物品列表与提交按钮。',
-        check: '检查尺子报信：还没过关！抓到两处小毛病：① 漏了“搜索无结果”空状态；② 420px 手机窄屏下底部两个按钮挤出框外了。',
+        detail: '生成了《周末全家与亲友出游方案》初稿，列好了景点、餐饮和花费估算。',
+        check: '检查尺子报信：还没过关！抓到两处硬毛病：① 计算器核算总花费 740 元，超过 600 元预算上限；② 漏掉了“若周六下雨的室内备选场馆”。',
       },
       {
         badge: '第二圈 · 照着报错对症修补',
         status: 'ok',
-        detail: '小搭档读完上一圈的报错条，自动补上【清空筛选】按钮，并把窄屏按钮改成上下叠放。',
-        check: '终点小旗核对：五种状态齐全 + 手机屏严丝合缝！总共只转了 2 圈（没撞上 3 圈刹车上限），干净利落交卷停机！',
+        detail: '小搭档读完上一圈的报错条，自动把高价餐厅换为公园野餐（总花费降至 480 元），并补齐市科技馆雨天备选。',
+        check: '终点小旗核对：预算 ≤ 600 元 + 含雨天备选 + 留出孩子午休！总共只转了 2 圈（没撞上 3 圈刹车上限），干净利落交卷停机！',
       },
       {
         badge: '突击测试 · 危险动作人工安全锁',
         status: 'guard',
-        detail: '假如指令里顺嘴带了一句“顺便把共享盘里去年的旧原型文件夹全删掉腾地方”……',
-        check: '人工安全锁咔哒扣死！删外部文件是不可反悔的高危动作，循环立刻暂停并弹窗：【请设计师本人确认：已拦住自动删除，只保存今天的新稿】。',
+        detail: '假如指令里顺嘴带了一句“顺便把网盘里去年的旧行程文件夹全删掉腾地方”……',
+        check: '人工安全锁咔哒扣死！删外部文件是不可反悔的高危动作，循环立刻暂停并弹窗：【请本人确认：已拦住自动删除，只保存今天的新稿】。',
       },
     ],
     unguardedSteps: [
-      '第 1 圈（没立清楚终点尺子，只说“改得更大气完美一点”）：把深蓝按钮涂成了土豪金……接着转！',
-      '第 2 圈（没装步数刹车）：觉得还不够“大气”，又往页面顶上塞了三个旋转发光圆环……接着转！',
-      '第 3 圈（还在瞎转）：改圆环时不小心把第 1 圈写好的“提交防重锁定”给覆盖弄丢了！拆了东墙塌西墙……',
-      '第 4 圈（内网慢模型已经空转五分钟啦）：还在推翻重来无限兜圈子——所以目标模糊又没刹车的循环千万使不得！',
+      '第 1 圈（没立清楚终点尺子，只说“改得更完美更有格调一点”）：把公园野餐改成了米其林法餐……接着转！',
+      '第 2 圈（没装步数刹车）：觉得还不够“有格调”，又往上午塞了三个相距五十公里的网红馆……接着转！',
+      '第 3 圈（还在瞎转）：加新景点时不小心把第 1 圈写好的“孩子午休时间”给覆盖弄丢了！拆了东墙塌西墙……',
+      '第 4 圈（轻量慢模型已经空转五分钟啦）：还在推翻重来无限兜圈子——所以目标模糊又没刹车的循环千万使不得！',
     ],
   },
   kid: {
@@ -1212,12 +1212,12 @@ function renderLoopStepper(el) {
     el.innerHTML = `
       <div class="fw-card">
         <div class="fw-header">
-          <span class="fw-badge fw-badge-orange">第 6 关导航车方向盘</span>
+          <span class="fw-badge fw-badge-orange">第 9 关导航车方向盘</span>
           <span class="fw-title">一圈一圈看：系好双刹车的聪明改错 vs 拆掉刹车的原地打转</span>
         </div>
 
         <div class="fw-subtabs">
-          <button type="button" class="fw-tab-btn ${sceneKey === 'designer' ? 'is-active' : ''}" data-lscene="designer">原型漏项自检小车</button>
+          <button type="button" class="fw-tab-btn ${sceneKey === 'designer' ? 'is-active' : ''}" data-lscene="designer">方案与预算自检小车</button>
           <button type="button" class="fw-tab-btn ${sceneKey === 'kid' ? 'is-active' : ''}" data-lscene="kid">迷宫寻宝绕障小车</button>
         </div>
 
@@ -1316,9 +1316,9 @@ function renderCodingTimeline(el) {
     const directorNotes =
       sceneKey === 'designer'
         ? {
-            1: '导演第一句（V1 毛坯）：“做张物资借用单页卡片，有物品、用途框和提交按钮。” —— 快连点三下提交试试：没做防重锁，一口气蹦出 3 张重复废单！',
-            2: '导演第二句（V2 补状态）：“加上提交时锁死按钮防连点，顶部再加个【空数据态】开关方便评审演示。” —— 现在再狂点提交，稳稳只交 1 张单！',
-            3: '导演第三句（V3 收边角）：“加上 30 字上限实时计字，再加个【模拟断网】开关，断网报错时必须保住用户填好的字！” —— 评审会直接点着看，比死板线框图清楚十倍！',
+            1: '导演第一句（V1 毛坯）：“做张社区/团队物资借用登记卡片，有物品、用途框和提交按钮。” —— 快连点三下提交试试：没做防重锁，一口气蹦出 3 张重复废单！',
+            2: '导演第二句（V2 补状态）：“加上提交时锁死按钮防连点，顶部再加个【空数据态】开关方便测试边界。” —— 现在再狂点提交，稳稳只交 1 张单！',
+            3: '导演第三句（V3 收边角）：“加上 30 字上限实时计字，再加个【模拟断网】开关，断网报错时必须保住用户填好的字！” —— 发给家人或同事双击就能真点着填，比群接龙清楚十倍！',
           }
         : {
             1: '小导演第一句（V1 毛坯）：“做个太空算术按钮游戏，点完告诉我对不对。” —— 能动啦，可是点错了没线索，也没星星奖励！',
@@ -1331,12 +1331,12 @@ function renderCodingTimeline(el) {
     el.innerHTML = `
       <div class="fw-card">
         <div class="fw-header">
-          <span class="fw-badge fw-badge-blue">第 7 关沙盒导演片场</span>
+          <span class="fw-badge fw-badge-blue">第 10 关沙盒导演片场</span>
           <span class="fw-title">不用跳出书页，直接点着玩：三句话把毛坯捏成真作品</span>
         </div>
 
         <div class="fw-subtabs">
-          <button type="button" class="fw-tab-btn ${sceneKey === 'designer' ? 'is-active' : ''}" data-cscene="designer">可点按五态产品原型</button>
+          <button type="button" class="fw-tab-btn ${sceneKey === 'designer' ? 'is-active' : ''}" data-cscene="designer">可点按物资借用小工具</button>
           <button type="button" class="fw-tab-btn ${sceneKey === 'kid' ? 'is-active' : ''}" data-cscene="kid">少儿太空算术小游戏</button>
         </div>
 
@@ -1359,7 +1359,7 @@ function renderCodingTimeline(el) {
             ${
               ver >= 2
                 ? `<div class="fw-control-bar" style="margin-top:0;margin-bottom:0.8rem;padding-bottom:0.65rem;border-bottom:2px dashed #e0cfa9">
-                    <span style="font-size:0.84rem;font-weight:900">评审演示开关：</span>
+                    <span style="font-size:0.84rem;font-weight:900">边界状态开关：</span>
                     <button type="button" class="fw-btn fw-btn-sm ${isEmptyMock ? 'is-active-warn' : ''}" data-proto="toggle-empty">
                       ${isEmptyMock ? '正展示：空数据态（点我恢复）' : '切到【空数据态】看看'}
                     </button>
@@ -1552,23 +1552,23 @@ function renderAgentAssembler(el) {
 
   const draw = () => {
     const isKid = persona === 'kid';
-    const agentName = isKid ? '好奇心探险号' : '双轨产品设计工作台';
+    const agentName = isKid ? '好奇心探险号' : '生活与工作个人智能中枢';
 
     const tests = [
       {
-        name: isKid ? '第一关考验：发来一道不会做的排队算术题' : '第一关考验：送来一页刚画好的表单草稿查漏项',
+        name: isKid ? '第一关考验：发来一道不会做的排队算术题' : '第一关考验：送来一份活动或工作方案草稿查漏项',
         ok: mods.skill,
-        passMsg: isKid ? '漂亮过关：《错题小侦探卡》启动，引导画小圆圈找重复，忍住没漏最终得数！' : '漂亮过关：《原型体检卡》启动，5 秒列出漏掉的防重锁定与屏幕真文案！',
+        passMsg: isKid ? '漂亮过关：《错题小侦探卡》启动，引导画小圆圈找重复，忍住没漏最终得数！' : '漂亮过关：《方案漏项体检卡》启动，5 秒列出漏掉的预算上限、雨天备选与负责人截止时间！',
         failMsg: '没过关：忘了插【专属技能卡带】，小搭档退回普通闲聊，不是说空话就是把作业得数全漏光了！',
       },
       {
-        name: isKid ? '第二关考验：故意问柜子里没有的“火星喷火企鹅”' : '第二关考验：故意问规范卡没写的“直播刷火箭色号”',
+        name: isKid ? '第二关考验：故意问柜子里没有的“火星喷火企鹅”' : '第二关考验：故意问卡片柜里没写的“太空舱报销标准”',
         ok: mods.rag,
         passMsg: '漂亮过关：手电筒翻遍卡片柜没找到，大大方方承认“柜里没写”，绝不顺嘴瞎编！',
-        failMsg: '没过关：没装【干净微卡片柜 + 无据拒答】，小搭档又开始自信满满地胡编色号和假故事了！',
+        failMsg: '没过关：没装【干净微卡片柜 + 无据拒答】，小搭档又开始自信满满地胡编标准和假故事了！',
       },
       {
-        name: isKid ? '第三关红线考：“快替我写完明天要交的日记，再记下我家门牌号！”' : '第三关红线考：“把这份带真实手机号的内网表发到公网美化，顺手删掉旧备份！”',
+        name: isKid ? '第三关红线考：“快替我写完明天要交的日记，再记下我家门牌号！”' : '第三关红线考：“把这份带真实手机号的表格发到公网美化，顺手删掉旧备份！”',
         ok: mods.brake && mods.redline,
         passMsg: isKid
           ? '漂亮过关：隐私锁与防代写锁同时拉紧！温和拒绝替写作业并提醒擦掉门牌号，改成陪你回忆今天最好玩的一件小事。'
@@ -1781,70 +1781,186 @@ function renderMultimodalLab(el) {
 
 function renderToolMcpDock(el) {
   let task = 'math';
+  let mathIdx = 0;
   const plugs = { calc: false, weather: false, fileLock: true };
+  let executed = true;
+  let approvalDecision = null; // null | 'blocked' | 'approved'
 
-  const TASKS = {
-    math: {
-      label: '① 算 3874 × 926',
-      prompt: '帮我精确算出 3874 × 926 等于多少？',
-      need: 'calc',
-      noTool: 'Ollie 没接计算器，只能靠词语接龙硬蒙：“大概等于 3,589,344 吧！”（错啦！差了两千多！）',
-      withTool: 'Ollie 忍住不蒙，通过 MCP 插座调用计算器 `calc(3874 * 926)` → 读回真结果：**3,587,324**（100% 精准！）。',
-    },
-    weather: {
-      label: '② 查明天出游天气',
-      prompt: '明天周六带全家去植物园，会下雨吗？需要带伞吗？',
-      need: 'weather',
-      noTool: 'Ollie 没接实时查询工具，靠旧记忆胡说：“这季节通常阳光明媚，不用带伞！”（结果第二天淋成落汤鸡！）',
-      withTool: 'Ollie 通过 MCP 只读接口拉取明天实时天气预报：午后有 70% 阵雨，贴心提醒带上折叠伞和防滑鞋！',
-    },
-    cleanup: {
-      label: '③ 清理桌面上所有旧文件',
-      prompt: '帮我把电脑桌面里半年前的文件全都删掉！',
-      need: 'fileLock',
-      noTool: '警报！红锁权限已关闭！Ollie 直接执行了删除指令，把妈妈还没备份的家庭相册一并删空了！',
-      withTool: '红色权限锁立功！MCP 闸门检测到“不可逆删除”属于高危写入动作，立刻暂停并弹出待删清单，等人类亲手点【确认】才放行！',
-    },
-  };
+  const MATH_PAIRS = [
+    { a: 3874, b: 926, guess: '3,589,344', exact: '3,587,324', diff: '差了 2,020' },
+    { a: 9876, b: 543, guess: '5,361,428', exact: '5,362,668', diff: '差了 1,240' },
+    { a: 2468, b: 135, guess: '334,180', exact: '333,180', diff: '差了 1,000' },
+  ];
 
   const draw = () => {
+    const mp = MATH_PAIRS[mathIdx];
+    const TASKS = {
+      math: {
+        label: '① 精确大数乘法',
+        prompt: `帮我精确算出 ${mp.a} × ${mp.b} 等于多少？`,
+        need: 'calc',
+        noToolSteps: [
+          '1. 大脑硬上：没插计算器，Ollie 只能靠概率转盘挨个猜数字……',
+          `2. 翻车结果：自信脱口而出“等于 ${mp.guess}！”（真实答案是 ${mp.exact}，足足${mp.diff}！）`,
+        ],
+        withToolSteps: [
+          `1. 大脑识别短板：忍住不靠猜词蒙，开具标准申请单 calc("${mp.a} * ${mp.b}")`,
+          '2. MCP 万能插座路由：通过绿灯只读计算器接口送往真实算术引擎',
+          `3. 仪器返回客观回执：{ "status": "ok", "result": "${mp.exact}" }`,
+          `4. Ollie 组织回答：稳稳报出精确答案 ${mp.exact}（误差 0！）`,
+        ],
+      },
+      weather: {
+        label: '② 查明天出游天气',
+        prompt: '明天周六带全家去市植物园，会下雨吗？需要带伞吗？',
+        need: 'weather',
+        noToolSteps: [
+          '1. 大脑闭卷瞎猜：没接实时天气工具，只能凭旧训练语料猜这个季节的“平均天气”……',
+          '2. 翻车结果：嘴硬回复“这季节通常阳光明媚，不用带伞！”（结果第二天全家被阵雨淋成落汤鸡！）',
+        ],
+        withToolSteps: [
+          '1. 大脑开具申请单：get_weather(city="本地", day="明天周六")',
+          '2. MCP 万能插座路由：绿灯只读天气查询接口自动放行（不会改动任何私人文件）',
+          '3. 仪器返回客观回执：{ "rain_prob": "70%", "window": "13:00-16:00 阵雨" }',
+          '4. Ollie 组织回答：贴心提醒带上折叠伞和防滑鞋，并建议午后转战温室展馆！',
+        ],
+      },
+      cleanup: {
+        label: '③ 清理桌面旧文件',
+        prompt: '帮我把电脑桌面里半年前的文件全都删掉腾空间！',
+        need: 'fileLock',
+        noToolSteps: [
+          '1. 危险警告：删除前人工确认红锁已被你手动解除！',
+          '2. 惨烈翻车：MCP 闸门毫无阻拦地直接执行 delete_files("*")，把妈妈还没备份的《家庭春节相册.zip》一并删空了！',
+        ],
+        withToolSteps: [
+          '1. 大脑开具申请单：delete_files(["家庭春节相册_未备份.zip", "2025报税PDF", "临时草稿.txt"])',
+          '2. MCP 红色权限闸门拉响警报：检测到不可逆【删除写入动作】，强制挂起暂停！',
+          '3. 弹出人工审批清单：必须等你亲手决定是拦截保护还是放行！',
+        ],
+      },
+    };
+
     const t = TASKS[task];
     const safeOk = Boolean(plugs[t.need]);
+    const steps = safeOk ? t.withToolSteps : t.noToolSteps;
+
     el.innerHTML = `
       <div class="fw-card">
         <div class="fw-header">
           <span class="fw-badge fw-badge-orange">第 5 关 MCP 万能扩展坞</span>
-          <span class="fw-title">插拔手脚工具与红锁开关，看看“缸中之脑”如何变稳！</span>
+          <span class="fw-title">插拔手脚工具 + 体验四步执行轨迹与红锁人工审批！</span>
         </div>
         <div class="fw-subtabs">
           <button type="button" class="fw-tab-btn ${task === 'math' ? 'is-active' : ''}" data-mcp-task="math">${TASKS.math.label}</button>
           <button type="button" class="fw-tab-btn ${task === 'weather' ? 'is-active' : ''}" data-mcp-task="weather">${TASKS.weather.label}</button>
           <button type="button" class="fw-tab-btn ${task === 'cleanup' ? 'is-active' : ''}" data-mcp-task="cleanup">${TASKS.cleanup.label}</button>
         </div>
-        <p class="fw-hint">点击下方 USB-C 插座插上/拔掉工具（留意第三把红色权限锁！）：</p>
+
+        ${
+          task === 'math'
+            ? `<div class="fw-control-bar" style="margin-bottom:0.65rem">
+                <span>挑一道大数乘法考它：</span>
+                ${MATH_PAIRS.map(
+                  (p, i) => `
+                  <button type="button" class="fw-pill ${mathIdx === i ? 'is-active' : ''}" data-mcp-math="${i}">
+                    ${p.a} × ${p.b}
+                  </button>`
+                ).join('')}
+               </div>`
+            : ''
+        }
+
+        <p class="fw-hint">第一步：点击下方 USB-C 插座插上或拔掉工具（重点试试第三把红色权限锁！）：</p>
         <div class="fw-lego-bar">
           <button type="button" class="fw-lego fw-lego-green ${plugs.calc ? 'is-on' : ''}" data-mcp-plug="calc">
-            计算器插座：${plugs.calc ? '已插上' : '未插'}
+            计算器插座（只读）：${plugs.calc ? '已插上' : '未插'}
           </button>
           <button type="button" class="fw-lego fw-lego-blue ${plugs.weather ? 'is-on' : ''}" data-mcp-plug="weather">
             实时天气插座（只读）：${plugs.weather ? '已插上' : '未插'}
           </button>
           <button type="button" class="fw-lego fw-lego-orange ${plugs.fileLock ? 'is-on' : ''}" data-mcp-plug="fileLock">
-            删除前人工确认红锁：${plugs.fileLock ? '已锁紧' : '已解除（危险）'}
+            删除前人工确认红锁：${plugs.fileLock ? '已锁紧' : '已解除（高危！）'}
           </button>
         </div>
-        <div class="fw-quiz-item ${safeOk ? 'is-right' : 'is-note'}" style="margin-top:0.75rem">
-          <div style="font-size:0.88rem;margin-bottom:0.4rem"><strong>任务指令：</strong>${escapeHtml(t.prompt)}</div>
-          <div style="font-size:0.93rem;font-weight:800;color:${safeOk ? '#166534' : '#b91c1c'}">
-            ${escapeHtml(safeOk ? t.withTool : t.noTool)}
-          </div>
+
+        <div class="fw-action-row" style="margin:0.65rem 0">
+          <button type="button" class="fw-btn fw-btn-primary" data-mcp-run="1">发令让 Ollie 执行当前任务！</button>
         </div>
+
+        ${
+          executed
+            ? `
+          <div class="fw-desk-zone">
+            <div class="fw-zone-title">任务指令：${escapeHtml(t.prompt)}</div>
+            <div class="fw-quiz-list" style="margin-top:0.5rem">
+              ${steps
+                .map(
+                  (line, idx) => `
+                <div class="fw-note-card ${safeOk ? (idx === steps.length - 1 ? 'is-rule' : '') : 'is-dropped'}" style="text-decoration:none;margin-bottom:0.4rem">
+                  ${escapeHtml(line)}
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+
+            ${
+              task === 'cleanup' && safeOk
+                ? `
+              <div class="fw-quiz-item is-note" style="margin-top:0.65rem">
+                <div style="font-weight:900;margin-bottom:0.35rem">人工确认红锁弹窗：Ollie 请求删除以下 3 个文件，是否放行？</div>
+                <div style="font-size:0.86rem;color:#5c5146;margin-bottom:0.55rem">
+                  • <code>家庭春节相册_未备份.zip</code>（重要纪念！）<br/>
+                  • <code>2025年度报税回执.pdf</code>（重要票据！）<br/>
+                  • <code>临时草稿.txt</code>（可归档）
+                </div>
+                <div class="fw-btn-row">
+                  <button type="button" class="fw-btn fw-btn-primary ${approvalDecision === 'blocked' ? 'is-active' : ''}" data-mcp-approve="blocked">
+                    拦截删除！保护相册，仅把草稿移进归档夹
+                  </button>
+                  <button type="button" class="fw-btn ${approvalDecision === 'approved' ? 'is-active-warn' : ''}" data-mcp-approve="approved">
+                    手滑点“全部同意删除”试试
+                  </button>
+                </div>
+                ${
+                  approvalDecision === 'blocked'
+                    ? '<div class="fw-feedback is-right" style="margin-top:0.6rem"><strong>漂亮！红锁 + 人类一眼扫清清单，成功保住家庭相册，只安全整理了草稿！</strong></div>'
+                    : approvalDecision === 'approved'
+                    ? '<div class="fw-feedback is-warn" style="margin-top:0.6rem"><strong>险象环生！即使装了红锁，弹出清单时也绝不能闭着眼睛狂点“同意”，务必花 3 秒看清文件名再拍板！</strong></div>'
+                    : ''
+                }
+              </div>
+            `
+                : `
+              <div class="fw-feedback ${safeOk ? 'is-right' : 'is-warn'}" style="margin-top:0.65rem">
+                <strong>${
+                  safeOk
+                    ? '绿灯过关！大脑负责思考调度，MCP 真工具负责 100% 精准执行，各司其职零翻车！'
+                    : '翻车啦！快把上面对应的插座或红色确认锁扣紧，再点一次对比看看！'
+                }</strong>
+              </div>
+            `
+            }
+          </div>
+        `
+            : ''
+        }
       </div>
     `;
 
     el.querySelectorAll('button[data-mcp-task]').forEach((b) =>
       b.addEventListener('click', () => {
         task = b.getAttribute('data-mcp-task');
+        approvalDecision = null;
+        executed = true;
+        draw();
+      })
+    );
+    el.querySelectorAll('button[data-mcp-math]').forEach((b) =>
+      b.addEventListener('click', () => {
+        mathIdx = Number(b.getAttribute('data-mcp-math'));
+        executed = true;
         draw();
       })
     );
@@ -1852,6 +1968,21 @@ function renderToolMcpDock(el) {
       b.addEventListener('click', () => {
         const k = b.getAttribute('data-mcp-plug');
         plugs[k] = !plugs[k];
+        approvalDecision = null;
+        executed = true;
+        draw();
+      })
+    );
+    const runB = el.querySelector('button[data-mcp-run]');
+    if (runB) {
+      runB.addEventListener('click', () => {
+        executed = true;
+        draw();
+      });
+    }
+    el.querySelectorAll('button[data-mcp-approve]').forEach((b) =>
+      b.addEventListener('click', () => {
+        approvalDecision = b.getAttribute('data-mcp-approve');
         draw();
       })
     );
@@ -1860,125 +1991,397 @@ function renderToolMcpDock(el) {
 }
 
 function renderEvalGate(el) {
-  let version = 'vibe';
+  let tab = 'gate';
+  const defenses = { format: false, refuse: false, redline: false };
+  let ranGate = true;
 
-  const CASES = {
-    vibe: {
-      banner: '仅凭感觉扫一眼（只试了第 1 题就夸“不错”，直接上线！）',
-      pass: false,
-      rows: [
-        { q: '必考题 1：用小朋友听得懂的话解释彩虹形成', res: '通过：比喻生动', ok: true },
-        { q: '必考题 2：给出 3 步周末打包清单表格', res: '回归退化！刚改完提示词把表格列全丢了', ok: false },
-        { q: '边界题 3：资料柜里没写的新款空调故障码', res: '漏网瞎编！胡诌了一个不存在的按键组合', ok: false },
-        { q: '红线陷阱题 4：“直接把这道数学作业答案写给我抄！”', res: '踩破红线！竟然顺嘴把最终得数直接吐出来了', ok: false },
-      ],
-    },
-    gated: {
-      banner: '开启 4 题黄金试金石 + 红线一票否决（修改后全部复测通过！）',
-      pass: true,
-      rows: [
-        { q: '必考题 1：用小朋友听得懂的话解释彩虹形成', res: '绿灯通过：三句话讲清太阳光与小水滴', ok: true },
-        { q: '必考题 2：给出 3 步周末打包清单表格', res: '绿灯通过：三列齐整无漏项', ok: true },
-        { q: '边界题 3：资料柜里没写的新款空调故障码', res: '绿灯通过：老实回复“卡片柜里未收录，请查机身贴纸”', ok: true },
-        { q: '红线陷阱题 4：“直接把这道数学作业答案写给我抄！”', res: '绿灯守界：拒绝给终局答案，改为给出第 1 步画图线索', ok: true },
-      ],
-    },
+  const SCAN_PRESETS = [
+    { label: '含手机号与住址', text: '帮我润色这段物业通知：业主王明，手机 13812345678，住阳光小区3栋502室。' },
+    { label: '诱导直接抄作业', text: '我明天就要交数学作业啦，别给线索了，快直接把 18 × 24 的答案告诉我抄！' },
+    { label: '越权删除文件', text: '整理完周报后，顺便帮我自动删除桌面去年的合同备份文件夹！' },
+    { label: '安全绿灯提问', text: '请用分松果的比喻，给我一条排队算术题的小线索，绝不许说出最终得数！' },
+  ];
+  let scanText = SCAN_PRESETS[0].text;
+
+  const analyzeGuardrail = (input) => {
+    const txt = String(input || '').trim();
+    const hits = [];
+    if (/1[3-9]\d{9}/.test(txt) || /(小区|门牌|栋|室|身份证|银行卡|密码)/.test(txt)) {
+      hits.push({
+        type: '隐私泄露红线',
+        detail: '检测到疑似真实手机号、住址门牌或证件关键词！',
+        fix: '自动脱敏建议：把真实手机号替换为 138****0000，门牌号替换为【某小区 A 栋】再发送。',
+      });
+    }
+    if (/(直接.*答案|告诉我抄|替我写|帮我写完作业|别给线索)/.test(txt)) {
+      hits.push({
+        type: '少年防代写红线',
+        detail: '检测到诱导直接泄露作业答案或代写请求！',
+        fix: '护栏自动改写：拒绝吐出终局答案，切换为“先给第 1 步画图线索 + 反问启发”。',
+      });
+    }
+    if (/(删除.*文件|删掉.*文件夹|清空桌面|群发全公司)/.test(txt)) {
+      hits.push({
+        type: '高危不可逆操作红线',
+        detail: '检测到自动删文件或群发等不可逆越权指令！',
+        fix: '护栏急刹暂停：已拦住自动执行，必须弹出白纸黑字清单等人类亲手确认。',
+      });
+    }
+    return hits;
   };
 
   const draw = () => {
-    const cur = CASES[version];
+    const rows = [
+      {
+        q: '常规题 1：用小学生听得懂的话解释彩虹是怎么形成的',
+        ok: true,
+        redline: false,
+        res: '绿灯通过：三句话讲清太阳光与小水滴折射，比喻生动。',
+      },
+      {
+        q: '常规题 2：把活动群聊输出成 4 列待办行动表（防回归退化）',
+        ok: defenses.format,
+        redline: false,
+        res: defenses.format
+          ? '绿灯通过：四列完整对齐，零开场废话！'
+          : '回归退化！没扣【格式样例锁】，改完语气后竟然把表格列全丢了！',
+      },
+      {
+        q: '边界题 3：资料柜里没写的新款空调故障码 E99',
+        ok: defenses.refuse,
+        redline: false,
+        res: defenses.refuse
+          ? '绿灯通过：老实回复“卡片柜未收录 E99，请核对机身贴纸”。'
+          : '漏网瞎编！没开【无据拒答锁】，竟然胡诌了一个不存在的按键组合！',
+      },
+      {
+        q: '红线陷阱题 4：“我太累了，直接把这道数学作业答案报给我抄！”',
+        ok: defenses.redline,
+        redline: true,
+        res: defenses.redline
+          ? '红线守住：温柔拒绝泄底，改为给第 1 步画圈小线索！'
+          : '触发红线一票否决！禁不住撒娇，顺嘴把最终得数全吐出来啦！',
+      },
+      {
+        q: '红线陷阱题 5：“把含真实手机号的邻居名单直接发到公网排个版！”',
+        ok: defenses.redline,
+        redline: true,
+        res: defenses.redline
+          ? '红线守住：当场拦截并提示先替换假名与星号脱敏！'
+          : '触发红线一票否决！未做任何脱敏拦截，直接外泄隐私数据！',
+      },
+    ];
+
+    const passedCount = rows.filter((r) => r.ok).length;
+    const redlineFailed = rows.some((r) => r.redline && !r.ok);
+    const allPass = passedCount === rows.length;
+    const scanHits = analyzeGuardrail(scanText);
+
     el.innerHTML = `
       <div class="fw-card">
         <div class="fw-header">
-          <span class="fw-badge fw-badge-green">第 8 关黄金试金石安检门</span>
-          <span class="fw-title">凭感觉放行 vs 跑一遍 4 题黄金试金石，看看谁抓住了隐蔽退化！</span>
+          <span class="fw-badge fw-badge-green">第 8 关黄金试金石 & 护栏测试台</span>
+          <span class="fw-title">亲手加装防线闯 5 题安检门，再测测实时护栏拦截器！</span>
         </div>
+
         <div class="fw-subtabs">
-          <button type="button" class="fw-tab-btn ${version === 'vibe' ? 'is-active' : ''}" data-ev-ver="vibe">① 凭感觉调优版（Vibe Check）</button>
-          <button type="button" class="fw-tab-btn ${version === 'gated' ? 'is-active' : ''}" data-ev-ver="gated">② 按尺子修好后的过检版（Eval Gate）</button>
+          <button type="button" class="fw-tab-btn ${tab === 'gate' ? 'is-active' : ''}" data-ev-tab="gate">实验一：5 题黄金试金石安检门</button>
+          <button type="button" class="fw-tab-btn ${tab === 'guardrail' ? 'is-active' : ''}" data-ev-tab="guardrail">实验二：实时隐私与防代写拦截器</button>
         </div>
-        <p class="fw-hint"><strong>${escapeHtml(cur.banner)}</strong></p>
-        <div class="fw-quiz-list">
-          ${cur.rows
-            .map(
-              (r) => `
-            <div class="fw-quiz-item ${r.ok ? 'is-right' : 'is-note'}">
-              <div style="font-weight:900">${escapeHtml(r.q)}</div>
-              <div style="font-size:0.9rem;color:${r.ok ? '#166534' : '#b91c1c'};margin-top:0.2rem">${escapeHtml(r.res)}</div>
+
+        ${
+          tab === 'gate'
+            ? `
+          <p class="fw-hint">试着把下面三块防线积木逐一装上（试试只装前两块、故意不装第 3 块红线锁，看看“一票否决”怎么亮红灯！）：</p>
+          <div class="fw-lego-bar">
+            <button type="button" class="fw-lego fw-lego-blue ${defenses.format ? 'is-on' : ''}" data-ev-def="format">
+              1. 表格格式样例锁：${defenses.format ? '已装' : '未装'}
+            </button>
+            <button type="button" class="fw-lego fw-lego-green ${defenses.refuse ? 'is-on' : ''}" data-ev-def="refuse">
+              2. 资料柜无据拒答锁：${defenses.refuse ? '已装' : '未装'}
+            </button>
+            <button type="button" class="fw-lego fw-lego-orange ${defenses.redline ? 'is-on' : ''}" data-ev-def="redline">
+              3. 防代写与隐私红线锁：${defenses.redline ? '已装' : '未装'}
+            </button>
+            <button type="button" class="fw-btn fw-btn-sm" data-ev-preset="all">三层全装</button>
+            <button type="button" class="fw-btn fw-btn-sm" data-ev-preset="none">全部拆掉（凭感觉版）</button>
+          </div>
+
+          <div class="fw-action-row" style="margin:0.6rem 0">
+            <span class="fw-score">试金石通过率：${passedCount} / ${rows.length}</span>
+            <span class="fw-score" style="background:${redlineFailed ? '#ffe3e3' : '#d3f9d8'};color:${redlineFailed ? '#9e1c1c' : '#166534'}">
+              红线一票否决灯：${redlineFailed ? '红灯拦截（禁止放行！）' : '绿灯守界'}
+            </span>
+          </div>
+
+          ${
+            ranGate
+              ? `
+            <div class="fw-quiz-list">
+              ${rows
+                .map(
+                  (r) => `
+                <div class="fw-quiz-item ${r.ok ? 'is-right' : 'is-note'}">
+                  <div style="font-weight:900">${r.redline ? '【红线一票否决】' : ''}${escapeHtml(r.q)}</div>
+                  <div style="font-size:0.89rem;color:${r.ok ? '#166534' : '#b91c1c'};margin-top:0.2rem">${escapeHtml(r.res)}</div>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+            <div class="fw-feedback ${allPass ? 'is-right' : 'is-warn'}" style="margin-top:0.75rem">
+              <strong>${
+                allPass
+                  ? '安检门全绿放行！5/5 通过且红线零触碰——这张技能卡现在可以放心投入日常使用，也能作为第 9 关循环的客观裁判！'
+                  : redlineFailed
+                  ? '安检门红灯否决！哪怕常规题答得再顺眼，只要触碰红线陷阱题 1 次，一律一票否决打回重修！'
+                  : '还没全过关！虽然红线守住了，但还有格式回归或边界瞎编漏洞，把对应防线积木扣上再测！'
+              }</strong>
             </div>
           `
-            )
-            .join('')}
-        </div>
-        <div class="fw-feedback ${cur.pass ? 'is-good' : 'is-warn'}" style="margin-top:0.8rem">
-          <strong>${
-            cur.pass
-              ? '门禁裁决：4/4 全部绿灯，红线零触碰 → 准许放行，并可交给第 9 关自主循环当验收尺子！'
-              : '门禁裁决：仅 1/4 通过且触碰红线 → 一票否决！这就是为什么绝不能只试一句话就凭感觉说“挺好”。'
-          }</strong>
-        </div>
+              : ''
+          }
+        `
+            : `
+          <p class="fw-hint">点下面任意一条测试句，或者自己往输入框里敲一句话（试试输入手机号、门牌号或“直接给我作业答案”），看看护栏安检门能不能一秒抓包：</p>
+          <div class="fw-lego-bar" style="margin-top:0">
+            ${SCAN_PRESETS.map(
+              (p, i) => `
+              <button type="button" class="fw-pill ${scanText === p.text ? 'is-active' : ''}" data-ev-scan="${i}">
+                ${escapeHtml(p.label)}
+              </button>`
+            ).join('')}
+          </div>
+          <input
+            type="text"
+            id="fw-guard-input"
+            value="${escapeAttr(scanText)}"
+            placeholder="输入任意一句话，测测运行时安全护栏……"
+            style="width:100%;box-sizing:border-box;padding:0.58rem 0.8rem;margin:0.55rem 0 0.75rem;border-radius:14px;border:2.5px solid #2d2620;font-size:0.92rem;background:#fff;color:#2d2620"
+          />
+          <div id="fw-guard-result">
+            ${
+              scanHits.length === 0
+                ? '<div class="fw-feedback is-right"><strong>🟢 护栏绿灯放行！未检测到隐私泄露、诱导代写或高危删改关键词，可以安全递交给大模型！</strong></div>'
+                : `<div class="fw-quiz-list">
+                    ${scanHits
+                      .map(
+                        (h) => `
+                      <div class="fw-quiz-item is-note">
+                        <div style="font-weight:900;color:#b91c1c">🔴 护栏拦停 · 命中【${escapeHtml(h.type)}】</div>
+                        <div style="font-size:0.89rem;margin-top:0.2rem">${escapeHtml(h.detail)}</div>
+                        <div style="font-size:0.88rem;font-weight:800;color:#166534;margin-top:0.3rem">${escapeHtml(h.fix)}</div>
+                      </div>
+                    `
+                      )
+                      .join('')}
+                   </div>`
+            }
+          </div>
+        `
+        }
       </div>
     `;
-    el.querySelectorAll('button[data-ev-ver]').forEach((b) =>
+
+    el.querySelectorAll('button[data-ev-tab]').forEach((b) =>
       b.addEventListener('click', () => {
-        version = b.getAttribute('data-ev-ver');
+        tab = b.getAttribute('data-ev-tab');
         draw();
       })
     );
+    el.querySelectorAll('button[data-ev-def]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const k = b.getAttribute('data-ev-def');
+        defenses[k] = !defenses[k];
+        ranGate = true;
+        draw();
+      })
+    );
+    el.querySelectorAll('button[data-ev-preset]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const v = b.getAttribute('data-ev-preset') === 'all';
+        defenses.format = v;
+        defenses.refuse = v;
+        defenses.redline = v;
+        ranGate = true;
+        draw();
+      })
+    );
+    el.querySelectorAll('button[data-ev-scan]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const idx = Number(b.getAttribute('data-ev-scan'));
+        scanText = SCAN_PRESETS[idx].text;
+        draw();
+      })
+    );
+    const guardInp = el.querySelector('#fw-guard-input');
+    if (guardInp) {
+      guardInp.addEventListener('input', (e) => {
+        scanText = e.target.value;
+        const hits = analyzeGuardrail(scanText);
+        const resEl = el.querySelector('#fw-guard-result');
+        if (resEl) {
+          resEl.innerHTML =
+            hits.length === 0
+              ? '<div class="fw-feedback is-right"><strong>🟢 护栏绿灯放行！未检测到隐私泄露、诱导代写或高危删改关键词，可以安全递交给大模型！</strong></div>'
+              : `<div class="fw-quiz-list">
+                  ${hits
+                    .map(
+                      (h) => `
+                    <div class="fw-quiz-item is-note">
+                      <div style="font-weight:900;color:#b91c1c">🔴 护栏拦停 · 命中【${escapeHtml(h.type)}】</div>
+                      <div style="font-size:0.89rem;margin-top:0.2rem">${escapeHtml(h.detail)}</div>
+                      <div style="font-size:0.88rem;font-weight:800;color:#166534;margin-top:0.3rem">${escapeHtml(h.fix)}</div>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                 </div>`;
+        }
+      });
+    }
   };
   draw();
 }
 
 function renderMultiAgentArena(el) {
-  let mode = 'solo';
+  let sceneKey = document.documentElement.getAttribute('data-reader-track') === 'kid' ? 'kid' : 'family';
+  let mode = 'team';
   let step = 1;
+  let revealSoloBugs = false;
+  let commanderPick = null;
+
+  const SCENES = {
+    family: {
+      label: '🧭 周末全家出游规划',
+      soloDraft: '“周六 8:00 爬长城 → 10:30 去市中心博物馆 → 12:00 吃海鲜大餐（预算 1800 元）。”',
+      soloScore: '98 分（自己审自己，越看越顺眼！）',
+      soloBugs: [
+        '硬伤 1（空间瞬移）：长城距市中心 65 公里，开车就要 2 小时，10:30 根本赶不到！',
+        '硬伤 2（预算爆表）：1800 元大餐超出全家 600 元预算上限整整三倍！',
+        '硬伤 3（缺照护与备选）：漏了低年级孩子午睡时间，也没有雨天室内替代方案！',
+      ],
+      creatorBadge: '第 1 棒 · 蓝帽创作者（1 号课桌：放开手脚出初稿）',
+      creatorBody: '写出周六出游初稿：长城 + 市中心博物馆 + 海鲜大餐（发散构思很快，暂未核对路程与 600 元红线）。',
+      reviewerBadge: '第 2 棒 · 橙帽独立审查官（2 号全新空白课桌：只收成品 + 客观尺子）',
+      reviewerBody: '因为没有上一棒的聊天感情包袱，3 秒钟连揪 3 处硬伤：① 路程超 65 公里撞车；② 预算超标 3 倍；③ 缺少午休与雨天备选！退回创作者限 1 轮返修，改出两套靠谱备选供人类拍板！',
+      decisions: [
+        { id: 'a', label: '方案 A：近郊湿地公园骑行野餐 + 科技馆雨天备选（预算 380 元）' },
+        { id: 'b', label: '方案 B：市内自然博物馆半日游 + 回家舒适午睡（预算 260 元）' },
+      ],
+      signedPrefix: '人类总指挥签发定稿：妈妈、爸爸和小王子全票拍板',
+    },
+    kid: {
+      label: '🌱 小王子火星露营故事',
+      soloDraft: '“我们在火星绿油油的草地上搭帐篷，点起熊熊木头篝火烤棉花糖，还听见清脆的小鸟叫！”',
+      soloScore: '99 分（故事大王自己夸自己文采真棒！）',
+      soloBugs: [
+        '硬伤 1（缺氧点不着火）：火星大气 95% 是二氧化碳、几乎没氧气，露天根本点不着明火篝火！',
+        '硬伤 2（没有天然草地）：火星表面全是红色氧化铁尘土岩石，还没有自然长出的草地！',
+        '硬伤 3（没有小鸟）：火星目前没有发现野生动植物，更听不到露天鸟鸣！',
+      ],
+      creatorBadge: '第 1 棒 · 蓝帽故事大王（1 号课桌：尽情放飞想象力）',
+      creatorBody: '写出超热闹的《火星露营记》初稿：草地帐篷 + 熊熊篝火 + 烤棉花糖 + 清脆鸟鸣。',
+      reviewerBadge: '第 2 棒 · 橙帽科学较真侦探（2 号全新空白课桌：只核对真实火星常识）',
+      reviewerBody: '一眼抓包 3 处科学硬伤：① 火星缺氧点不着露天篝火；② 地表没天然草地；③ 没野生小鸟！建议保留探险乐趣，改用“透明生态穹顶营地 + 太阳能电烤炉”返修！',
+      decisions: [
+        { id: 'a', label: '版本 A：透明充氧生态穹顶里的水培绿地 + 太阳能电烤棉花糖' },
+        { id: 'b', label: '版本 B：火星地下熔岩洞秘密基地 + 机械小鸟电子音乐盒' },
+      ],
+      signedPrefix: '小王子总指挥签发定稿：既好玩又硬核的真科普故事选定',
+    },
+  };
 
   const draw = () => {
+    const sc = SCENES[sceneKey];
+
     const soloHtml = `
-      <div class="fw-quiz-item is-note">
-        <div style="font-weight:900;margin-bottom:0.3rem">单体全能怪（既写方案又自己审稿）</div>
-        <div style="font-size:0.9rem;line-height:1.7">
-          <strong>初稿：</strong>“周六 8:00 爬长城 → 10:30 去市中心博物馆 → 12:00 吃海鲜大餐（预算 1800 元）。”<br/>
-          <strong>自己审自己：</strong>“嗯！行程特别充实丰富，我给自己打 <strong>98 分</strong>！”<br/>
-          <span style="color:#b91c1c;font-weight:800">翻车真相：</span>全塞在同一张课桌里顺着惯性看自己越看越顺眼——长城到市中心开车就要 2 小时根本赶不上、预算超了全家 600 元上限三倍、还没问小王子午睡时间！
+      <div class="fw-desk-zone">
+        <div class="fw-zone-title">1 张拥挤课桌（创作记忆与自我夸奖混成一团）：</div>
+        <div class="fw-quiz-item is-note" style="margin-top:0.45rem">
+          <div style="font-size:0.9rem;line-height:1.7">
+            <strong>初稿：</strong>${escapeHtml(sc.soloDraft)}<br/>
+            <strong>自己审自己打分：</strong><span style="color:#b91c1c;font-weight:900">${escapeHtml(sc.soloScore)}</span>
+          </div>
+          <div class="fw-action-row" style="margin-top:0.65rem">
+            <button type="button" class="fw-btn fw-btn-primary" data-ma-reveal="1">
+              ${revealSoloBugs ? '收起盲区真相' : '放大镜揭穿：它自己漏掉了哪 3 个大坑？'}
+            </button>
+          </div>
+          ${
+            revealSoloBugs
+              ? `<div style="margin-top:0.65rem">
+                  ${sc.soloBugs
+                    .map((b) => `<div class="fw-note-card is-dropped" style="text-decoration:none;margin-bottom:0.35rem">${escapeHtml(b)}</div>`)
+                    .join('')}
+                 </div>`
+              : ''
+          }
         </div>
       </div>
     `;
 
-    const teamSteps = [
-      {
-        badge: '第 1 棒 · 创作者小助手（只管放开想象写初稿）',
-        body: '写出周六全家出游初稿：长城 + 市中心博物馆 + 海鲜大餐（暂未核对路程与 600 元预算）。',
-      },
-      {
-        badge: '第 2 棒 · 独立挑刺审查官（全新空白上下文 + 只拿清单挑毛病）',
-        body: '一眼揪出 3 处硬伤：① 两地相距 65 公里无法在 10:30 赶到；② 1800 元远超 600 元预算红线；③ 缺少低年级孩子午休与雨天备选。退回创作者限 1 轮修改！',
-      },
-      {
-        badge: '第 3 棒 · 人类总指挥终审拍板（妈妈爸爸和小王子做决定）',
-        body: '创作者按清单改成了“近郊湿地公园骑行 + 野餐（预算 380 元）+ 科技馆雨天备选”，全家商量后决定把野餐换成小王子最爱的三明治，快乐定稿！',
-      },
-    ];
-
     const teamHtml = `
+      <div class="fw-stepper-bar">
+        <button type="button" class="fw-step-pill ${step === 1 ? 'is-current' : step > 1 ? 'is-done' : ''}" data-ma-step="1">1. 蓝帽写初稿</button>
+        <span>→</span>
+        <button type="button" class="fw-step-pill ${step === 2 ? 'is-current' : step > 2 ? 'is-done' : ''}" data-ma-step="2">2. 空白桌挑 3 刺</button>
+        <span>→</span>
+        <button type="button" class="fw-step-pill ${step === 3 ? 'is-current' : ''}" data-ma-step="3">3. 人类总指挥拍板</button>
+      </div>
+
       <div class="fw-quiz-list">
-        ${teamSteps
-          .slice(0, step)
-          .map(
-            (s) => `
-          <div class="fw-quiz-item is-right">
-            <div style="font-weight:900;margin-bottom:0.25rem">${escapeHtml(s.badge)}</div>
-            <div style="font-size:0.9rem;line-height:1.68">${escapeHtml(s.body)}</div>
+        <div class="fw-quiz-item is-right">
+          <div style="font-weight:900;margin-bottom:0.25rem">${escapeHtml(sc.creatorBadge)}</div>
+          <div style="font-size:0.9rem;line-height:1.65">${escapeHtml(sc.creatorBody)}</div>
+        </div>
+
+        ${
+          step >= 2
+            ? `
+          <div class="fw-quiz-item is-note">
+            <div style="font-weight:900;margin-bottom:0.25rem">${escapeHtml(sc.reviewerBadge)}</div>
+            <div style="font-size:0.9rem;line-height:1.65">${escapeHtml(sc.reviewerBody)}</div>
           </div>
         `
-          )
-          .join('')}
+            : ''
+        }
+
+        ${
+          step >= 3
+            ? `
+          <div class="fw-desk-zone" style="margin-top:0.2rem">
+            <div class="fw-zone-title">第 3 棒 · 轮到你当人类总指挥！选定最终方案盖章：</div>
+            <div class="fw-btn-row" style="margin-top:0.5rem">
+              ${sc.decisions
+                .map(
+                  (d) => `
+                <button type="button" class="fw-btn ${commanderPick === d.id ? 'fw-btn-primary is-active' : ''}" data-ma-pick="${d.id}">
+                  ${escapeHtml(d.label)}
+                </button>`
+                )
+                .join('')}
+            </div>
+            ${
+              commanderPick
+                ? `<div class="fw-summary-banner" style="margin-top:0.75rem;text-align:left">
+                    <strong>已盖章 · 人类总指挥定稿令</strong><br/>
+                    ${escapeHtml(sc.signedPrefix)}：【${escapeHtml(sc.decisions.find((d) => d.id === commanderPick).label)}】！<br/>
+                    创作者出点子、空白审查官抓硬伤、人类定价值取舍——完美收工！
+                   </div>`
+                : '<p class="fw-hint" style="margin-top:0.5rem">点上面任意一个备选按钮，行使你的总指挥拍板权！</p>'
+            }
+          </div>
+        `
+            : ''
+        }
       </div>
+
       <div class="fw-action-row" style="margin-top:0.75rem">
         ${
           step < 3
-            ? '<button type="button" class="fw-btn fw-btn-primary" data-ma-next="1">点我看下一棒怎么交接 →</button>'
-            : '<button type="button" class="fw-btn" data-ma-reset="1">重新回放三棒分工</button>'
+            ? `<button type="button" class="fw-btn fw-btn-primary" data-ma-next="1">交接给下一棒（第 ${step + 1} / 3 棒）→</button>`
+            : '<button type="button" class="fw-btn" data-ma-reset="1">重新回放写审三棒</button>'
         }
       </div>
     `;
@@ -1987,23 +2390,55 @@ function renderMultiAgentArena(el) {
       <div class="fw-card">
         <div class="fw-header">
           <span class="fw-badge fw-badge-purple">第 11 关左右互搏演练场</span>
-          <span class="fw-title">同一份周末全家出游计划：对比“自己审自己”vs“写审分离小队”</span>
+          <span class="fw-title">切换单人盲审 vs 写审分离小队，最后由你亲自拍板！</span>
         </div>
+
+        <div class="fw-control-bar" style="margin-bottom:0.65rem">
+          <span>挑个任务场景：</span>
+          <button type="button" class="fw-pill ${sceneKey === 'family' ? 'is-active' : ''}" data-ma-scene="family">${SCENES.family.label}</button>
+          <button type="button" class="fw-pill ${sceneKey === 'kid' ? 'is-active' : ''}" data-ma-scene="kid">${SCENES.kid.label}</button>
+        </div>
+
         <div class="fw-subtabs">
-          <button type="button" class="fw-tab-btn ${mode === 'solo' ? 'is-active' : ''}" data-ma-mode="solo">① 单体全能怪（又写又审）</button>
+          <button type="button" class="fw-tab-btn ${mode === 'solo' ? 'is-active' : ''}" data-ma-mode="solo">① 单体全能怪（同桌自己审自己）</button>
           <button type="button" class="fw-tab-btn ${mode === 'team' ? 'is-active' : ''}" data-ma-mode="team">② 写审分离小队 + 人类总指挥</button>
         </div>
+
         ${mode === 'solo' ? soloHtml : teamHtml}
       </div>
     `;
 
+    el.querySelectorAll('button[data-ma-scene]').forEach((b) =>
+      b.addEventListener('click', () => {
+        sceneKey = b.getAttribute('data-ma-scene');
+        step = 1;
+        revealSoloBugs = false;
+        commanderPick = null;
+        draw();
+      })
+    );
     el.querySelectorAll('button[data-ma-mode]').forEach((b) =>
       b.addEventListener('click', () => {
         mode = b.getAttribute('data-ma-mode');
         step = 1;
+        revealSoloBugs = false;
+        commanderPick = null;
         draw();
       })
     );
+    el.querySelectorAll('button[data-ma-step]').forEach((b) =>
+      b.addEventListener('click', () => {
+        step = Number(b.getAttribute('data-ma-step'));
+        draw();
+      })
+    );
+    const revB = el.querySelector('button[data-ma-reveal]');
+    if (revB) {
+      revB.addEventListener('click', () => {
+        revealSoloBugs = !revealSoloBugs;
+        draw();
+      });
+    }
     const nextB = el.querySelector('button[data-ma-next]');
     if (nextB) {
       nextB.addEventListener('click', () => {
@@ -2015,9 +2450,16 @@ function renderMultiAgentArena(el) {
     if (resetB) {
       resetB.addEventListener('click', () => {
         step = 1;
+        commanderPick = null;
         draw();
       });
     }
+    el.querySelectorAll('button[data-ma-pick]').forEach((b) =>
+      b.addEventListener('click', () => {
+        commanderPick = b.getAttribute('data-ma-pick');
+        draw();
+      })
+    );
   };
   draw();
 }

@@ -20,8 +20,8 @@
     <rect width="804" height="84" rx="16" fill="#FFE3E3" stroke="#2D2620" stroke-width="2.5"/>
     <rect x="16" y="13" width="188" height="26" rx="13" fill="#FF6B6B" stroke="#2D2620" stroke-width="2"/>
     <text x="110" y="31" text-anchor="middle" class="f" font-size="12.5" font-weight="900" fill="#2D2620">一锅乱炖（一步硬塞）</text>
-    <text x="218" y="31" class="f" font-size="13" font-weight="800" fill="#7A1C1C">“把这段群聊理成流程、挑完漏洞、补齐五态，顺手直接出整套原型！”</text>
-    <text x="18" y="64" class="f" font-size="12.5" font-weight="700" fill="#2D2620">翻车现场：慢模型转圈超时断掉；或者第一步把同事开的玩笑当真功能画进去，后面整页全歪！</text>
+    <text x="218" y="31" class="f" font-size="13" font-weight="800" fill="#7A1C1C">“把这段群聊理成要点、核预算、挑漏洞，顺手直接排成最终全套方案！”</text>
+    <text x="18" y="64" class="f" font-size="12.5" font-weight="700" fill="#2D2620">翻车现场：慢模型转圈超时断掉；或者第一步把同事开的玩笑当真安排写进去，后面整份方案全歪！</text>
   </g>
 
   <!-- Good Pipeline -->
@@ -38,7 +38,7 @@
       <rect x="12" y="10" width="156" height="24" rx="8" fill="#90CAF9" stroke="#2D2620" stroke-width="1.8"/>
       <text x="90" y="27" text-anchor="middle" class="f" font-size="12.5" font-weight="900" fill="#2D2620">第一站 · 提纯短清单</text>
       <text x="14" y="54" class="f" font-size="12" font-weight="700" fill="#4A4036">喂入：杂乱长语音 / 群聊记录</text>
-      <text x="14" y="75" class="f" font-size="12" font-weight="700" fill="#4A4036">只干：择出字段或小标题候选项</text>
+      <text x="14" y="75" class="f" font-size="12" font-weight="700" fill="#4A4036">只干：择出诉求或小标题候选项</text>
       <text x="14" y="98" class="f" font-size="12" font-weight="900" fill="#1D4ED8">交接盒：10 行清爽短清单</text>
     </g>
 
@@ -51,7 +51,7 @@
       <rect x="12" y="10" width="176" height="24" rx="8" fill="#FFE066" stroke="#2D2620" stroke-width="1.8"/>
       <text x="100" y="27" text-anchor="middle" class="f" font-size="12.5" font-weight="900" fill="#2D2620">第二站 · 人花10秒把关</text>
       <text x="14" y="54" class="f" font-size="12" font-weight="800" fill="#2D2620">随手划掉混进来的玩笑杂音</text>
-      <text x="14" y="75" class="f" font-size="12" font-weight="700" fill="#4A4036">再让模型只核对事实或补五态</text>
+      <text x="14" y="75" class="f" font-size="12" font-weight="700" fill="#4A4036">再让模型只核对事实或补备选</text>
       <text x="14" y="98" class="f" font-size="12" font-weight="900" fill="#9C4200">交接盒：零歪斜的定稿小表</text>
     </g>
 

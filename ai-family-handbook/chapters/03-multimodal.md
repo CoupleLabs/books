@@ -1,6 +1,6 @@
 # 第 3 关：多模态感官（Multimodal）—— 给接龙王装上眼睛、耳朵与画笔
 
-![阳光阳台的木桌旁，小王子举着带瓢虫的绿叶，妈妈展示手绘草图，戴着发光护目镜和耳机的 Ollie 正把画面切成彩色视觉小方块并接收语音声波](../resources/illustrations/ch03-story-multimodal.svg)
+![阳光阳台的木桌旁，小王子举着带瓢虫的绿叶，妈妈展示手绘草图，戴着发光护目镜和耳机的 Ollie 正把画面切成彩色视觉小方块并接收语音声波](../resources/illustrations/ch03-story-multimodal.jpg)
 
 上一关咱们学会了用“四色委托单”把话说清楚，可刚过了一天，书房里就撞上了**纯文字的新墙**！
 

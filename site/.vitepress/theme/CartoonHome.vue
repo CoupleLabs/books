@@ -191,7 +191,7 @@ const islands = [
           玩《恐龙真假侦探翻翻卡》
         </a>
         <a :href="withBase('/resources/samples/designer-apply-prototype.html')" target="_blank" class="ch-toy-btn is-blue">
-          点《五态切换产品交互原型》
+          点《共享设备借用表单小工具》（行业扩展样例）
         </a>
       </div>
     </section>

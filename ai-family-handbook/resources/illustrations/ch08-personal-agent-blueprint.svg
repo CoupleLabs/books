@@ -9,7 +9,7 @@
 
   <rect width="880" height="460" rx="24" fill="#FFF9E6" stroke="#2D2620" stroke-width="3"/>
 
-  <text x="440" y="44" text-anchor="middle" class="f" font-size="22" font-weight="900" fill="#2D2620">毕业总装图纸：六块积木扣成你的「Personal Agent 专属搭档」</text>
+  <text x="440" y="44" text-anchor="middle" class="f" font-size="22" font-weight="900" fill="#2D2620">毕业总装图纸：十二关六大模块扣成你的「Personal Agent」</text>
   <text x="440" y="70" text-anchor="middle" class="f" font-size="14" font-weight="700" fill="#5C5146">外加一张你能随时打开修改的《个人偏好档案卡》，让它越用越懂你</text>
 
   <!-- Connector Lines -->
@@ -42,50 +42,50 @@
   <g transform="translate(36, 104)">
     <rect x="3" y="4" width="238" height="84" rx="14" fill="#2D2620"/>
     <rect width="238" height="84" rx="14" fill="#E6F7FB" stroke="#2D2620" stroke-width="2.4"/>
-    <text x="16" y="28" class="f" font-size="13.5" font-weight="900" fill="#2D2620">1. 清醒课桌与档案卡（第 1 关）</text>
-    <text x="16" y="50" class="f" font-size="12" font-weight="700" fill="#4A4036">短期一事一新窗，长期偏好写进</text>
-    <text x="16" y="69" class="f" font-size="12" font-weight="700" fill="#4A4036">你随时能增删的透明小档案</text>
+    <text x="16" y="28" class="f" font-size="13.5" font-weight="900" fill="#2D2620">1. 大脑与多模态（第 1–3 关）</text>
+    <text x="16" y="50" class="f" font-size="12" font-weight="700" fill="#4A4036">换题开新窗、四色便条 1 行样例；</text>
+    <text x="16" y="69" class="f" font-size="12" font-weight="700" fill="#4A4036">清晰裁图配语音，沟通零猜谜</text>
   </g>
 
   <g transform="translate(36, 208)">
     <rect x="3" y="4" width="238" height="84" rx="14" fill="#2D2620"/>
     <rect width="238" height="84" rx="14" fill="#EAFCF7" stroke="#2D2620" stroke-width="2.4"/>
-    <text x="16" y="28" class="f" font-size="13.5" font-weight="900" fill="#2D2620">2. 四色沟通契约（第 2 关）</text>
-    <text x="16" y="50" class="f" font-size="12" font-weight="700" fill="#4A4036">角色 + 原料 + 禁区 + 1 行真样例；</text>
-    <text x="16" y="69" class="f" font-size="12" font-weight="700" fill="#4A4036">条件没齐主动先提 3 个问题问你</text>
+    <text x="16" y="28" class="f" font-size="13.5" font-weight="900" fill="#2D2620">2. 卡片柜与手账（第 4 关）</text>
+    <text x="16" y="50" class="f" font-size="12" font-weight="700" fill="#4A4036">两百字家庭/办公微卡 + 透明手账；</text>
+    <text x="16" y="69" class="f" font-size="12" font-weight="700" fill="#4A4036">有据必报卡号，无据老实拒答</text>
   </g>
 
   <g transform="translate(36, 312)">
     <rect x="3" y="4" width="238" height="84" rx="14" fill="#2D2620"/>
     <rect width="238" height="84" rx="14" fill="#F9EEFF" stroke="#2D2620" stroke-width="2.4"/>
-    <text x="16" y="28" class="f" font-size="13.5" font-weight="900" fill="#2D2620">3. 私房短卡片柜（第 3 关）</text>
-    <text x="16" y="50" class="f" font-size="12" font-weight="700" fill="#4A4036">错题秘密卡 &amp; 两百字组件规范卡；</text>
-    <text x="16" y="69" class="f" font-size="12" font-weight="700" fill="#4A4036">有据必报卡号，无据老实拒答</text>
+    <text x="16" y="28" class="f" font-size="13.5" font-weight="900" fill="#2D2620">3. MCP 万能手脚（第 5 关）</text>
+    <text x="16" y="50" class="f" font-size="12" font-weight="700" fill="#4A4036">算大数查实况靠真工具不靠蒙；</text>
+    <text x="16" y="69" class="f" font-size="12" font-weight="700" fill="#4A4036">只读绿灯放行，删改外发挂红锁</text>
   </g>
 
   <!-- Right 3 -->
   <g transform="translate(606, 104)">
     <rect x="3" y="4" width="238" height="84" rx="14" fill="#2D2620"/>
     <rect width="238" height="84" rx="14" fill="#FFF3E6" stroke="#2D2620" stroke-width="2.4"/>
-    <text x="16" y="28" class="f" font-size="13.5" font-weight="900" fill="#2D2620">4. 三站清爽传送带（第 4 关）</text>
-    <text x="16" y="50" class="f" font-size="12" font-weight="700" fill="#4A4036">先择十行短清单 → 人花 10 秒剔错</text>
-    <text x="16" y="69" class="f" font-size="12" font-weight="700" fill="#4A4036">→ 送下一站套模具，慢模型也稳</text>
+    <text x="16" y="28" class="f" font-size="13.5" font-weight="900" fill="#2D2620">4. 流水线与卡带（第 6–7 关）</text>
+    <text x="16" y="50" class="f" font-size="12" font-weight="700" fill="#4A4036">单工位短链留人工把关口；拿手活</text>
+    <text x="16" y="69" class="f" font-size="12" font-weight="700" fill="#4A4036">封进薄卡带，越养越稳不串戏</text>
   </g>
 
   <g transform="translate(606, 208)">
     <rect x="3" y="4" width="238" height="84" rx="14" fill="#2D2620"/>
     <rect width="238" height="84" rx="14" fill="#EAFBF0" stroke="#2D2620" stroke-width="2.4"/>
-    <text x="16" y="28" class="f" font-size="13.5" font-weight="900" fill="#2D2620">5. 拿手技能卡带匣（第 5 关）</text>
-    <text x="16" y="50" class="f" font-size="12" font-weight="700" fill="#4A4036">错题小侦探卡 &amp; 原型漏项体检卡；</text>
-    <text x="16" y="69" class="f" font-size="12" font-weight="700" fill="#4A4036">一卡一绝活，每月打补丁越养越灵</text>
+    <text x="16" y="28" class="f" font-size="13.5" font-weight="900" fill="#2D2620">5. 试金石与循环（第 8–9 关）</text>
+    <text x="16" y="50" class="f" font-size="12" font-weight="700" fill="#4A4036">4 题黄金尺子 + 红线一票否决；</text>
+    <text x="16" y="69" class="f" font-size="12" font-weight="700" fill="#4A4036">装齐三圈刹车片，看报错精准修偏</text>
   </g>
 
   <g transform="translate(606, 312)">
     <rect x="3" y="4" width="238" height="84" rx="14" fill="#2D2620"/>
     <rect width="238" height="84" rx="14" fill="#FFE3E3" stroke="#2D2620" stroke-width="2.4"/>
-    <text x="16" y="28" class="f" font-size="13.5" font-weight="900" fill="#2D2620">6. 双刹车与沙盒锁（第 6-7 关）</text>
-    <text x="16" y="50" class="f" font-size="12" font-weight="700" fill="#4A4036">空夹子造作品 + 最多三圈刹车；</text>
-    <text x="16" y="69" class="f" font-size="12" font-weight="900" fill="#8F1D1D">隐私不发、作业不代、涉密先脱敏</text>
+    <text x="16" y="28" class="f" font-size="13.5" font-weight="900" fill="#2D2620">6. 造物与写审分离（第 10–11 关）</text>
+    <text x="16" y="50" class="f" font-size="12" font-weight="700" fill="#4A4036">空沙盒造单文件 + 空白窗口独立挑刺；</text>
+    <text x="16" y="69" class="f" font-size="12" font-weight="900" fill="#8F1D1D">隐私不发、作业不代、人类终拍板</text>
   </g>
 
   <rect x="104" y="414" width="680" height="34" rx="17" fill="#2D2620"/>

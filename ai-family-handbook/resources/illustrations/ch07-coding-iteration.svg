@@ -41,7 +41,7 @@
     <text x="99" y="32" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">第二版 · V2 添状态彩头</text>
     <text x="16" y="62" class="f" font-size="12.5" font-weight="800" fill="#2D2620">先备份好 v1，再看真画面加料：</text>
     <text x="16" y="84" class="f" font-size="12" font-weight="700" fill="#4A4036">少年版：加金星记分与不漏嘴线索</text>
-    <text x="16" y="106" class="f" font-size="12" font-weight="700" fill="#4A4036">设计版：加顶部五态一键切换演示条</text>
+    <text x="16" y="106" class="f" font-size="12" font-weight="700" fill="#4A4036">成人版：加防连点锁与本地保存开关</text>
     <text x="16" y="136" class="f" font-size="12" font-weight="900" fill="#1B6D3E">导演验货：每个开关亲手戳一遍</text>
   </g>
 
@@ -63,18 +63,18 @@
   <g transform="translate(36, 300)">
     <rect x="4" y="4" width="394" height="114" rx="16" fill="#2D2620"/>
     <rect width="394" height="114" rx="16" fill="#F9EEFF" stroke="#2D2620" stroke-width="2.4"/>
-    <text x="20" y="30" class="f" font-size="14" font-weight="900" fill="#6C3483">外网打样坊：拿 100% 假题材捏高保真母版</text>
-    <text x="20" y="55" class="f" font-size="12.5" font-weight="700" fill="#4A4036">用“社区借书”等虚构题材，十分钟捏好带五态演示条</text>
-    <text x="20" y="77" class="f" font-size="12.5" font-weight="700" fill="#4A4036">的单页 HTML 壳子，评审会上直接投屏真点真切！</text>
-    <text x="20" y="99" class="f" font-size="12" font-weight="900" fill="#2D2620">零单位机密外泄，交互质感直接拉满。</text>
+    <text x="20" y="30" class="f" font-size="14" font-weight="900" fill="#6C3483">外网/日常打样坊：零外链单文件 HTML 随手造</text>
+    <text x="20" y="55" class="f" font-size="12.5" font-weight="700" fill="#4A4036">用 100% 虚构或脱敏日常数据，十分钟捏好打包清单、</text>
+    <text x="20" y="77" class="f" font-size="12.5" font-weight="700" fill="#4A4036">家庭账本或小游戏单文件，发给家人同事双击就能点！</text>
+    <text x="20" y="99" class="f" font-size="12" font-weight="900" fill="#2D2620">零敏感隐私外泄，交互质感直接拉满。</text>
   </g>
 
   <g transform="translate(450, 300)">
     <rect x="4" y="4" width="394" height="114" rx="16" fill="#2D2620"/>
     <rect width="394" height="114" rx="16" fill="#FFF2DC" stroke="#2D2620" stroke-width="2.4"/>
-    <text x="20" y="30" class="f" font-size="14" font-weight="900" fill="#9C4200">内网 DSH 工位：保留外壳做“微创填肉”</text>
-    <text x="20" y="55" class="f" font-size="12.5" font-weight="700" fill="#4A4036">绝不逼 38B 慢模型重头写整页样式！把干净壳子拷进</text>
-    <text x="20" y="77" class="f" font-size="12.5" font-weight="700" fill="#4A4036">内网，只让 DSH 替换围栏里的二十行表单字段区块，</text>
+    <text x="20" y="30" class="f" font-size="14" font-weight="900" fill="#9C4200">轻量/内网慢模型：保留外壳做“微创填肉”</text>
+    <text x="20" y="55" class="f" font-size="12.5" font-weight="700" fill="#4A4036">绝不逼轻量慢模型重头重写整页样式！把干净壳子拷进</text>
+    <text x="20" y="77" class="f" font-size="12.5" font-weight="700" fill="#4A4036">本地或内网，只让模型替换围栏里的一小段数据或字段，</text>
     <text x="20" y="99" class="f" font-size="12" font-weight="900" fill="#2D2620">慢模型八秒改完，合规与高颜值两全其美！</text>
   </g>
 </svg>

@@ -26,7 +26,7 @@
       <rect x="14" y="12" width="196" height="26" rx="10" fill="#82CCDD" stroke="#2D2620" stroke-width="2"/>
       <text x="112" y="30" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">零件 1 · 什么时候喊我上场</text>
       <text x="16" y="58" class="f" font-size="12.5" font-weight="800" fill="#2D2620">写清名字与管辖范围（闲聊时不瞎插嘴）：</text>
-      <text x="16" y="80" class="f" font-size="12" font-weight="700" fill="#5C5146">“当发来单页原型草稿要查漏项时唤醒我”</text>
+      <text x="16" y="80" class="f" font-size="12" font-weight="700" fill="#5C5146">“当发来活动计划或纪要草稿要查漏项时唤醒我”</text>
     </g>
 
     <!-- Part 2 -->
@@ -35,8 +35,8 @@
       <rect width="340" height="102" rx="14" fill="#FFFFFF" stroke="#2D2620" stroke-width="2.4"/>
       <rect x="14" y="12" width="196" height="26" rx="10" fill="#88E97A" stroke="#2D2620" stroke-width="2"/>
       <text x="112" y="30" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">零件 2 · 固定按哪三步走</text>
-      <text x="16" y="58" class="f" font-size="12.5" font-weight="800" fill="#2D2620">把第 4 关试顺手的传送带焊死在里面：</text>
-      <text x="16" y="80" class="f" font-size="12" font-weight="700" fill="#5C5146">“先查返回出口 → 再查五态双空 → 最后查极值”</text>
+      <text x="16" y="58" class="f" font-size="12.5" font-weight="800" fill="#2D2620">把第 6 关试顺手的传送带焊死在里面：</text>
+      <text x="16" y="80" class="f" font-size="12" font-weight="700" fill="#5C5146">“先查核心目标 → 再查预算时间 → 最后查备选”</text>
     </g>
 
     <!-- Part 3 -->
@@ -56,7 +56,7 @@
       <rect x="14" y="12" width="208" height="26" rx="10" fill="#FF9F43" stroke="#2D2620" stroke-width="2"/>
       <text x="118" y="30" text-anchor="middle" class="f" font-size="13" font-weight="900" fill="#2D2620">零件 4 · 交卷前的死红线</text>
       <text x="16" y="58" class="f" font-size="12.5" font-weight="800" fill="#2D2620">把踩过的坑一条条刻在出厂质检单上：</text>
-      <text x="16" y="80" class="f" font-size="12" font-weight="700" fill="#5C5146">“打死不漏算术最终得数 / 禁写空洞用户体验词”</text>
+      <text x="16" y="80" class="f" font-size="12" font-weight="700" fill="#5C5146">“打死不漏算术最终得数 / 禁写空洞客套话”</text>
     </g>
   </g>
 
