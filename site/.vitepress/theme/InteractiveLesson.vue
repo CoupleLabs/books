@@ -2,6 +2,7 @@
 import { ref, computed, watch, onMounted } from 'vue'
 import { withBase } from 'vitepress'
 import type { MicroCourseLesson, TrackMode } from './lessonData'
+import { REAL_AI_CARDS } from './realAiCards'
 import LessonSimulator from './LessonSimulator.vue'
 import LessonPractice from './LessonPractice.vue'
 
@@ -18,6 +19,10 @@ const stepIndex = ref(0) // 0..points.length-1 = knowledge points, points.length
 const deepDiveOpen = ref(false)
 const triedSteps = ref<Record<string, boolean>>({})
 const passedLessons = ref<Record<string, boolean>>({})
+const realCardOpen = ref(false)
+const realCardTab = ref<'kid' | 'adult'>('adult')
+const copiedFlag = ref(false)
+let copyTimer: ReturnType<typeof setTimeout> | null = null
 
 const STORAGE_KEY = 'family_microcourse_progress_v1'
 
@@ -58,7 +63,18 @@ watch(
   () => {
     stepIndex.value = 0
     deepDiveOpen.value = false
+    realCardOpen.value = false
+    copiedFlag.value = false
   }
+)
+
+watch(
+  () => props.track,
+  (t) => {
+    if (t === 'kid') realCardTab.value = 'kid'
+    else if (t === 'designer') realCardTab.value = 'adult'
+  },
+  { immediate: true }
 )
 
 watch(stepIndex, () => {
@@ -71,6 +87,13 @@ const currentPoint = computed(() =>
   isPracticeStep.value ? null : props.lesson.points[stepIndex.value]
 )
 const isLessonPassed = computed(() => Boolean(passedLessons.value[props.lesson.chapterPath]))
+const realAiSpec = computed(() => REAL_AI_CARDS[props.lesson.chapterPath] || null)
+const activeRealVariant = computed(() => {
+  if (!realAiSpec.value) return null
+  if (props.track === 'kid') return realAiSpec.value.kid
+  if (props.track === 'designer') return realAiSpec.value.adult
+  return realCardTab.value === 'kid' ? realAiSpec.value.kid : realAiSpec.value.adult
+})
 
 function onPointInteracted(id: string) {
   if (!triedSteps.value[id]) {
@@ -81,7 +104,45 @@ function onPointInteracted(id: string) {
 
 function onPracticePassed() {
   passedLessons.value = { ...passedLessons.value, [props.lesson.chapterPath]: true }
+  realCardOpen.value = true
   saveProgress()
+}
+
+async function copyRealPrompt() {
+  if (!activeRealVariant.value || typeof document === 'undefined') return
+  const text = activeRealVariant.value.prompt
+  let ok = false
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text)
+      ok = true
+    }
+  } catch {
+    ok = false
+  }
+  if (!ok) {
+    try {
+      const ta = document.createElement('textarea')
+      ta.value = text
+      ta.setAttribute('readonly', 'true')
+      ta.style.position = 'fixed'
+      ta.style.opacity = '0'
+      document.body.appendChild(ta)
+      ta.select()
+      document.execCommand('copy')
+      document.body.removeChild(ta)
+      ok = true
+    } catch {
+      ok = false
+    }
+  }
+  if (ok) {
+    copiedFlag.value = true
+    if (copyTimer) clearTimeout(copyTimer)
+    copyTimer = setTimeout(() => {
+      copiedFlag.value = false
+    }, 2600)
+  }
 }
 
 function goPrev() {
@@ -221,6 +282,67 @@ function goNext() {
         :track="track"
         @passed="onPracticePassed"
       />
+
+      <!-- Bridge to Real AI: One-Click Copyable Action Card -->
+      <div v-if="realAiSpec && activeRealVariant" class="mc-real-card" :class="{ 'is-unlocked': isLessonPassed || realCardOpen }">
+        <div class="mc-real-top">
+          <div class="mc-real-title-wrap">
+            <span class="mc-real-badge">真 AI 亲测</span>
+            <strong class="mc-real-title">{{ activeRealVariant.title }}</strong>
+          </div>
+          <button
+            v-if="!isLessonPassed && !realCardOpen"
+            type="button"
+            class="mc-real-expand-btn"
+            @click="realCardOpen = true"
+          >
+            展开复制指令 ▾
+          </button>
+        </div>
+
+        <template v-if="isLessonPassed || realCardOpen">
+          <p class="mc-real-where">{{ realAiSpec.where }}</p>
+
+          <div v-if="track === 'all'" class="mc-real-track-tabs">
+            <button
+              type="button"
+              class="sim-pill"
+              :class="{ active: realCardTab === 'adult' }"
+              @click="realCardTab = 'adult'; copiedFlag = false"
+            >
+              成人实战指令
+            </button>
+            <button
+              type="button"
+              class="sim-pill"
+              :class="{ active: realCardTab === 'kid' }"
+              @click="realCardTab = 'kid'; copiedFlag = false"
+            >
+              少年探险指令
+            </button>
+          </div>
+
+          <pre class="mc-real-prompt">{{ activeRealVariant.prompt }}</pre>
+
+          <div class="mc-real-actions">
+            <button
+              type="button"
+              class="mc-copy-btn"
+              :class="{ copied: copiedFlag }"
+              @click="copyRealPrompt"
+            >
+              {{ copiedFlag ? '✅ 已复制！去粘进常用 AI 试试' : '📋 一键复制这段指令去真 AI 试跑' }}
+            </button>
+          </div>
+
+          <div class="mc-real-verify">
+            <strong>怎么算试对了：</strong>{{ activeRealVariant.verifyTip }}
+          </div>
+        </template>
+        <p v-else class="mc-real-teaser">
+          通关后自动解锁本关「可一键复制的真 AI 实跑指令卡」，把站内模拟立刻变成真机手感！
+        </p>
+      </div>
 
       <!-- 3-Line Boundary Recap Card -->
       <div class="mc-recap-card">

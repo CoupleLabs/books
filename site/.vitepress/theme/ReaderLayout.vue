@@ -15,6 +15,7 @@ const { page } = useData()
 const track = ref<'all' | 'kid' | 'designer'>('all')
 const paper = ref<'cream' | 'sunny' | 'mint'>('cream')
 const viewMode = ref<'lab' | 'book'>('lab')
+const paperOpen = ref(false)
 
 const isHomePage = computed(() => {
   return page.value.relativePath === 'index.md'
@@ -46,6 +47,7 @@ function setTrack(next: 'all' | 'kid' | 'designer') {
 
 function setPaper(next: 'cream' | 'sunny' | 'mint') {
   paper.value = next
+  paperOpen.value = false
   if (typeof localStorage !== 'undefined') {
     localStorage.setItem('family_paper_tone', next)
   }
@@ -92,6 +94,7 @@ onContentUpdated(() => {
 watch(
   () => [route.path, page.value.relativePath],
   () => {
+    paperOpen.value = false
     hydrateWidgets()
   }
 )
@@ -116,86 +119,104 @@ watch(
     <template #doc-before>
       <CartoonHome v-if="isHomePage" @pick-track="setTrack" @pick-mode="setViewMode" />
 
-      <div v-else class="reader-toolbar" role="region" aria-label="学习模式、阅读视角与画纸切换">
-        <!-- View Mode Switcher for Micro-Course Enabled Chapters -->
-        <div v-if="currentLesson" class="reader-mode-bar">
-          <span class="reader-toolbar-label">学习方式：</span>
+      <div
+        v-else
+        class="reader-toolbar is-compact"
+        role="region"
+        aria-label="学习模式、阅读视角与画纸切换"
+      >
+        <!-- Compact Single-Row Control Strip -->
+        <div class="rt-row">
+          <!-- Mode Segmented Control (for micro-course chapters) -->
+          <div v-if="currentLesson" class="rt-seg" role="group" aria-label="学习方式">
+            <button
+              type="button"
+              class="rt-seg-btn is-lab"
+              :class="{ 'is-active': viewMode === 'lab' }"
+              @click="setViewMode('lab')"
+            >
+              ▶ 微课实操
+            </button>
+            <button
+              type="button"
+              class="rt-seg-btn is-book"
+              :class="{ 'is-active': viewMode === 'book' }"
+              @click="setViewMode('book')"
+            >
+              📖 绘本长文
+            </button>
+          </div>
+
+          <!-- Track Segmented Control -->
+          <div class="rt-seg" role="group" aria-label="视角切换">
+            <button
+              type="button"
+              class="rt-seg-btn"
+              :class="{ 'is-active': track === 'all' }"
+              @click="setTrack('all')"
+            >
+              全家
+            </button>
+            <button
+              type="button"
+              class="rt-seg-btn is-kid"
+              :class="{ 'is-active': track === 'kid' }"
+              @click="setTrack('kid')"
+            >
+              少年
+            </button>
+            <button
+              type="button"
+              class="rt-seg-btn is-designer"
+              :class="{ 'is-active': track === 'designer' }"
+              @click="setTrack('designer')"
+            >
+              成人
+            </button>
+          </div>
+
+          <!-- Collapsible Paper Tone Toggle -->
           <button
             type="button"
-            class="reader-chip is-lab"
-            :class="{ 'is-active': viewMode === 'lab' }"
-            @click="setViewMode('lab')"
+            class="rt-paper-trigger"
+            :aria-expanded="paperOpen"
+            title="切换画纸颜色"
+            @click="paperOpen = !paperOpen"
           >
-            ▶ 分块微课 + 模拟实操（推荐）
-          </button>
-          <button
-            type="button"
-            class="reader-chip is-book"
-            :class="{ 'is-active': viewMode === 'book' }"
-            @click="setViewMode('book')"
-          >
-            📖 完整绘本长文
+            <span class="rt-swatch" :class="`is-${paper}`"></span>
+            <span class="rt-paper-text">画纸</span>
           </button>
         </div>
 
-        <div class="reader-toolbar-group">
-          <span class="reader-toolbar-label">谁在看书：</span>
-          <button
-            type="button"
-            class="reader-chip"
-            :class="{ 'is-active': track === 'all' }"
-            @click="setTrack('all')"
-          >
-            全家一起看
-          </button>
-          <button
-            type="button"
-            class="reader-chip is-kid"
-            :class="{ 'is-active': track === 'kid' }"
-            @click="setTrack('kid')"
-          >
-            少年大字版
-          </button>
-          <button
-            type="button"
-            class="reader-chip is-designer"
-            :class="{ 'is-active': track === 'designer' }"
-            @click="setTrack('designer')"
-          >
-            成人进阶版
-          </button>
-        </div>
-
-        <div class="reader-toolbar-group reader-paper-group">
-          <span class="reader-toolbar-label">画纸：</span>
+        <!-- Paper Drawer (Collapsed by Default to Save First-Screen Space) -->
+        <div v-if="paperOpen" class="rt-paper-drawer">
+          <span class="reader-toolbar-label">选画纸底色：</span>
           <button
             type="button"
             class="paper-dot is-cream"
             :class="{ 'is-active': paper === 'cream' }"
-            title="奶油画纸"
             @click="setPaper('cream')"
           >奶油</button>
           <button
             type="button"
             class="paper-dot is-sunny"
             :class="{ 'is-active': paper === 'sunny' }"
-            title="暖阳米纸"
             @click="setPaper('sunny')"
           >暖阳</button>
           <button
             type="button"
             class="paper-dot is-mint"
             :class="{ 'is-active': paper === 'mint' }"
-            title="薄荷护眼纸"
             @click="setPaper('mint')"
           >薄荷</button>
         </div>
 
-        <div v-if="track === 'kid'" class="reader-mode-tip is-kid">
-          已切到<strong>少年大字闯关版</strong>：模拟案例与练习已切为小学生场景！
+        <!-- Keep helpful track hint only in full book mode so micro-course first screen stays razor-clean -->
+        <div v-if="(!currentLesson || viewMode === 'book') && track === 'kid'" class="reader-mode-tip is-kid">
+          已切到<strong>少年大字版</strong>：字号放大，已收起成人进阶站。
         </div>
-        <div v-else-if="track === 'designer'" class="reader-mode-tip is-designer">
-          已切到<strong>成人进阶版</strong>：模拟案例与练习聚焦生活职场与轻量慢模型！
+        <div v-else-if="(!currentLesson || viewMode === 'book') && track === 'designer'" class="reader-mode-tip is-designer">
+          已切到<strong>成人进阶版</strong>：聚焦生活职场拆解与轻量慢模型。
         </div>
       </div>
 
