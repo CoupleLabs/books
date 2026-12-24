@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, watch, nextTick } from 'vue'
-import { useRoute, useData, withBase, onContentUpdated } from 'vitepress'
+import { useRoute, useData, onContentUpdated } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import CartoonHome from './CartoonHome.vue'
+import InteractiveLesson from './InteractiveLesson.vue'
+import { MICRO_COURSE_LESSONS } from './lessonData'
 // @ts-ignore - plain ES module shared from book resources
 import { mountFamilyWidgets } from '../../../ai-family-handbook/resources/widgets/family-widgets.js'
 
@@ -12,9 +14,14 @@ const { page } = useData()
 
 const track = ref<'all' | 'kid' | 'designer'>('all')
 const paper = ref<'cream' | 'sunny' | 'mint'>('cream')
+const viewMode = ref<'lab' | 'book'>('lab')
 
 const isHomePage = computed(() => {
   return page.value.relativePath === 'index.md'
+})
+
+const currentLesson = computed(() => {
+  return MICRO_COURSE_LESSONS[page.value.relativePath] || null
 })
 
 function syncAttributes() {
@@ -22,6 +29,11 @@ function syncAttributes() {
   document.documentElement.classList.remove('dark')
   document.documentElement.setAttribute('data-reader-track', track.value)
   document.documentElement.setAttribute('data-paper-tone', paper.value)
+  document.documentElement.setAttribute('data-view-mode', viewMode.value)
+  document.documentElement.setAttribute(
+    'data-has-microcourse',
+    currentLesson.value ? 'true' : 'false'
+  )
 }
 
 function setTrack(next: 'all' | 'kid' | 'designer') {
@@ -40,8 +52,17 @@ function setPaper(next: 'cream' | 'sunny' | 'mint') {
   syncAttributes()
 }
 
+function setViewMode(next: 'lab' | 'book') {
+  viewMode.value = next
+  if (typeof localStorage !== 'undefined') {
+    localStorage.setItem('family_view_mode', next)
+  }
+  syncAttributes()
+}
+
 async function hydrateWidgets() {
   await nextTick()
+  syncAttributes()
   mountFamilyWidgets(document)
 }
 
@@ -55,6 +76,10 @@ onMounted(() => {
     if (savedPaper === 'cream' || savedPaper === 'sunny' || savedPaper === 'mint') {
       paper.value = savedPaper
     }
+    const savedMode = localStorage.getItem('family_view_mode')
+    if (savedMode === 'lab' || savedMode === 'book') {
+      viewMode.value = savedMode
+    }
   }
   syncAttributes()
   hydrateWidgets()
@@ -65,7 +90,7 @@ onContentUpdated(() => {
 })
 
 watch(
-  () => route.path,
+  () => [route.path, page.value.relativePath],
   () => {
     hydrateWidgets()
   }
@@ -89,9 +114,30 @@ watch(
     </template>
 
     <template #doc-before>
-      <CartoonHome v-if="isHomePage" @pick-track="setTrack" />
+      <CartoonHome v-if="isHomePage" @pick-track="setTrack" @pick-mode="setViewMode" />
 
-      <div v-else class="reader-toolbar" role="region" aria-label="阅读视角与画纸切换">
+      <div v-else class="reader-toolbar" role="region" aria-label="学习模式、阅读视角与画纸切换">
+        <!-- View Mode Switcher for Micro-Course Enabled Chapters -->
+        <div v-if="currentLesson" class="reader-mode-bar">
+          <span class="reader-toolbar-label">学习方式：</span>
+          <button
+            type="button"
+            class="reader-chip is-lab"
+            :class="{ 'is-active': viewMode === 'lab' }"
+            @click="setViewMode('lab')"
+          >
+            ▶ 分块微课 + 模拟实操（推荐）
+          </button>
+          <button
+            type="button"
+            class="reader-chip is-book"
+            :class="{ 'is-active': viewMode === 'book' }"
+            @click="setViewMode('book')"
+          >
+            📖 完整绘本长文
+          </button>
+        </div>
+
         <div class="reader-toolbar-group">
           <span class="reader-toolbar-label">谁在看书：</span>
           <button
@@ -146,12 +192,19 @@ watch(
         </div>
 
         <div v-if="track === 'kid'" class="reader-mode-tip is-kid">
-          已切到<strong>少年大字闯关版</strong>：字变大啦，已收起成人进阶站，专注小探险家动手闯关！
+          已切到<strong>少年大字闯关版</strong>：模拟案例与练习已切为小学生场景！
         </div>
         <div v-else-if="track === 'designer'" class="reader-mode-tip is-designer">
-          已切到<strong>成人进阶版</strong>：已收起少年动手站，聚焦通用生活职场任务拆解与轻量/慢模型驯服技巧。
+          已切到<strong>成人进阶版</strong>：模拟案例与练习聚焦生活职场与轻量慢模型！
         </div>
       </div>
+
+      <InteractiveLesson
+        v-if="!isHomePage && currentLesson && viewMode === 'lab'"
+        :lesson="currentLesson"
+        :track="track"
+        @switch-book="setViewMode('book')"
+      />
     </template>
   </Layout>
 </template>

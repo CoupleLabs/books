@@ -1,47 +1,68 @@
 <script setup lang="ts">
+import { ref, computed, onMounted } from 'vue'
 import { withBase } from 'vitepress'
 import heroImg from '../../../ai-family-handbook/resources/illustrations/ch00-hero-family.jpg'
 
 const emit = defineEmits<{
   (e: 'pick-track', track: 'all' | 'kid' | 'designer'): void
+  (e: 'pick-mode', mode: 'lab' | 'book'): void
 }>()
+
+const passedMap = ref<Record<string, boolean>>({})
+
+const passedCount = computed(() => {
+  return Object.keys(passedMap.value).filter((k) => passedMap.value[k]).length
+})
+
+onMounted(() => {
+  if (typeof localStorage === 'undefined') return
+  try {
+    const raw = localStorage.getItem('family_microcourse_progress_v1')
+    if (raw) {
+      const parsed = JSON.parse(raw)
+      if (parsed && parsed.passed) passedMap.value = parsed.passed
+    }
+  } catch {
+    // ignore
+  }
+})
 
 const islands = [
   {
     id: 'i1',
     name: '第一岛 · 唤醒大脑与感官（第 1～3 关）',
     items: [
-      { num: '序', title: '欢迎来到 AI 游乐园', sub: '一家三口与 Ollie 登场，3 道直觉题热身出发', color: 'cream', link: '/chapters/00-preface.html' },
-      { num: '01', title: '语言大脑与小课桌', sub: 'LLM 基础：香农猜字母起源、概率求证与幻觉显形', color: 'blue', link: '/chapters/01-ai-basics.html' },
-      { num: '02', title: '四色积木委托单', sub: 'Prompt：少样本与思维链起源，一行样例救慢模型', color: 'yellow', link: '/chapters/02-prompt.html' },
-      { num: '03', title: '多模态眼睛与耳朵', sub: 'Multimodal：16×16 视觉切块、语音与跨媒介转换', color: 'cyan', link: '/chapters/03-multimodal.html' }
+      { num: '序', title: '欢迎来到 AI 游乐园', sub: '一家三口与 Ollie 登场，3 道直觉题热身出发', color: 'cream', link: '/chapters/00-preface.html', lab: false, pathKey: '' },
+      { num: '01', title: '语言大脑与小课桌', sub: 'LLM 基础：概率接龙、小课桌记忆与幻觉边界模拟', color: 'blue', link: '/chapters/01-ai-basics.html', lab: true, pathKey: 'chapters/01-ai-basics.md' },
+      { num: '02', title: '四色积木委托单', sub: 'Prompt：虚词翻译、1 行样例模拟与修枝剪刀验收', color: 'yellow', link: '/chapters/02-prompt.html', lab: true, pathKey: 'chapters/02-prompt.md' },
+      { num: '03', title: '多模态眼睛与耳朵', sub: 'Multimodal：视觉切块、一裁二问与四角隐私安检', color: 'cyan', link: '/chapters/03-multimodal.html', lab: true, pathKey: 'chapters/03-multimodal.md' }
     ]
   },
   {
     id: 'i2',
     name: '第二岛 · 外挂记忆与手脚（第 4～5 关）',
     items: [
-      { num: '04', title: '开卷资料柜与记忆分层', sub: 'RAG & Memory：三明治短卡外脑 + 长期偏好手账', color: 'green', link: '/chapters/04-rag-memory.html' },
-      { num: '05', title: '工具调用与 MCP 插座', sub: 'Tool Use & MCP：借计算器算准数，只读放行删改挂红锁', color: 'orange', link: '/chapters/05-tool-use-mcp.html' }
+      { num: '04', title: '开卷资料柜与记忆分层', sub: 'RAG & Memory：三明治短卡、清废稿与三层记忆模拟', color: 'green', link: '/chapters/04-rag-memory.html', lab: true, pathKey: 'chapters/04-rag-memory.md' },
+      { num: '05', title: '工具调用与 MCP 插座', sub: 'Tool Use & MCP：借计算器算准、最小权限与红锁模拟', color: 'orange', link: '/chapters/05-tool-use-mcp.html', lab: true, pathKey: 'chapters/05-tool-use-mcp.md' }
     ]
   },
   {
     id: 'i3',
     name: '第三岛 · 工序、经验与标尺（第 6～8 关）',
     items: [
-      { num: '06', title: '单工位清爽流水线', sub: 'Workflow：Unix 管道分治思维，半路十秒剔除杂音', color: 'orange', link: '/chapters/06-workflow.html' },
-      { num: '07', title: '即插即用技能卡带', sub: 'Skills：游戏卡带 SOP 资产化，厘清工具硬件 vs 手艺', color: 'purple', link: '/chapters/07-skills.html' },
-      { num: '08', title: '黄金评测与护栏门禁', sub: 'Eval & Guardrails：航空检查单思想，红线一票否决', color: 'red', link: '/chapters/08-eval-guardrails.html' }
+      { num: '06', title: '单工位清爽流水线', sub: 'Workflow：拆单工位、10 秒把关口与干净交接盒', color: 'orange', link: '/chapters/06-workflow.html', lab: true, pathKey: 'chapters/06-workflow.md' },
+      { num: '07', title: '即插即用技能卡带', sub: 'Skills：工具 vs 手艺辨析、按需拆壳与贴补丁养卡', color: 'purple', link: '/chapters/07-skills.html', lab: true, pathKey: 'chapters/07-skills.md' },
+      { num: '08', title: '黄金评测与护栏门禁', sub: 'Eval & Guardrails：告别凭感觉、客观尺与一票否决', color: 'red', link: '/chapters/08-eval-guardrails.html', lab: true, pathKey: 'chapters/08-eval-guardrails.md' }
     ]
   },
   {
     id: 'i4',
     name: '第四岛 · 自主闭环与伙伴协作（第 9～12 关）',
     items: [
-      { num: '09', title: '会改错的导航小车', sub: 'Agent Loop：ReAct 反馈闭环，装齐终点旗与三圈刹车', color: 'coral', link: '/chapters/09-loop.html' },
-      { num: '10', title: '沙盒小导演造真作品', sub: 'Coding Agent：零代码三步造单文件小游戏与日常小工具', color: 'teal', link: '/chapters/10-coding-agent.html' },
-      { num: '11', title: '写审分离多智能体', sub: 'Multi-Agent：明斯基心智社会，运动员绝不当自己裁判', color: 'pink', link: '/chapters/11-multi-agent.html' },
-      { num: '12', title: '终局总装专属搭档', sub: 'Personal Agent：十二关合体过压测，人类掌舵 AI 划桨', color: 'gold', link: '/chapters/12-personal-agent.html' }
+      { num: '09', title: '会改错的导航小车', sub: 'Agent Loop：ReAct 闭环、双刹车与防假圣旨注入', color: 'coral', link: '/chapters/09-loop.html', lab: true, pathKey: 'chapters/09-loop.md' },
+      { num: '10', title: '沙盒小导演造真作品', sub: 'Coding Agent：三层建材、MVP 三步与三句报修法', color: 'teal', link: '/chapters/10-coding-agent.html', lab: true, pathKey: 'chapters/10-coding-agent.md' },
+      { num: '11', title: '写审分离多智能体', sub: 'Multi-Agent：打破自评盲区、空白窗挑刺与人类拍板', color: 'pink', link: '/chapters/11-multi-agent.html', lab: true, pathKey: 'chapters/11-multi-agent.md' },
+      { num: '12', title: '终局总装专属搭档', sub: 'Personal Agent：四岛合体、透明断舍离与三卡毕业考', color: 'gold', link: '/chapters/12-personal-agent.html', lab: true, pathKey: 'chapters/12-personal-agent.md' }
     ]
   }
 ]
@@ -60,18 +81,25 @@ const islands = [
 
         <div class="ch-role-row">
           <a
-            :href="withBase('/chapters/00-preface.html')"
-            class="ch-toy-btn is-green"
-            @click="emit('pick-track', 'kid')"
+            :href="withBase('/chapters/01-ai-basics.html')"
+            class="ch-toy-btn is-yellow"
+            @click="emit('pick-mode', 'lab')"
           >
-            我是小王子同龄探险家（大字闯关）
+            ⚡ 3 分钟直接开玩：第 1 关分块微课实操
           </a>
           <a
-            :href="withBase('/chapters/00-preface.html')"
-            class="ch-toy-btn is-purple"
-            @click="emit('pick-track', 'designer')"
+            :href="withBase('/chapters/01-ai-basics.html')"
+            class="ch-toy-btn is-green"
+            @click="emit('pick-track', 'kid'); emit('pick-mode', 'lab')"
           >
-            我是大人 / 成人进阶（生活职场拆解与驯服慢模型）
+            少年探险版
+          </a>
+          <a
+            :href="withBase('/chapters/01-ai-basics.html')"
+            class="ch-toy-btn is-purple"
+            @click="emit('pick-track', 'designer'); emit('pick-mode', 'lab')"
+          >
+            成人实战版
           </a>
         </div>
       </div>
@@ -156,7 +184,10 @@ const islands = [
 
     <!-- Four Islands × Twelve Levels Adventure Map -->
     <section class="ch-map-section">
-      <h2 class="ch-section-heading">四岛十二关冒险地图（点任意一关直接开玩）</h2>
+      <div class="ch-map-head-row">
+        <h2 class="ch-section-heading">四岛十二关冒险地图（全部支持分块微课 + 模拟实操）</h2>
+        <span class="ch-progress-pill">🏆 已通关 {{ passedCount }} / 12 关</span>
+      </div>
       <div v-for="island in islands" :key="island.id" class="ch-island-group">
         <div class="ch-island-badge" :class="`is-${island.id}`">{{ island.name }}</div>
         <div class="ch-level-grid">
@@ -169,7 +200,11 @@ const islands = [
           >
             <span class="ch-level-num">{{ lv.num }}</span>
             <div class="ch-level-body">
-              <h3>{{ lv.title }}</h3>
+              <div class="ch-level-title-row">
+                <h3>{{ lv.title }}</h3>
+                <span v-if="lv.pathKey && passedMap[lv.pathKey]" class="ch-mini-badge is-pass">已通关</span>
+                <span v-else-if="lv.lab" class="ch-mini-badge is-lab">⚡ 微课实操</span>
+              </div>
               <p>{{ lv.sub }}</p>
             </div>
           </a>
